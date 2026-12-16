@@ -1,0 +1,15 @@
+thinking on tyrel’s minigame
+
+- this is a game that’s coming in the middle of an interview flow. I assume conversational, like a chatbot. so the answer is answering questions, back and forth, and then they’re asked to play a minigame.
+
+- many personas could be coming in — assume, for example, people from QA. it’s gotta be mobile first, too. so let’s discard games heavy on movement: FPS, third person, RPG, anything that requires excessive reading. we want something the user can understand at a glance.
+
+- possible sources: well established RL games (chess; checkers); visual novel-style single clickers (nice pairing with chatbot, users reads and clicks an option, think Disco Elysium); mobile ads / interstitial ads (convert a lot, easy to understand, can provide meaningful choices in the style of Kingdom: Two Crowns); cassinos (slots, gambles etc); children’s games (LEGO, scribblenauts)
+
+- what do we want out of this? this has got to be something that the user reveals through play, not through dialogue. I think this pretty much discards the visual novel approach, this has got to be something practical. Think “This War of Mine”, something in which the players actions reveal their character. show dont tell lmao
+
+- what if we look to actual childrens toys? montessori cubes to be stacked? a literal sandbox? can you build sand to protect from the ocean? what if you’re in space and you have to survive? well, stakes are too high then…
+
+- I like the sandbox / sandcastle idea. but what can we meaningfully extract from that as signal? we’ll have to study…
+
+- Disco Elysium stat screen // archetypes? the sage, the swordsman, the knight…
