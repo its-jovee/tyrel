@@ -1,0 +1,97 @@
+/* The two palettes. Every colour the beach pages draw is one of these
+   tokens: the sand, the sea, the sky, the teddies, the buttons, the text.
+   The view reads its ramps from here, so a palette changes in one place.
+   <html data-palette="29"> or "kenney" picks one; the palette button and
+   ?palette= switch it.
+
+   Each material is a short ramp, light to dark. The light picks a step in
+   its ramp, dithered between steps; nothing is lit and then snapped to the
+   nearest colour. In kenney every ramp is built from the four tones, so one
+   piece of code draws both. */
+
+:root {
+  /* Kenney's pirate pack (CC0): the four tones used so far. */
+  --kenney: #B5B0DD #8E8BB7 #666389 #44415D;
+  /* The 29. */
+  --p29: #F2F0E5 #B8B5B9 #868188 #646365 #45444F #3A3858 #212123 #352B42 #43436A #4B80CA
+         #68C2D3 #A2DCC7 #EDE19E #D3A068 #B45252 #6A536E #4B4158 #80493A #A77B5B #E5CEB4
+         #C2D368 #8AB060 #567B79 #4E584A #7B7243 #B2B47E #EDC8C4 #CF8ACB #5F556A;
+}
+
+:root, :root[data-palette="29"] {
+  --all: var(--p29);
+
+  /* The sky, from the top of the screen down to the horizon. The sunset's
+     colours (EDE19E D3A068 B45252 CF8ACB 6A536E 352B42) wait for the time step. */
+  --r-sky: #68C2D3 #A2DCC7 #F2F0E5;
+  /* The beach. */
+  --r-dry: #F2F0E5 #E5CEB4 #D3A068 #A77B5B;
+  --r-wet: #D3A068 #A77B5B #80493A #4B4158;
+  --r-packed: #D3A068 #A77B5B #80493A;
+  --r-loose: #D3A068 #A77B5B #80493A #4B4158;
+  --r-floor: #646365 #45444F;
+  /* Water by depth: a film, shallow, wading, deep, the deep sea. */
+  --r-water: #A2DCC7 #68C2D3 #4B80CA #43436A #3A3858;
+  --r-foam: #F2F0E5;
+  --r-outline: #352B42 #212123;
+  /* Past the beach: still, and a step down from the lit beach. */
+  --r-back-dry: #E5CEB4 #D3A068 #A77B5B;
+  --r-back-wet: #A77B5B #80493A #4B4158;
+  --r-back-sea: #68C2D3 #4B80CA #43436A #3A3858;
+  --r-grass: #B2B47E #8AB060 #567B79 #4E584A;
+  --r-rock: #B8B5B9 #868188 #646365;
+  /* The teddies: lit, then shade. */
+  --r-brown: #A77B5B #80493A;
+  --r-brown-muzzle: #E5CEB4 #D3A068;
+  --r-pink: #EDC8C4 #CF8ACB;
+  --r-pink-muzzle: #F2F0E5 #EDC8C4;
+  --r-honey: #EDE19E #D3A068;
+  --r-honey-muzzle: #F2F0E5 #E5CEB4;
+  --r-eye: #212123;
+  /* How many grains on dry and on wet sand show a step darker. */
+  --grain: 0.12 0.12;
+
+  /* The buttons, the badge, the sheet. */
+  --ui-bg: #352B42;
+  --ui-text: #F2F0E5;
+  --ui-dim: #B8B5B9;
+  --ui-line: #5F556A;
+  --btn-bg: #F2F0E5;
+  --btn-text: #212123;
+  --btn-edge: #212123;
+}
+
+:root[data-palette="kenney"] {
+  --all: var(--kenney);
+
+  --r-sky: #B5B0DD #B5B0DD #8E8BB7;
+  --r-dry: #B5B0DD #8E8BB7 #666389 #44415D;
+  --r-wet: #8E8BB7 #666389 #44415D #44415D;
+  --r-packed: #B5B0DD #8E8BB7 #666389;
+  --r-loose: #8E8BB7 #666389 #44415D #44415D;
+  --r-floor: #44415D #44415D;
+  --r-water: #8E8BB7 #666389 #666389 #44415D #44415D;
+  --r-foam: #B5B0DD;
+  --r-outline: #44415D #44415D;
+  --r-back-dry: #8E8BB7 #666389 #44415D;
+  --r-back-wet: #666389 #44415D #44415D;
+  --r-back-sea: #666389 #44415D #44415D #44415D;
+  --r-grass: #8E8BB7 #666389 #44415D #44415D;
+  --r-rock: #8E8BB7 #666389 #44415D;
+  --r-brown: #8E8BB7 #666389;
+  --r-brown-muzzle: #B5B0DD #8E8BB7;
+  --r-pink: #B5B0DD #8E8BB7;
+  --r-pink-muzzle: #8E8BB7 #666389;
+  --r-honey: #B5B0DD #666389;
+  --r-honey-muzzle: #B5B0DD #8E8BB7;
+  --r-eye: #44415D;
+  --grain: 0.07 0.25;
+
+  --ui-bg: #44415D;
+  --ui-text: #B5B0DD;
+  --ui-dim: #8E8BB7;
+  --ui-line: #666389;
+  --btn-bg: #B5B0DD;
+  --btn-text: #44415D;
+  --btn-edge: #44415D;
+}
