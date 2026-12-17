@@ -1,0 +1,1969 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Tynel first session mock</title>
+<!--
+  A concept mock of Tynel's first session, rebuilt screen by screen from Jovi's
+  recording of 17 December 2026 (~/Movies/2026-12-17 14-24-10.mp4), with the
+  beach game placed where game_in_tynel.md puts it: in "Where next?", right
+  after Thomas's guess, and once more while the first role search runs.
+
+  It is not Tynel and talks to nothing. LinkedIn's own pages are skipped, no
+  password is ever asked for, and nothing typed leaves the page.
+
+  The notes panel ties every step to its time in the recording and marks what
+  is new. The beach is a stand-in, so the flow can be played end to end: the
+  real game is prototypes/mid_prototype_4. ?fast=1 runs Thomas faster.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Pixelify+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
+<style>
+:root {
+  --bg: #F6F5F0; --surface: #FFFFFF; --ink: #191917; --ink2: #52514B; --ink3: #8B8A83;
+  --line: #E5E4DD; --line2: #D6D5CD; --pill: #E9E9E1; --dark: #141412;
+  --lime: #B5D156; --lime-ink: #4D6A1F; --lime-soft: #F1F6E2; --lime-edge: #A9C15C; --red: #E5573F;
+  --violet: #6E56CF; --violet-soft: #EFEBFF;
+  --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+  --pixel: 'Pixelify Sans', ui-monospace, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+input, textarea { font: inherit; color: inherit; }
+svg { display: block; }
+#app { height: 100%; overflow: auto; }
+.grow { flex: 1; }
+.u { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #BDBCB4; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ---- what's new: the mock's own layer, in violet ---- */
+body.mark [data-new] { outline: 1.5px dashed var(--violet); outline-offset: 4px; position: relative; }
+body.mark [data-new]::after { content: attr(data-new); position: absolute; top: -11px; right: 8px; z-index: 3; background: var(--violet); color: #fff; font: 500 10.5px/1 var(--mono); padding: 4px 6px; border-radius: 5px; letter-spacing: .02em; pointer-events: none; white-space: nowrap; }
+.mockchip { display: inline-flex; align-items: center; gap: 6px; background: var(--violet-soft); color: var(--violet); border: 1px dashed var(--violet); border-radius: 999px; padding: 5px 11px; font: 500 12px var(--sans); margin: 0 0 8px; }
+.mocknote { border: 1px dashed var(--violet); background: var(--violet-soft); color: #3F2F8F; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.5; }
+
+/* ---- onboarding pages ---- */
+.ob { min-height: 100%; display: flex; flex-direction: column; }
+.ob-top { display: flex; align-items: center; justify-content: space-between; padding: 22px max(20px, calc(50% - 380px)) 0; }
+.logo { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 19px; letter-spacing: -.03em; }
+.acct { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink2); }
+.pdots { display: flex; gap: 5px; } .pdots i { width: 5px; height: 5px; border-radius: 50%; background: #CFCEC6; } .pdots i.on { background: var(--ink); }
+.av { width: 28px; height: 28px; border-radius: 50%; background: #E9C8A6; color: #6B4A2B; display: grid; place-items: center; font: 600 11px var(--sans); flex: none; }
+.ob-col { width: min(408px, 100% - 32px); margin: 52px auto 48px; }
+.ob-col.center { text-align: center; }
+.ob h1 { font: 400 38px/1.15 var(--serif); letter-spacing: -.01em; margin: 0 0 14px; }
+.card { background: var(--surface); border-radius: 20px; box-shadow: 0 1px 2px rgba(20,20,18,.04), 0 10px 28px rgba(20,20,18,.06); }
+.btn-dark { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 44px; border-radius: 12px; background: var(--dark); color: #fff; font-weight: 500; font-size: 14.5px; }
+.btn-dark[disabled] { background: #CDCBC2; cursor: default; }
+.btn-line { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 44px; border-radius: 12px; background: #fff; border: 1px solid var(--line2); font-size: 14px; color: var(--ink2); }
+.btn-soft { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 46px; border-radius: 12px; background: #ECEBE4; font-size: 14px; font-weight: 500; }
+.field { width: 100%; height: 44px; border-radius: 12px; border: 1px solid var(--line2); background: #FBFAF7; padding: 0 14px; font-size: 14px; outline: none; }
+.field:focus { border-color: var(--ink); background: #fff; }
+.or { display: flex; align-items: center; gap: 10px; color: var(--ink3); font-size: 12px; margin: 14px 0; } .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.spin { width: 13px; height: 13px; border: 2px solid #BDBCB4; border-top-color: var(--ink2); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* landing */
+.landing { min-height: 100%; position: relative; overflow: hidden; }
+.land-nav { display: flex; justify-content: space-between; align-items: center; padding: 26px max(20px, calc(50% - 430px)); position: relative; z-index: 1; }
+.land-nav nav { display: flex; gap: 22px; font-size: 13.5px; color: var(--ink2); }
+.hero { text-align: center; padding: 64px 16px 0; position: relative; z-index: 1; }
+.hero h1 { font: 400 clamp(40px, 6.4vw, 74px)/1.04 var(--serif); letter-spacing: -.02em; margin: 0 auto; max-width: 13.5ch; }
+.hero p { max-width: 460px; margin: 26px auto 0; color: var(--ink2); font-size: 15px; }
+.agents { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: min(634px, 100% - 32px); margin: 36px auto 72px; position: relative; z-index: 1; }
+.agent { border-radius: 14px; padding: 20px 22px; text-align: left; min-height: 188px; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); }
+.agent.dark { background: var(--dark); color: #F6F5F0; border-color: var(--dark); }
+.agent .lbl { display: flex; align-items: center; gap: 10px; font: 11.5px var(--mono); color: var(--ink3); }
+.agent .lbl .tile { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--line); display: grid; place-items: center; }
+.agent.dark .lbl .tile { border-color: #34332F; }
+.agent h3 { font: 400 20px/1.2 var(--serif); margin: 18px 0 9px; }
+.agent p { font-size: 13px; color: var(--ink2); margin: 0 0 auto; }
+.agent.dark p { color: #A9A8A0; }
+.agent .go { margin-top: 22px; font-size: 13.5px; font-weight: 500; display: flex; gap: 6px; align-items: center; }
+.halftone { position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background-image: radial-gradient(circle, #B5D156 1.7px, transparent 2.1px); background-size: 9px 9px; -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 88%); mask-image: linear-gradient(to top, #000 10%, transparent 88%); }
+.privacy { position: fixed; left: 12px; bottom: 12px; z-index: 2; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 12px; }
+
+/* reading the profile */
+.sect { padding: 18px 20px; margin-bottom: 12px; }
+.sect .hd { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink2); }
+.looking { display: flex; align-items: center; gap: 8px; color: var(--ink2); font-size: 12.5px; }
+.ldots { display: flex; gap: 3px; } .ldots i { width: 3px; height: 3px; border-radius: 50%; background: #D8E3AE; animation: ld 1.2s infinite; }
+.ldots i:nth-child(2) { animation-delay: .15s; } .ldots i:nth-child(3) { animation-delay: .3s; } .ldots i:nth-child(4) { animation-delay: .45s; } .ldots i:nth-child(5) { animation-delay: .6s; }
+@keyframes ld { 50% { background: var(--lime); } }
+.shimmer { height: 26px; margin-top: 18px; background-image: radial-gradient(circle, #C4D77D 1.15px, transparent 1.4px); background-size: 6px 6px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%, #000 55%, transparent); mask-image: linear-gradient(90deg, transparent, #000 45%, #000 55%, transparent); -webkit-mask-size: 55% 100%; mask-size: 55% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; animation: sh 1.5s ease-in-out infinite alternate; opacity: .9; }
+@keyframes sh { from { -webkit-mask-position: -10% 0; mask-position: -10% 0; } to { -webkit-mask-position: 110% 0; mask-position: 110% 0; } }
+.item { display: flex; gap: 14px; align-items: center; padding: 11px 0; border-bottom: 1px solid #EFEEE8; animation: in .3s ease both; }
+.item:last-child { border-bottom: 0; }
+.item .ic { width: 32px; height: 32px; border-radius: 8px; background: #EFEEE8; display: grid; place-items: center; flex: none; color: #8B8A83; font: 600 12px var(--sans); }
+.item b { display: block; font-weight: 500; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item small { color: var(--ink2); font-size: 13px; }
+.item > div { min-width: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 13.5px; }
+.tags span::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 1px; background: #CFCEC6; margin-right: 7px; vertical-align: 2px; }
+
+/* is everything right */
+.tabs4 { display: flex; gap: 4px; padding: 6px; border-bottom: 1px solid var(--line); }
+.tabs4 button { flex: 1; height: 30px; border-radius: 9px; font-size: 13px; color: var(--ink2); }
+.tabs4 button.on { background: var(--dark); color: #fff; }
+.consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--ink2); margin: 34px 0 16px; text-align: left; }
+.consent input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--dark); flex: none; }
+.rowlink { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding: 14px 0 0; margin-top: 18px; font-size: 13.5px; color: var(--ink2); width: 100%; }
+
+/* code boxes */
+.code { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.code span { height: 46px; border: 1px solid var(--line2); border-radius: 10px; background: #fff; display: grid; place-items: center; font: 500 16px var(--mono); }
+
+/* ---- the app ---- */
+.app { display: grid; grid-template-columns: 214px 440px minmax(0, 1fr); height: 100%; }
+.sb { display: flex; flex-direction: column; padding: 16px 12px 14px; min-height: 0; }
+.sb .logo { padding: 4px 12px 22px; font-size: 18px; }
+.nav button { display: block; width: 100%; text-align: left; padding: 7px 12px; border-radius: 10px; font-size: 14.5px; margin-bottom: 2px; }
+.nav button.on { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.03); }
+.nav button:hover:not(.on) { background: #EFEEE8; }
+.sb h6 { font: 400 12px var(--sans); color: var(--ink3); margin: 22px 12px 6px; }
+.nav .conv { display: flex; justify-content: space-between; align-items: center; }
+.conv.on { background: var(--pill) !important; box-shadow: none !important; }
+.conv small { color: var(--ink3); font-size: 11.5px; }
+.sub { padding-left: 22px !important; font-size: 13px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-user { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 8px 6px; }
+.sb-user b { display: block; font-weight: 500; font-size: 13.5px; line-height: 1.2; }
+.sb-user small { color: var(--ink3); font-size: 12px; }
+
+.chat { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--line); border-right: 1px solid var(--line); background: var(--bg); }
+.chat-head { height: 58px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 14px 0 18px; border-bottom: 1px solid var(--line); }
+.mini { width: 26px; height: 26px; border-radius: 8px; background: #EDECE6; display: grid; place-items: center; flex: none; }
+.ch-t b { display: block; font-weight: 500; font-size: 14px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+.ch-t small { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink2); white-space: nowrap; }
+.ch-t small i { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
+.ch-t small em { font-style: normal; color: var(--ink3); }
+.icbtn { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: var(--ink2); }
+.icbtn:hover { background: #ECEBE4; }
+.callpill { white-space: nowrap; flex: none; display: flex; align-items: center; gap: 7px; background: var(--dark); color: #fff; border-radius: 8px; height: 30px; padding: 0 6px 0 10px; font-size: 13px; font-weight: 500; }
+.callpill span { background: #3A3935; border-radius: 5px; padding: 1px 6px; font-size: 11.5px; font-weight: 400; }
+.chat-list { flex: 1; overflow: auto; padding: 22px 22px 8px; overscroll-behavior: contain; }
+.chat-foot { flex: none; padding: 6px 14px 12px; }
+.composer { background: #fff; border: 1px solid var(--line2); border-radius: 16px; padding: 10px 12px 8px; }
+.composer:focus-within, .composer.hot { border: 1.5px solid var(--ink); padding: 9.5px 11.5px 7.5px; }
+.composer textarea { width: 100%; border: 0; outline: 0; resize: none; background: transparent; font-size: 14.5px; line-height: 1.5; min-height: 22px; max-height: 150px; display: block; }
+.composer .row { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: var(--ink2); }
+.send { width: 26px; height: 26px; border-radius: 50%; background: #908F88; color: #fff; display: grid; place-items: center; }
+.send.ready { background: var(--dark); }
+.footnote { text-align: center; font-size: 11.5px; color: var(--ink3); margin: 8px 10px 0; line-height: 1.45; }
+
+.m { margin: 0 0 18px; }
+.m.anim { animation: in .3s ease both; }
+@keyframes in { from { opacity: 0; transform: translateY(6px); } }
+.m-t { font-size: 14.5px; line-height: 1.62; color: #2B2A26; }
+.m-t p { margin: 0 0 12px; } .m-t p:last-child { margin: 0; }
+.m-u { display: flex; flex-direction: column; align-items: flex-end; }
+.m-u .b { background: #161614; color: #F3F2EC; border-radius: 14px; padding: 10px 15px; font-size: 14px; line-height: 1.55; max-width: 84%; white-space: pre-wrap; }
+.cap { font-size: 12px; color: var(--ink3); margin-top: 6px; }
+.cap button { color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--lime); }
+.thinking { font-size: 13px; color: var(--ink3); display: flex; gap: 8px; align-items: center; margin: 0 0 18px; }
+.thinking i { display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: var(--ink3); margin-right: 2px; animation: ld2 1s infinite; }
+.thinking i:nth-child(2) { animation-delay: .15s; } .thinking i:nth-child(3) { animation-delay: .3s; }
+@keyframes ld2 { 50% { opacity: .2; } }
+.intro { display: flex; gap: 16px; align-items: flex-start; margin: 28px 0 0; }
+.ibs { flex: 1; min-width: 0; }
+.ib { background: #fff; border-radius: 12px; padding: 10px 14px; font: 16px/1.4 var(--serif); margin-bottom: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+.ib.anim { animation: in .35s ease both; }
+.face { width: 58px; flex: none; animation: pop .6s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes pop { from { transform: scale(.2) rotate(-20deg); opacity: 0; } }
+.skip { display: block; margin: 58px auto 14px; font-size: 12px; color: var(--ink3); }
+.icard { padding: 18px 18px 14px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+.icard h4 { font: 400 21px/1.2 var(--serif); margin: 0 0 8px; }
+.icard .s { font-size: 13px; color: var(--ink2); margin: 0 0 12px; }
+.irow { display: flex; gap: 12px; margin: 0 0 12px; }
+.irow .ic { width: 24px; height: 24px; border-radius: 7px; background: #F0EFE9; display: grid; place-items: center; flex: none; color: var(--ink2); }
+.irow b { font-weight: 500; font-size: 13.5px; } .irow em { font-style: normal; color: var(--lime-ink); font-size: 12px; margin-left: 6px; }
+.irow p { margin: 2px 0 0; font-size: 12.5px; color: var(--ink3); }
+.fine { font-size: 11.5px; color: var(--ink3); margin: 12px 2px 0; line-height: 1.5; }
+
+.gc { border: 1.5px dashed #D3D2C9; border-radius: 16px; padding: 15px 17px; }
+.gc.ok { border: 1px solid var(--line2); background: #fff; }
+.gc .lbl { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink2); flex-wrap: wrap; }
+.gc .lbl .ic { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line2); display: grid; place-items: center; color: var(--ink2); }
+.gc h4 { font: 600 16.5px/1.45 var(--sans); margin: 10px 0 8px; letter-spacing: -.005em; }
+.gc > p { font-size: 13.5px; line-height: 1.55; color: var(--ink2); margin: 0; }
+.okchip { background: #EAF2D3; color: var(--lime-ink); border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line2); background: #fff; border-radius: 999px; padding: 6px 13px; font-size: 13.5px; }
+.chip:hover { border-color: var(--ink); }
+.chips.under { margin: -6px 0 18px; }
+.axis { margin: 14px 0 6px; }
+.axis .track { position: relative; height: 10px; border-radius: 5px; background: #EDECE6; }
+.axis .band { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: rgba(181,209,86,.55); }
+.axis .dot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--dark); box-shadow: 0 0 0 2px #fff; }
+.axis .ticks { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink3); margin-top: 6px; }
+.sure { font-size: 12.5px; color: var(--ink3); margin: 6px 0 10px; }
+.moments { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; }
+.moments summary { cursor: pointer; font-size: 13px; color: var(--ink); font-weight: 500; list-style: none; display: flex; justify-content: space-between; }
+.moments summary::-webkit-details-marker { display: none; }
+.moments summary::after { content: "+"; color: var(--ink3); }
+.moments[open] summary::after { content: "–"; }
+.moments ol { margin: 10px 0 2px; padding: 0 0 0 18px; font-size: 13px; color: var(--ink2); line-height: 1.5; }
+.moments li { margin-bottom: 8px; }
+.moments li b { color: var(--ink); font-weight: 500; }
+.try { margin-top: 10px; font-size: 13.5px; color: var(--ink2); line-height: 1.55; }
+
+.fork { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+.fork .hd { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--ink2); margin: 2px 4px 12px; }
+.fork .hd .ic { width: 20px; height: 20px; border-radius: 6px; background: #EAF2D3; color: var(--lime-ink); display: grid; place-items: center; }
+.opt { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; border: 1px solid #CFCEC6; border-radius: 18px; padding: 11px 14px; margin-bottom: 8px; background: var(--bg); }
+.opt:hover { border-color: var(--ink); }
+.opt.picked { border-color: var(--ink); background: #fff; }
+.opt[disabled] { opacity: .45; cursor: default; }
+.opt .ic { width: 30px; height: 30px; border-radius: 9px; background: #fff; display: grid; place-items: center; flex: none; border: 1px solid var(--line); color: var(--ink); }
+.opt b { display: block; font-weight: 500; font-size: 14px; }
+.opt span { display: block; font-size: 12.5px; color: var(--ink2); line-height: 1.4; }
+.fork .stay { display: block; margin: 8px auto 2px; font-size: 12.5px; color: var(--ink2); }
+
+/* ---- the right panel ---- */
+.panel { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--bg); }
+.p-head { height: 58px; flex: none; display: flex; align-items: flex-end; gap: 22px; padding: 0 40px; border-bottom: 1px solid var(--line); }
+.p-tab { padding-bottom: 15px; font-size: 14px; color: var(--ink3); border-bottom: 2px solid transparent; margin-bottom: -1px; display: flex; gap: 7px; align-items: center; white-space: nowrap; }
+.p-tab.on { color: var(--ink); font-weight: 500; border-color: var(--ink); }
+.p-title { padding-bottom: 17px; font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.p-title i { width: 6px; height: 6px; border-radius: 50%; background: #CFCEC6; }
+.p-act { margin-left: auto; padding-bottom: 14px; font-size: 12.5px; color: var(--ink2); display: flex; gap: 6px; align-items: center; }
+.badge { min-width: 18px; height: 18px; border-radius: 9px; background: #E3E2DA; color: var(--ink2); font-size: 11px; display: inline-grid; place-items: center; padding: 0 5px; font-weight: 500; }
+.p-body { flex: 1; overflow: auto; padding: 26px 24px 140px; position: relative; }
+.back { display: none; }
+
+.ldesc { max-width: 520px; margin: 0 auto 6px; font-size: 13.5px; color: var(--ink2); }
+.legend { max-width: 520px; margin: 8px auto 22px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--ink3); align-items: center; }
+.legend span { display: flex; gap: 6px; align-items: center; }
+.legend i { width: 14px; height: 10px; border-radius: 3px; background: #fff; border: 1px solid var(--line2); }
+.legend i.t { border-left: 3px solid var(--red); }
+.legend i.o { border-style: dashed; background: transparent; }
+.legend .lock { margin-left: auto; }
+.lc { max-width: 680px; margin: 0 auto; position: relative; }
+.resume { max-width: 420px; margin: 0 auto 18px; background: #fff; border: 1.5px solid var(--ink); border-radius: 14px; padding: 13px 14px; }
+.resume small { display: flex; gap: 6px; align-items: center; color: var(--lime-ink); font-size: 11.5px; }
+.resume b { display: block; font-weight: 600; font-size: 14.5px; margin: 6px 0 2px; }
+.resume p { font-size: 12.5px; color: var(--ink2); margin: 0 0 12px; }
+.resume .r { display: flex; gap: 14px; align-items: center; font-size: 12.5px; color: var(--lime-ink); }
+.resume .r .btn-dark { white-space: nowrap; width: auto; height: 32px; padding: 0 12px; font-size: 12.5px; border-radius: 8px; }
+.node { position: relative; margin: 0 auto; width: max-content; max-width: 300px; background: #fff; border: 1px solid #DCDBD3; border-radius: 12px; padding: 6px 14px 7px; text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+.node small { display: block; color: var(--ink2); font-size: 12px; line-height: 1.35; }
+.node b { font-weight: 600; font-size: 13px; line-height: 1.35; display: block; }
+.node.soft b { font-weight: 500; color: var(--ink2); }
+.node.anim { animation: in .35s ease both; }
+.conn { width: 2px; height: 20px; margin: 0 auto; background: #8E9A63; box-shadow: 0 0 7px rgba(181,209,86,.75); }
+.conn.grey { background: #C6C5BC; box-shadow: none; }
+.todaypin { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 2; background: var(--dark); color: #fff; border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 500; display: flex; gap: 6px; align-items: center; }
+.fr { display: grid; grid-template-columns: minmax(0, 1fr) 46px minmax(0, 1fr); align-items: center; position: relative; }
+.fr .a { position: relative; align-self: stretch; display: grid; place-items: center; min-height: 26px; }
+.fr .a::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #BDBCB3; }
+.fr.dash .a::before { background: repeating-linear-gradient(#BDBCB3 0 4px, transparent 4px 8px); }
+.fr.glow .a::before { background: #8E9A63; box-shadow: 0 0 7px rgba(181,209,86,.75); }
+.fr.end .a::before { bottom: 50%; }
+.fr .a > * { position: relative; }
+.fr .l { justify-self: end; padding: 8px 0; } .fr .r { justify-self: start; padding: 8px 0; }
+.pillnode { border: 1px solid var(--line2); background: #fff; border-radius: 999px; padding: 3px 11px; font-size: 12.5px; color: var(--ink2); font-weight: 500; white-space: nowrap; }
+.today { background: var(--dark); color: #fff; border-radius: 999px; padding: 5px 12px; font-weight: 600; font-size: 13px; box-shadow: 0 0 0 4px rgba(181,209,86,.35), 0 0 22px 5px rgba(181,209,86,.55); white-space: nowrap; }
+.dotn { width: 13px; height: 13px; border-radius: 50%; background: #5E6B35; box-shadow: 0 0 0 3px #fff, 0 0 0 4px #CFD8A6; }
+.reddot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px var(--bg); }
+.ring { width: 22px; height: 22px; border-radius: 50%; border: 1.5px dashed #9FB06A; background: var(--bg); }
+.cyc { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #9FB06A; background: var(--bg); display: grid; place-items: center; color: #6E7E3A; }
+.lcard { background: #fff; border-radius: 12px; padding: 11px 14px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 18px rgba(0,0,0,.04); font-size: 13px; width: min(340px, 100%); }
+.lcard .k { font-size: 11.5px; color: var(--ink2); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+.lcard .k i { width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+.lcard q { display: block; font: 15px/1.45 var(--serif); color: var(--ink); }
+.lcard.fresh { box-shadow: 0 0 0 1.5px var(--lime), 0 0 20px rgba(181,209,86,.5); }
+.lcard.test { background: var(--lime-soft); border: 1.5px dashed var(--lime-edge); box-shadow: none; }
+.lcard.test.fresh { box-shadow: 0 0 0 1.5px var(--lime), 0 0 20px rgba(181,209,86,.5); }
+.lcard.test b { font-weight: 600; font-size: 13px; line-height: 1.5; display: block; }
+.lcard .yes { display: inline-flex; gap: 5px; align-items: center; margin-top: 8px; background: #fff; border-radius: 999px; padding: 2px 8px; font-size: 11.5px; color: var(--lime-ink); font-weight: 500; }
+.wherelbl { font-size: 12.5px; color: var(--ink2); font-weight: 500; text-align: center; margin: 6px 0 10px; }
+.lcard.where { margin: 0 0 0 auto; }
+
+.xlist { max-width: 520px; margin: 0 auto; display: grid; gap: 12px; }
+.xlist h5 { font: 500 12px var(--sans); color: var(--ink3); margin: 10px 0 0; text-transform: none; }
+
+.rp { max-width: 488px; margin: 0 auto; }
+.qcard { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.qcard small { font-size: 12px; color: var(--ink); font-weight: 500; }
+.qcard h4 { font-weight: 400; font-size: 14.5px; margin: 6px 0 12px; }
+.qcard p { font-size: 11.5px; color: var(--ink3); margin: 10px 0 0; }
+.rolecard { background: var(--dark); color: #F2F1EB; border-radius: 18px; padding: 18px 20px; position: relative; overflow: hidden; }
+.rolecard::after { content: ""; position: absolute; right: 0; bottom: 0; width: 120px; height: 70px; background-image: radial-gradient(circle, #B5D156 1.4px, transparent 1.7px); background-size: 6px 6px; -webkit-mask-image: radial-gradient(circle at 100% 100%, #000 20%, transparent 70%); mask-image: radial-gradient(circle at 100% 100%, #000 20%, transparent 70%); }
+.rolecard .top { display: flex; gap: 12px; align-items: flex-start; }
+.rolecard .logo2 { width: 38px; height: 38px; border-radius: 10px; background: #F6F5F0; display: grid; place-items: center; flex: none; }
+.rolecard b { font-weight: 500; font-size: 15px; display: block; }
+.rolecard small { color: #A9A8A0; font-size: 12.5px; }
+.rolecard .prem { margin-left: auto; font-size: 12px; color: var(--lime); display: flex; gap: 6px; align-items: center; }
+.rolecard .say { display: flex; gap: 12px; align-items: center; margin: 12px 0 0; font: 17px var(--serif); }
+.rolecard .say .bot { width: 38px; height: 38px; border-radius: 10px; background: #2A2926; display: grid; place-items: center; flex: none; }
+.rolecard hr { border: 0; border-top: 1px solid #34332F; margin: 14px 0 12px 50px; }
+.rolecard p { margin: 0 0 12px 50px; font-size: 12.5px; color: #C9C8C0; max-width: 360px; }
+.rolecard .acts { margin-left: 50px; display: flex; gap: 8px; align-items: center; position: relative; z-index: 1; }
+.rolecard .acts button { height: 30px; padding: 0 12px; border-radius: 9px; font-size: 12.5px; }
+.rolecard .acts .w { background: #F6F5F0; color: var(--dark); }
+.rolecard .acts .o { border: 1px solid #5B5A55; color: #F2F1EB; }
+.rolecard .acts .t { color: #C9C8C0; }
+.nextsearch { font-size: 12.5px; color: var(--ink3); margin: 16px 0; }
+.nextsearch b { color: var(--ink); font-weight: 400; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #BDBCB4; }
+.search { border: 1px dashed var(--line2); border-radius: 14px; padding: 13px 16px; }
+.search .looking { color: var(--ink); font-size: 12.5px; }
+.bar { height: 4px; background: #E5E4DD; border-radius: 2px; margin-top: 12px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--dark); width: 8%; animation: grow 70s linear forwards; }
+@keyframes grow { to { width: 96%; } }
+.week { border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; margin-top: 14px; background: #fff; display: flex; justify-content: space-between; }
+.week small { color: var(--ink3); font-size: 11.5px; display: block; }
+.week b { font-weight: 400; font-size: 13.5px; }
+.offer { margin-top: 14px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px; display: flex; gap: 12px; align-items: flex-start; }
+.offer .ic { width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--line); display: grid; place-items: center; flex: none; }
+.offer b { font-weight: 500; font-size: 13.5px; display: block; }
+.offer p { margin: 2px 0 10px; font-size: 12.5px; color: var(--ink2); }
+.offer .acts { display: flex; gap: 8px; }
+.offer .acts button { height: 30px; padding: 0 12px; border-radius: 9px; font-size: 12.5px; }
+.modal { position: absolute; inset: 0; background: rgba(246,245,240,.7); display: grid; place-items: start center; padding: 24px; z-index: 5; }
+.modal .card { width: min(440px, 100%); padding: 20px 22px; font-size: 13px; color: var(--ink2); }
+.modal h4 { font-weight: 500; font-size: 16px; color: var(--ink); margin: 0 0 8px; }
+
+.trainl { background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.trainl div { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #EFEEE8; font-size: 13.5px; }
+.trainl div:last-child { border-bottom: 0; }
+.trainl .ic { color: var(--ink3); width: 18px; }
+.trainl button { margin-left: auto; height: 28px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--line2); font-size: 12.5px; background: #fff; }
+.trainl button.d { background: var(--dark); color: #fff; border-color: var(--dark); }
+.eng { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; font-size: 13.5px; }
+.eng span { margin-right: auto; }
+.co { position: relative; height: 100%; min-height: 480px; }
+.co input { height: 32px; border-radius: 9px; border: 1px solid var(--line); background: #fff; padding: 0 12px 0 30px; font-size: 13px; width: 200px; }
+.co .tile { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: 96px; height: 96px; border-radius: 22px; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 6px rgba(181,209,86,.25), 0 10px 30px rgba(0,0,0,.08); }
+.co .foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--ink2); }
+.co .foot .nx { background: var(--dark); color: #fff; border-radius: 10px; padding: 6px 10px; display: flex; gap: 8px; align-items: center; }
+.side { position: absolute; top: 0; right: 0; bottom: 0; width: min(330px, 100%); background: #fff; border-left: 1px solid var(--line); padding: 16px; z-index: 4; box-shadow: -10px 0 30px rgba(0,0,0,.05); }
+.side .chips .chip { font-size: 12px; }
+
+/* ---- the beach ---- */
+.stage { flex: 1; display: grid; place-items: center; padding: 16px; min-height: 0; position: relative; }
+.bframe { position: relative; border-radius: 22px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.13); background: #68C2D3; touch-action: none; user-select: none; -webkit-user-select: none; }
+.bframe canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; cursor: grab; }
+.bframe canvas:active { cursor: grabbing; }
+.btop { position: absolute; left: 0; right: 0; top: 0; padding: 6px 10px 0; color: #212123; text-align: center; pointer-events: none; font-family: var(--pixel); }
+.btop svg { width: 132px; height: 32px; margin: 0 auto; overflow: visible; }
+.btop .goal { display: inline-block; font-size: 12.5px; line-height: 1.2; margin-top: 4px; background: rgba(242,240,229,.85); border-radius: 4px; padding: 1px 6px; }
+.bbanner { position: absolute; top: 58px; left: 50%; transform: translateX(-50%); font: 600 14px var(--pixel); background: #F2F0E5; border: 2px solid #212123; padding: 2px 9px; border-radius: 4px; color: #212123; opacity: 0; transition: opacity .25s; white-space: nowrap; pointer-events: none; }
+.bhint { position: absolute; bottom: 58px; left: 50%; transform: translateX(-50%); font: 13px var(--pixel); background: rgba(53,43,66,.92); color: #F2F0E5; padding: 3px 9px; border-radius: 4px; opacity: 0; transition: opacity .2s; white-space: nowrap; pointer-events: none; }
+.bsit { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font: 600 13px var(--pixel); background: #F2F0E5; color: #212123; border: 2px solid #212123; border-radius: 6px; padding: 5px 10px; box-shadow: 0 2px 0 #212123; white-space: nowrap; }
+.bsit.on { background: #352B42; color: #F2F0E5; }
+.bsit[disabled] { opacity: .5; }
+.bcard { position: absolute; left: 14px; right: 14px; top: 50%; transform: translateY(-50%); background: #352B42; color: #F2F0E5; border-radius: 10px; padding: 18px 16px 16px; font-family: var(--pixel); text-align: center; box-shadow: 0 4px 0 #212123; }
+.bcard h3 { font: 600 19px/1.2 var(--pixel); margin: 0 0 10px; }
+.bcard p { font-size: 13.5px; line-height: 1.35; margin: 0 0 14px; color: #E5CEB4; }
+.bcard button { font: 600 14px var(--pixel); background: #F2F0E5; color: #212123; border: 2px solid #212123; border-radius: 6px; padding: 6px 16px; }
+.leave { margin-left: auto; padding-bottom: 14px; font-size: 12.5px; color: var(--ink2); }
+
+/* ---- notes ---- */
+#notes { position: fixed; right: 14px; bottom: 14px; width: 318px; max-height: calc(100% - 28px); overflow: auto; background: #1D1B26; color: #E9E6F5; border-radius: 14px; font: 12.5px/1.5 var(--sans); box-shadow: 0 14px 40px rgba(0,0,0,.28); z-index: 60; }
+#notes.min { width: auto; overflow: visible; }
+#notes .nh { display: flex; align-items: center; gap: 8px; padding: 11px 12px 10px 14px; border-bottom: 1px solid #2F2C3B; position: sticky; top: 0; background: #1D1B26; z-index: 1; }
+#notes.min .nh { border: 0; cursor: pointer; }
+#notes .nh b { font-weight: 600; font-size: 12.5px; white-space: nowrap; } #notes .nh span { white-space: nowrap; }
+#notes .nh span { color: #9C97B3; font-size: 11.5px; }
+#notes .nb { padding: 12px 14px 14px; }
+#notes .x { margin-left: auto; color: #9C97B3; width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; }
+#notes .x:hover { background: #2F2C3B; }
+#notes .at { font: 11.5px var(--mono); color: #B7B2CC; }
+#notes .tag { display: inline-block; font: 500 10.5px var(--mono); border-radius: 5px; padding: 2px 6px; margin-left: 6px; vertical-align: 1px; }
+#notes .tag.rec { background: #34313F; color: #D6D2E6; }
+#notes .tag.chg { background: #4A3A12; color: #F4D27A; }
+#notes .tag.new { background: var(--violet); color: #fff; }
+#notes h5 { font: 600 14px/1.3 var(--sans); margin: 6px 0 6px; color: #fff; }
+#notes p { margin: 0 0 8px; color: #D2CEE2; }
+#notes h6 { font: 500 11px var(--mono); color: #8F8AA8; margin: 12px 0 6px; letter-spacing: .03em; text-transform: uppercase; }
+#notes code { font: 11.5px/1.55 var(--mono); color: #CFC7FF; display: block; white-space: pre-wrap; word-break: break-word; }
+#notes .feed { background: #15131C; border-radius: 8px; padding: 8px 10px; max-height: 150px; overflow: auto; }
+#notes .feed div { font: 11px/1.5 var(--mono); color: #B8B2D6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#notes .feed div b { color: #E3DDFF; font-weight: 500; }
+#notes .jump { display: flex; flex-wrap: wrap; gap: 5px; }
+#notes .jump button, #notes .seg button, #notes .bots button { background: #2B2837; color: #DAD6EA; border-radius: 7px; padding: 4px 8px; font-size: 11.5px; }
+#notes .jump button:hover, #notes .bots button:hover { background: #3A3650; }
+#notes .jump button.on { background: var(--violet); color: #fff; }
+#notes .opts { display: flex; gap: 12px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+#notes select { background: #2B2837; color: #E9E6F5; border: 0; border-radius: 7px; padding: 5px 8px; font: 12px var(--sans); max-width: 180px; }
+#notes .seg { display: flex; background: #2B2837; border-radius: 8px; padding: 2px; }
+#notes .seg button { background: none; }
+#notes .seg button.on { background: #4A4562; color: #fff; }
+#notes label { display: flex; gap: 6px; align-items: center; color: #D2CEE2; font-size: 12px; cursor: pointer; }
+#notes label input { accent-color: var(--violet); }
+#notes .bots { display: flex; gap: 5px; flex-wrap: wrap; }
+#toast { position: fixed; left: 50%; top: 18px; transform: translate(-50%, -8px); background: var(--dark); color: #fff; border-radius: 10px; padding: 8px 14px; font-size: 13px; opacity: 0; transition: opacity .2s, transform .2s; z-index: 70; pointer-events: none; max-width: calc(100% - 32px); }
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+.mob { display: none !important; }
+@media (max-width: 880px) {
+  .mob { display: grid !important; }
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .sb { display: none; }
+  .sb.open { display: flex; position: fixed; top: 0; bottom: 0; left: 0; width: 260px; background: var(--bg); z-index: 30; box-shadow: 10px 0 40px rgba(0,0,0,.15); }
+  .chat { border: 0; }
+  .panel { position: fixed; inset: 0; z-index: 20; display: none; }
+  body.view-panel .panel { display: flex; }
+  .p-head { padding: 0 14px; gap: 16px; overflow-x: auto; }
+  .back { display: flex; align-items: center; gap: 2px; padding-bottom: 15px; font-size: 13.5px; color: var(--ink2); }
+  .p-body { padding: 20px 16px 160px; }
+  .fr { grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr); }
+  .lcard { padding: 10px 12px; } .lcard q { font-size: 14px; }
+  .chat-list { padding: 18px 16px 8px; }
+  .agents { grid-template-columns: 1fr; }
+  .land-nav nav a:not(:last-child) { display: none; }
+  .stage { padding: 0; }
+  .bframe { border-radius: 0; box-shadow: none; }
+  #notes { left: 10px; right: 10px; width: auto; bottom: 10px; max-height: 48%; }
+  #notes.min { left: auto; bottom: 132px; right: 8px; }
+  .landing ~ #notes.min, body:not(:has(.app)) #notes.min { bottom: 10px; }
+  .rolecard p, .rolecard .acts { margin-left: 0; } .rolecard hr { margin-left: 0; }
+}
+</style>
+</head>
+<body class="mark">
+<div id="app"></div>
+<aside id="notes" aria-label="Notes about this mock"></aside>
+<div id="toast" role="status"></div>
+<noscript>This mock needs JavaScript.</noscript>
+<script>
+'use strict';
+
+// ============================================================================
+// Small helpers
+// ============================================================================
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const L = (en, pt) => ({ en, pt });
+const tr = (v) => (v == null ? '' : typeof v === 'function' ? tr(v()) : typeof v === 'object' ? (v[S.lang] ?? v.en) : String(v));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const Q = new URLSearchParams(location.search);
+
+// Every flow runs as one async script. Jumping cancels it: its sleeps and
+// waits reject with Cancel, and a new script starts from the chosen step.
+let RUN = 0;
+class Cancel extends Error {}
+const pending = new Map();
+function sleep(ms) {
+  const r = RUN;
+  return new Promise((res, rej) => setTimeout(() => (r === RUN ? res() : rej(new Cancel())), ms * S.pace));
+}
+function waitFor(key) { return new Promise((res, rej) => pending.set(key, { res, rej })); }
+function answer(key, v) { const p = pending.get(key); if (p) { pending.delete(key); p.res(v); } }
+function cancelAll() { RUN++; for (const [, p] of pending) p.rej(new Cancel()); pending.clear(); }
+function run(fn) { cancelAll(); fn().catch((e) => { if (!(e instanceof Cancel)) console.error(e); }); }
+
+function toast(t) {
+  const el = $('#toast');
+  el.textContent = tr(t);
+  el.classList.add('on');
+  clearTimeout(toast.h);
+  toast.h = setTimeout(() => el.classList.remove('on'), 2200);
+}
+const NOT_IN = L('Not in the recording, so not rebuilt here.', 'Não aparece na gravação, então não foi refeito aqui.');
+
+// ============================================================================
+// Icons
+// ============================================================================
+
+const I = {
+  logo: (s = 20) => `<svg width="${s}" height="${s * 0.55}" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 0L9 6L0 12ZM22 0L13 6L22 12Z" fill="currentColor"/><circle cx="11" cy="6" r="2.1" fill="currentColor"/></svg>`,
+  face: `<svg viewBox="0 0 60 66" aria-hidden="true"><ellipse cx="30" cy="63" rx="15" ry="2.6" fill="#000" opacity=".07"/><rect x="6" y="3" width="48" height="40" rx="10" fill="#fff" stroke="#ECEBE5"/><rect x="21.5" y="17" width="3.6" height="8.5" rx="1" fill="#141412"/><rect x="34.9" y="17" width="3.6" height="8.5" rx="1" fill="#141412"/><path d="M17 44.5L29 50.5L17 56.5ZM43 44.5L31 50.5L43 56.5Z" fill="#141412"/><circle cx="30" cy="50.5" r="3.1" fill="#E5573F"/></svg>`,
+  mini: `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="4.4" y="3" width="1.6" height="3.4" rx=".6" fill="#141412"/><rect x="10" y="3" width="1.6" height="3.4" rx=".6" fill="#141412"/><path d="M3 9.5L7.6 11.5L3 13.5ZM13 9.5L8.4 11.5L13 13.5Z" fill="#141412"/><circle cx="8" cy="11.5" r="1.1" fill="#E5573F"/></svg>`,
+  sparkle: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 2.5v3M6 8.5v3M2.5 7h3M8.5 7h3" stroke-linecap="round"/><path d="M12 10.5v3M10.5 12h3" stroke-linecap="round"/></svg>`,
+  phone: `<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.6 1.5l2 .2 1.1 3-1.4 1.1a8.6 8.6 0 004.9 4.9l1.1-1.4 3 1.1.2 2c0 .7-.6 1.2-1.3 1.2C7.4 13.6 2.4 8.6 2.4 2.8c0-.7.5-1.3 1.2-1.3z"/></svg>`,
+  mic: `<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"/><path d="M3.5 7.5a4.5 4.5 0 009 0M8 12v2.5" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>`,
+  arrow: `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  plus: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke-linecap="round"/></svg>`,
+  check: `<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  lock: `<svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.5"/><path d="M5.2 7V5a2.8 2.8 0 015.6 0v2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>`,
+  explore: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2.2M8 12.3v2.2M1.5 8h2.2M12.3 8h2.2M3.4 3.4l1.5 1.5M11.1 11.1l1.5 1.5M3.4 12.6l1.5-1.5M11.1 4.9l1.5-1.5" stroke-linecap="round"/></svg>`,
+  inbox: `<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M2 9h3.2l1 1.6h3.6l1-1.6H14"/></svg>`,
+  beach: `<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="11.5" cy="4.5" r="2"/><path d="M1.5 11c1.2-1 2.3-1 3.5 0s2.3 1 3.5 0 2.3-1 3.5 0 1.7.9 2.5.4M1.5 14h13" stroke-linecap="round"/></svg>`,
+  menu: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke-linecap="round"/></svg>`,
+  left: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  x: `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round"/></svg>`,
+  cap: `<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 3L1 6.5 8 10l7-3.5zM3.5 8.2v3C5 12.6 11 12.6 12.5 11.2v-3L8 10.5z"/></svg>`,
+  bldg: `<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 14V3.5L9 2v12zM10 14V6l3 1v7z" opacity=".75"/></svg>`,
+  doc: `<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/></svg>`,
+  test: `<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2.5L14 13.5H2z" stroke-linejoin="round"/></svg>`,
+  cycle: `<svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 6a5.5 5.5 0 00-10-1M3 10a5.5 5.5 0 0010 1" stroke-linecap="round"/></svg>`,
+  enot: `<svg width="22" height="18" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 3l4 3h12l4-3-1 7c-2 2-5 3-9 3s-7-1-9-3z" fill="#141412"/><circle cx="8.5" cy="8.5" r="1.4" fill="#fff"/><circle cx="15.5" cy="8.5" r="1.4" fill="#fff"/><path d="M8 15.5a6 6 0 018 0" stroke="#141412" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="12" cy="18" r="1.2" fill="#141412"/></svg>`,
+  robot: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#D6D5CD" stroke-width="1.3" aria-hidden="true"><rect x="3" y="4" width="10" height="8" rx="2.5"/><path d="M6 7.5v1M10 7.5v1M6.5 10.5h3" stroke-linecap="round"/></svg>`,
+  search: `<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14" stroke-linecap="round"/></svg>`,
+  chev: `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke-linecap="round"/></svg>`,
+  chat: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" stroke-linejoin="round"/></svg>`,
+};
+const ldots = '<span class="ldots"><i></i><i></i><i></i><i></i><i></i></span>';
+
+// ============================================================================
+// What the recording showed: Jovi's profile and the first conversation
+// ============================================================================
+
+const PERSON = { name: 'Jovi Depine', email: 'depinejovi@gma…', initials: 'JD', linkedin: 'jovidepine' };
+
+const EXPERIENCE = [
+  ['Senior Product Designer', 'Luzia', L('2026 – today', '2026 – hoje'), '#E86A3B'],
+  ['Founder', 'Studio Poniwass', L('2025 – today', '2025 – hoje'), '#C93A4A'],
+  ['Community Lead', 'Brazilian Chamber of Digital Commerce', '2024 – …', '#5BAF8A'],
+  ['Lead Product Designer, Competitive Systems & Retention', 'Recall Labs', '2025 – 2026', '#141412'],
+  ['Head of Product', 'NUVIDIO', '2024 – 2025', '#2B2350'],
+  ['Product Manager', 'NUVIDIO', '2024', '#2B2350'],
+  ['User Experience Designer', 'NUVIDIO', '2023 – 2024', '#2B2350'],
+  ['Product Designer', 'GoodGame Labs', '2023 – 2024', null],
+  ['UI Designer', 'Dias Costa Advogados', '2022 – 2023', '#1E3A4F'],
+  ['Junior Lawyer', 'Luz Advogados Associados', '2022', null],
+  ['Intern', 'Luz Advogados Associados', '2017 – 2021', null],
+];
+const EDUCATION = [
+  ['Postgraduate Degree, UX & Product Design', 'PUC Minas · 2023 – 2024'],
+  ['Bachelor of Laws - LLB, Law', 'PUC Minas · 2017 – 2021'],
+  ['Accessibility Foundations', 'Uxcel · 2025'],
+  ['UI Components I', 'Uxcel · 2025'],
+  ['UX Design Foundations', 'Uxcel · 2025'],
+  ['Wireframing', 'Uxcel · 2025'],
+  ['Roadmap e Priorização', 'Escola PM3 · 2025'],
+  ['Assédio Moral e Sexual no Trabalho', 'Senado Federal · 2022'],
+  ['EFSET English Certificate 82/100 (C2 Advanced)', 'EF Standard English Test (EF SET) · 2022'],
+  ['Inovações da Lei 14.195/2021', 'Escola Superior de Advocacia Nacional · 2022'],
+  ['Política Contemporânea', 'Senado Federal · 2021'],
+  ['Lei de Acesso à Informação', 'Senado Federal · 2021'],
+];
+const SKILLS = ['Product Design', 'Product Strategy', 'Design Systems', 'User Research', 'Interaction Design', 'Prototyping', 'Analytics', 'Artificial Intelligence (AI)', 'JavaScript', 'Godot', 'Systems Design', 'Game Design'];
+const LANGS = [L('English · full professional', 'Inglês proficiência profissional completa'), L('French · elementary', 'Francês proficiência elementar'), L('Spanish · limited working', 'Espanhol proficiência profissional limitada')];
+// The past on the line, oldest first. soft = a course, drawn lighter.
+const PATH = [
+  ['2017', 'PUC Minas', 'Bachelor of Laws - LLB, Law'], ['2017', 'Luz Advogados Associados', 'Intern'],
+  ['2021', 'Senado Federal', 'Lei de Acesso à Informação', 1], ['2021', 'Senado Federal', 'Política Contemporânea', 1],
+  ['2022', 'Luz Advogados Associados', 'Junior Lawyer'], ['2022', 'Senado Federal', 'Assédio Moral e Sexual no Trabalho', 1],
+  ['2022', 'EF Standard English Test (EF SET)', 'EFSET English Certificate 82/100 (C2 Advanced)', 1],
+  ['2022', 'Escola Superior de Advocacia Nacional', 'Inovações da Lei 14.195/2021', 1], ['2022', 'Dias Costa Advogados', 'UI Designer'],
+  ['2023', 'PUC Minas', 'Postgraduate Degree, UX & Product Design'], ['2023', 'GoodGame Labs', 'Product Designer'],
+  ['2023', 'NUVIDIO', 'User Experience Designer'], ['2024', 'NUVIDIO', 'Product Manager'], ['2024', 'NUVIDIO', 'Head of Product'],
+  ['2024', 'Brazilian Chamber of Digital Commerce', 'Community Lead'], ['2025', 'Escola PM3', 'Roadmap e Priorização', 1],
+  ['2025', 'Uxcel', 'UI Components I', 1], ['2025', 'Uxcel', 'UX Design Foundations', 1], ['2025', 'Uxcel', 'Wireframing', 1],
+  ['2025', 'Recall Labs', 'Lead Product Designer, Competitive Systems & Retention'], ['2025', 'Uxcel', 'Accessibility Foundations', 1],
+  ['2025', 'Studio Poniwass', 'Founder'],
+];
+
+const INTRO = [
+  L("Hi, I'm Thomas, your career agent.", 'Oi, eu sou o Thomas, seu agente de carreira.'),
+  L('I work for you, never for a company.', 'Trabalho para você, nunca para uma empresa.'),
+  L("I've already left a first guess about you. You just confirm.", 'Já deixei um primeiro palpite sobre você. Só você confirma.'),
+];
+const OPENING = L(
+  "I saw your LinkedIn: you left law, went through design and product management, and today you're a Senior Product Designer at Luzia. Before suggesting where to go, I want to get to know you beyond LinkedIn. About five questions, about five minutes, and you can stop whenever you like.",
+  'Vi seu LinkedIn: você saiu da advocacia, passou pelo design e pela gestão de produto, e hoje tá como Senior Product Designer na Luzia. Antes de sugerir por onde ir, quero te conhecer além do LinkedIn. São umas cinco perguntas, uns cinco minutos, e dá para parar quando quiser.');
+// The five questions and Jovi's answers, as typed in the recording.
+const QS = [
+  { key: 'today', step: 'q1',
+    q: L("Tell me, what's your work as a Senior Product Designer today, in your words?", 'Me conta, como é seu trabalho hoje de Senior Product Designer, nas suas palavras?'),
+    a: L('very focused on expanding AI products, thinking up new things, creating new experiences. the latest, Luzia Games / Create, has already reached 1 million monthly users',
+      'muito focado em expansao de produtos de IA, pensar em coisas novas, criar experiencias novas, a mais recente, o Luzia Games / Create, já atingiu 1 milhao de usuarios mensais'),
+    cap: L('On your line · Today', 'Na sua linha · Hoje') },
+  { key: 'where', step: 'q2',
+    q: L('In this job, an idea of yours can land in a lot of people\'s routine. Looking ahead, where do you want to get on this AI path? It can be vague.',
+      'Nesse trabalho, uma ideia sua já pode cair na rotina de muita gente. Olhando pra frente, aonde você quer chegar com esse caminho de IA? Pode ser vago.'),
+    chip: L("Don't know yet.", 'Ainda não sei.'),
+    a: L("AI is like learning to use the web at the turn of the millennium. fundamental, and it'll become basic in the future. i just want to be as capable as possible to keep inventing the future, that's what i like and want to do more of, creating things that don't exist.",
+      'IA é como aprender a usar a web ou coisa assim na virada do milenio. fundamental e se tornará basilar no futuro. só quero estar o mais capacitado possível para continuar inventando o futuro, é disso que eu gosto e quero fazer mais, criar coisas que nao existem.'),
+    cap: L('On your line · Where you want to get', 'Na sua linha · Onde você quer chegar') },
+  { key: 'way', step: 'q3',
+    q: L("What's getting in the way today of creating more things that don't exist yet?", 'O que tá te atrapalhando hoje a criar mais coisas que ainda não existem?'),
+    a: L('space! somewhere that needs it.', 'espaço! algum lugar que precise disso.'),
+    cap: L('On your line · On the way', 'Na sua linha · No caminho') },
+  { key: 'absorb', step: 'q4',
+    q: L('For you, it matters whether the idea becomes a priority day to day. Now tell me: what was the last task that hooked you so much you didn\'t see the time go by?',
+      'Pra você, importa se a ideia vira prioridade no dia a dia. Agora me fala: qual foi a última tarefa que te prendeu tanto que você nem viu o tempo passar?'),
+    a: L("right now i'm building an MMORPG, no name yet, but i've been working on it for over a year. the idea is a simulation of a virtual world, something like that.. i want to push what conflict between players means. economic, emotional, PvP conflict, anyway... the UX and psychology of players is endlessly interesting to me",
+      'atualmente estou desenvolvendo um MMORPG, sem nome ainda, mas que tem masi de ano em que trabalho nele. a ideia é uma simulacao de um mundo virtual, algo assim..quero extrapolar o que significa conflito entre jogadores. conflito economico, emocional, PVP, enfim...a UX e psicologia de jogadores é algo infinitamente interessante para mim'),
+    cap: L('On your line · No date', 'Na sua linha · Sem data') },
+  { key: 'rule', step: 'q5',
+    q: L('In this game, the rules also shape the relationships between players. What was the last rule in the MMORPG you changed thinking about how players would deal with each other?',
+      'Nesse jogo, as regras também moldam as relações entre jogadores. Qual foi a última regra do MMORPG que você mudou pensando em como os jogadores lidariam uns com os outros?'),
+    a: L("the bounty / rewards system. players can do whatever they want, but breaking the rules adds a bounty, which adds a cat-and-mouse layer between rule breakers and rule defenders. it came from player profiles who just want to do their own thing, making items and stuff to sell -- and they were getting messed with by hardcore players who wanted to bother others. creating this 'organic' police force made a new fantasy for players that didn't exist before: protecting the innocent",
+      'o sistema de Bounties / recompensas. jogadores podem fazer o que quiserem, mas quebrar as regras adiciona uma recompensa, o que adiciona uma camada de gato e rato entre quebradores de norma e defensores da norma. mas isso veio porque tem perfis de jogadores que querem só ficar na deles fazendo items e coisas para vender -- e eram arapalhados por jogadores hardcore que queriam atazanar os outros. criar essa força policial "organica" criou uma nova fantasia para jogadores que nao existia antes: de proteger inocentes'),
+    cap: null },
+];
+const CLOSING = L('Thanks. That closes our first conversation, and everything here is already open to you. Before you choose where to go next, one thing I noticed:',
+  'Obrigado. Isso fecha a nossa primeira conversa, e tudo aqui já está aberto para você. Antes de você escolher por onde seguir, uma coisa que eu notei:');
+const GUESS = {
+  h: L('I think you try to resolve friction by giving people a new role, instead of just limiting what they can do.', 'Você, eu acho, procura resolver atritos dando às pessoas um papel novo, em vez de só limitar o que elas podem fazer.'),
+  p: L("I'd start, in the next two weeks, by picking a friction in a product you already work on and taking someone from engineering a draft of how another user could help resolve it.",
+    'Eu começaria, nas próximas duas semanas, escolhendo um atrito de um produto em que você já trabalha e levando a alguém da engenharia um rascunho de como outro usuário poderia ajudar a resolvê-lo.'),
+};
+const REACT = [
+  { v: 'fits', t: L("That's it", 'É isso'), said: L("That's it.", 'É isso.') },
+  { v: 'not_quite', t: L('Not quite', 'Não é bem isso'), said: L('Not quite.', 'Não é bem isso.') },
+  { v: 'set_aside', t: L('Leave this guess aside', 'Deixa esse palpite de lado'), said: L('Leave this guess aside.', 'Deixa esse palpite de lado.') },
+];
+const DEAL = L('Deal. It stays in Explore together, and the suggestion becomes your first thread.', 'Combinado. Fica em Explorar juntos, e a sugestão vira o seu primeiro fio.');
+const OFFER = L("That one came from what you told me. There's one thing I can't learn by asking: two minutes on a beach, nothing to win. Afterwards I'll tell you what I saw.",
+  'Esse veio do que você me contou. Tem uma coisa que eu não consigo saber perguntando: dois minutos numa praia, nada pra ganhar. Depois eu te conto o que eu vi.');
+const YOU_CHOOSE = L('From here, you choose.', 'Daqui, você escolhe.');
+const FORK = {
+  title: L('Where do you want to go next?', 'Por onde você quer seguir?'),
+  beach: [L('Two minutes on a beach', 'Dois minutos numa praia'), L("Something I can't learn by asking", 'Uma coisa que não dá pra saber perguntando')],
+  explore: [L('Explore what came up', 'Explorar o que apareceu'), L('What I noticed, an open question and three threads', 'O que eu notei, uma pergunta em aberto e três fios')],
+  roles: [L('See roles', 'Ver vagas'), L('Two practical questions, and I search', 'Duas perguntas práticas, e eu busco')],
+  call: [L('Call Thomas', 'Ligar pro Thomas'), L('10 min by voice, about what came up here', '10 min por voz, sobre o que apareceu aqui')],
+  stay: L("I'll stay on my line for now", 'Fico na minha linha por agora'),
+};
+
+// ============================================================================
+// State
+// ============================================================================
+
+const S = {
+  lang: Q.get('lang') === 'pt' ? 'pt' : 'en', mark: true, notesMin: innerWidth < 700, pace: Q.get('fast') ? 0.25 : 1,
+  screen: 'landing', step: 'landing', feed: [],
+};
+function freshApp() {
+  Object.assign(S, {
+    msgs: [], introBubbles: [], introStage: 0, thinking: false, head: 'first', answers: {}, resume: false,
+    panel: 'line', fresh: null, guess: null, explore: 0, tests: [], gap: null,
+    beach: { status: 'none', source: null, result: null, reaction: null },
+    roles: { step: 0, offerShown: false, offerOff: false, modal: false }, company: false,
+    thread: null, view: 'chat', composer: null, sbOpen: false,
+  });
+}
+freshApp();
+
+const STEPS = {
+  landing: { at: '0:00', tag: 'rec', t: L('Landing', 'Landing'), p: L("Tynel's home page. Two agents: Thomas for professionals, Tina for companies.", 'A home do Tynel. Dois agentes: Thomas para profissionais, Tina para empresas.') },
+  signin: { at: '0:05', tag: 'rec', t: L('Sign in', 'Entrar'), p: L("LinkedIn or email. In the recording, LinkedIn's own pages took 90 seconds of device checks (0:09 to 1:30). This mock skips them and never asks for a password.", 'LinkedIn ou e-mail. Na gravação, as páginas do próprio LinkedIn levaram 90 segundos de verificação (0:09 a 1:30). Este mock pula essa parte e nunca pede senha.') },
+  reading: { at: '1:30', tag: 'rec', t: L('Reading your LinkedIn', 'Lendo seu LinkedIn'), p: L('Tynel reads the profile: experience, education, skills, languages. What is on paper.', 'O Tynel lê o perfil: experiência, formação, competências, idiomas. O que está no papel.') },
+  check: { at: '1:40', tag: 'rec', t: L('Is everything right?', 'Está tudo certo?'), p: L("The person checks what was read, and agrees that companies can see the profile without a name. The line's promise, \"no company sees\", starts here.", 'A pessoa confere o que foi lido e aceita que empresas vejam o perfil sem nome.') },
+  whatsapp: { at: '1:48', tag: 'rec', t: L('WhatsApp', 'WhatsApp'), p: L('A way to bring them back. The number in this mock is made up.', 'Um jeito de trazer a pessoa de volta. O número aqui é inventado.') },
+  intro: { at: '2:05', tag: 'rec', t: L('Thomas sets out the deal', 'O Thomas apresenta o combinado'), p: L('Five questions, about five minutes, then the roles. You leave with your line, what I notice in you, and a list of roles. Keep that promise in mind: the beach must not stand between the conversation and the roles.', 'Cinco perguntas, uns cinco minutos, depois as vagas.') },
+  q1: { at: '2:24', tag: 'rec', t: L('Question 1 of 5', 'Pergunta 1 de 5'), p: L('Each answer lands on the line, in your words. Tap the box at the bottom to fill in what Jovi typed, or write your own.', 'Cada resposta vai pra linha, nas suas palavras. Toque na caixa embaixo pra preencher o que o Jovi digitou, ou escreva a sua.') },
+  q2: { at: '2:56', tag: 'rec', t: L('Question 2 of 5', 'Pergunta 2 de 5'), p: L('Where you want to get. Lands at the end of the line.', 'Onde você quer chegar. Vai pro fim da linha.') },
+  q3: { at: '3:46', tag: 'rec', t: L("Question 3 of 5: what's in the way", 'Pergunta 3 de 5: o que atrapalha'), p: L('"space! somewhere that needs it." Lands in On the way. The neighbour on the beach takes exactly that, and Thomas can name the gap afterwards.', '"espaço! algum lugar que precise disso." O vizinho na praia toma exatamente isso.') },
+  q4: { at: '4:17', tag: 'rec', t: L('Question 4 of 5', 'Pergunta 4 de 5'), p: L('What absorbs you. Said, not done.', 'O que te prende. Dito, não feito.') },
+  q5: { at: '5:16', tag: 'rec', t: L('Question 5 of 5', 'Pergunta 5 de 5'), p: L('A follow-up on the last answer.', 'Um aprofundamento da última resposta.') },
+  guess: { at: '6:34', tag: 'rec', t: L("Thomas's guess", 'O palpite do Thomas'), p: L('One sentence about you, built from what you said, with three buttons and something to try. This card is the grammar the beach result reuses.', 'Uma frase sobre você, feita do que você disse, com três botões e algo pra testar. O resultado da praia usa esse mesmo formato.') },
+  fork: { at: '6:55', tag: 'chg', t: L('Where next? This is the slot', 'Por onde seguir? Este é o lugar'), p: L("Changed from the recording: one offer line from Thomas, and the beach as the first option. Everything else on the card is as recorded. The roles stay one tap away, so the promise holds.", 'Mudou em relação à gravação: uma fala de oferta do Thomas e a praia como primeira opção. O resto do card é como gravado.'),
+    rec: 'first_conversation_closed {questions_answered, guess_reaction}\ngame_offered {slot: after_guess, position: 1}\nfork_choice {beach | roles | explore | call | stay}' },
+  beach: { at: null, tag: 'new', t: L('On the beach', 'Na praia'), p: L('A stand-in so the flow plays end to end; the real game is mid_prototype_4. The same day for everyone: the tide at 0:28, a kid at 0:52, the neighbour at 1:16, sunset at 1:38. Thomas stays in the chat; the beach takes the page.', 'Um substituto pra jogar o fluxo inteiro; o jogo de verdade é o mid_prototype_4. O mesmo dia pra todos: maré, criança, vizinho, pôr do sol.'),
+    rec: 'session_start {source}\nfirst_touch · grab {from} · drop {grains, wet, near_teddy, seaward_of_teddy}\nsetback {type, lost, teddy_moved}\nfirst_grab_after_setback {setback, ms}\nreturned_to_teddy · sit · stand · session_end', bots: true },
+  result: { at: null, tag: 'new', t: L('What Thomas saw', 'O que o Thomas viu'), p: L("Thomas's guess card from 6:34, built from what you did: the claim, the three moments as evidence, how sure, something to try at the first real no, and Tynel's three buttons. If what you said and did point different ways, Thomas asks, and it goes to Explore together as an open question.", 'O card de palpite do Thomas, feito do que você fez.'),
+    rec: 'result_shown {level, confidence}\nmoments_expanded\nresult_reaction {fits | not_quite | set_aside}\nreading_kept {in: explore_together}' },
+  fork2: { at: '6:55', tag: 'chg', t: L('Where next? again', 'Por onde seguir? de novo'), p: L('The same card, without the beach. A replay would be a different situation; the retest comes weeks later with a different script.', 'O mesmo card, sem a praia.') },
+  explore: { at: '7:05', tag: 'rec', t: L('Explore what came up', 'Explorar o que apareceu'), p: L('In the recording this thread ran 9.5 minutes, about fifteen questions with no count. Only its opening is rebuilt. The beach is the bounded alternative: two minutes, a day you can see.', 'Na gravação esse fio durou 9,5 minutos. Só a abertura foi refeita.') },
+  roles: { at: '17:00', tag: 'chg', t: L('Roles, and the second slot', 'Vagas, e o segundo lugar'), p: L("As recorded: two practical questions, one role, the search still running. New: while it runs, the beach is offered once, if it wasn't played. The second question is inferred from the search line; the recording skipped past it.", 'Como gravado: duas perguntas, uma vaga, a busca rodando. Novo: enquanto ela roda, a praia é oferecida uma vez.'),
+    rec: 'game_offered {slot: during_search}\nsession_start {source: during_search}' },
+  companies: { at: '16:48', tag: 'rec', t: L('Companies', 'Empresas'), p: L('As recorded.', 'Como gravado.') },
+  train: { at: '16:36', tag: 'rec', t: L('Train', 'Treinar'), p: L('As recorded. "After a hard interview" is where Thomas would send someone after a real setback, worded for where they sit on the axis.', 'Como gravado.') },
+  tracking: { at: null, tag: 'new', t: L('Tracking', 'Acompanhando'), p: L('Never opened in the recording. In game_in_tynel.md this is where real setbacks land, and where the beach reading gets checked.', 'Não aparece na gravação.'),
+    rec: 'real_setback {kind: intro_declined | no_reply | rejected}\nafter_real_setback {ms_to_next_action, kind}' },
+  explorex: { at: null, tag: 'new', t: L('Explore together', 'Explorar juntos'), p: L('Never opened in the recording. Rebuilt from what the intro promised: what I noticed, open questions, threads.', 'Não aparece na gravação.') },
+};
+const JUMPS = [
+  ['landing', L('Landing', 'Landing')], ['signin', L('Sign in', 'Entrar')], ['reading', L('LinkedIn', 'LinkedIn')], ['check', L('Is it right?', 'Tá certo?')],
+  ['whatsapp', L('WhatsApp', 'WhatsApp')], ['intro', L('Thomas', 'Thomas')], ['q1', L('5 questions', '5 perguntas')], ['guess', L('The guess', 'O palpite')],
+  ['fork', L('Where next? (slot)', 'Por onde? (lugar)')], ['beach', L('The beach', 'A praia')], ['result', L('The result', 'O resultado')], ['roles', L('Roles (2nd slot)', 'Vagas (2º lugar)')],
+];
+
+function track(e, p = {}) {
+  const t = new Date();
+  S.feed.push({ e, p, at: `${String(t.getMinutes()).padStart(2, '0')}:${String(t.getSeconds()).padStart(2, '0')}` });
+  if (S.feed.length > 60) S.feed.shift();
+  if (!$('#feed') && !S.notesMin) renderNotes(); else renderFeed();
+}
+
+// ============================================================================
+// Onboarding pages
+// ============================================================================
+
+function go(screen, step = screen) { S.screen = screen; S.step = step; render(); }
+
+function renderLanding() {
+  return `<div class="landing">
+    <div class="land-nav"><span class="logo">${I.logo()} tynel</span>
+      <nav><a>${tr(L('For professionals', 'Para profissionais'))}</a><a>${tr(L('For companies', 'Para empresas'))}</a><a data-act="signin" role="button" style="cursor:pointer">${tr(L('Sign in', 'Entrar'))}</a></nav></div>
+    <div class="hero"><h1>${tr(L('Careers and hiring the way they should be.', 'Carreiras e contratações como deveriam ser.'))}</h1>
+      <p>${tr(L('The best referrals come from someone who knows both sides. Thomas understands professionals. Tina understands companies.', 'As melhores indicações vêm de quem conhece os dois lados. O Thomas entende profissionais. A Tina entende empresas.'))}</p></div>
+    <div class="agents">
+      <button class="agent" data-act="signin"><span class="lbl"><span class="tile">${I.mini}</span>${tr(L('for professionals', 'para profissionais'))}</span>
+        <h3>${tr(L('Thomas, your AI career agent.', 'Thomas, seu agente de carreira com IA.'))}</h3>
+        <p>${tr(L('Tell your story and get referred to opportunities that fit you.', 'Conte sua história e receba indicações de oportunidades que se encaixam com você.'))}</p>
+        <span class="go">${tr(L('Meet Thomas', 'Conhecer o Thomas'))} ${I.arrow}</span></button>
+      <button class="agent dark" data-act="tina"><span class="lbl"><span class="tile" style="color:#fff">${I.mini.replaceAll('#141412', '#F6F5F0')}</span>${tr(L('for companies', 'para empresas'))}</span>
+        <h3>${tr(L('Tina, your AI recruiting agent.', 'Tina, sua agente de recrutamento com IA.'))}</h3>
+        <p>${tr(L("Say what you're looking for and get qualified candidates.", 'Conte o que procura e receba candidatos qualificados.'))}</p>
+        <span class="go">${tr(L('Meet Tina', 'Conhecer a Tina'))} ${I.arrow}</span></button>
+    </div>
+    <div class="halftone"></div>
+    <span class="privacy">${tr(L('Privacy', 'Privacidade'))}</span></div>`;
+}
+
+function renderSignin() {
+  const opening = S.opening;
+  return `<div class="ob"><div class="ob-top"><span class="logo">${I.logo()} tynel</span><span></span></div>
+    <div class="ob-col center" style="margin-top:72px"><h1 style="margin-bottom:26px">${tr(L('How do you want to sign in?', 'Como você quer entrar?'))}</h1>
+      <div class="card" style="padding:14px;text-align:left">
+        <button class="btn-soft" data-act="linkedin" ${opening ? 'disabled' : ''}><span style="font:700 11px var(--sans);background:#fff;border-radius:3px;padding:1px 3px">in</span>
+          ${opening ? `${tr(L('Opening LinkedIn', 'Abrindo o LinkedIn'))} <span class="spin"></span>` : tr(L('Continue with LinkedIn', 'Continuar com o LinkedIn'))}</button>
+        <div class="or">${tr(L('or', 'ou'))}</div>
+        <input class="field" type="email" placeholder="${tr(L('Your email', 'Seu e-mail'))}" aria-label="${tr(L('Your email', 'Seu e-mail'))}" autocomplete="off">
+        <button class="btn-line" style="margin-top:8px" data-act="emailgo">${tr(L('Continue with email', 'Continuar com e-mail'))}</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--ink2);margin-top:22px">${tr(L('Hiring? Go in through Tina', 'Está contratando? Entre pela Tina'))} →</p></div></div>`;
+}
+
+function obTop(n) {
+  return `<div class="ob-top"><span class="logo">${I.logo()} tynel</span>
+    <span class="acct"><span class="pdots">${[0, 1, 2, 3, 4].map((i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>${tr(L('Your account', 'Sua conta'))}<span class="av">${PERSON.initials}</span></span></div>`;
+}
+
+function renderReading() {
+  const r = S.read || 0; // how many sections are filled
+  const sect = (i, title, body) => `<div class="card sect"><div class="hd"><span>${tr(title)}</span>${r > i ? '' : `<span class="looking">${ldots}${tr(L('searching', 'procurando'))}</span>`}</div>
+    ${r > i ? body : '<div class="shimmer"></div>'}</div>`;
+  const exp = EXPERIENCE.map(([t, c, y, col]) => `<div class="item"><span class="ic" style="${col ? `background:${col};color:#fff` : ''}">${col ? esc(c[0]) : I.bldg}</span><div><b>${esc(t)}</b><small>${esc(c)} · ${tr(y)}</small></div></div>`).join('');
+  const edu = EDUCATION.map(([t, s]) => `<div class="item"><span class="ic">${I.cap}</span><div><b>${esc(t)}</b><small>${esc(s)}</small></div></div>`).join('');
+  return `<div class="ob">${obTop(3)}<div class="ob-col"><h1>${tr(L('Reading your LinkedIn…', 'Lendo seu LinkedIn…'))}</h1>
+    <div class="looking" style="margin-bottom:6px">${ldots}${tr(L('Reading your profile', 'Lendo seu perfil'))}</div>
+    <div style="font-size:13.5px;margin-bottom:22px"><b style="font-weight:500">linkedin.com</b><span style="color:var(--ink3)">/in/${PERSON.linkedin}</span></div>
+    ${sect(0, L('Experience', 'Experiência'), `<div style="margin-top:6px">${exp}</div>`)}
+    ${sect(1, L('Education', 'Formação'), `<div style="margin-top:6px">${edu}</div>`)}
+    ${sect(2, L('Skills', 'Competências'), `<div class="tags">${SKILLS.map((s) => `<span>${s}</span>`).join('')}</div>`)}
+    ${sect(3, L('Languages', 'Idiomas'), `<div class="tags" style="flex-direction:column">${LANGS.map((s) => `<span>${tr(s)}</span>`).join('')}</div>`)}
+    <button class="btn-dark" disabled style="margin-top:22px">${tr(L('Reading', 'Lendo'))} ···</button></div></div>`;
+}
+
+async function readingScript() {
+  S.read = 0; go('reading');
+  for (let i = 1; i <= 4; i++) {
+    await sleep(i === 1 ? 1300 : 800);
+    S.read = i; render();
+    const sect = document.querySelectorAll('.sect')[i - 1];
+    if (sect) sect.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  await sleep(1300);
+  S.agree = false; go('check');
+}
+
+function renderCheck() {
+  return `<div class="ob">${obTop(4)}<div class="ob-col"><h1>${tr(L('Is everything right?', 'Está tudo certo?'))}</h1>
+    <div class="card" style="overflow:hidden;border-radius:18px"><div class="tabs4">
+      <button class="on">${tr(L('Now', 'Agora'))}</button><button>${tr(L('Path', 'Percurso'))}</button><button>${tr(L('Education', 'Formação'))}</button><button>${tr(L('Tools', 'Ferramentas'))}</button></div>
+      <div style="padding:20px 22px 34px"><span class="ic" style="width:40px;height:40px;border-radius:10px;background:#E86A3B;color:#fff;display:grid;place-items:center;font-weight:600">L</span>
+        <div style="font:400 25px var(--serif);margin:16px 0 4px">Luzia</div><div style="font-weight:500;font-size:14px">Senior Product Designer</div>
+        <div style="font-size:12.5px;color:var(--ink2);margin:2px 0 18px">${tr(L('2026 – today', '2026 – hoje'))}</div>
+        <span class="u" style="font-size:13.5px;font-weight:500">${tr(L('See details', 'Ver detalhes'))}</span></div></div>
+    <p style="text-align:center;font-size:13.5px;margin:16px 0 0;color:var(--ink2)">${tr(L('See your full path', 'Ver trajetória completa'))}</p>
+    <div class="rowlink"><span class="ic" style="width:18px;color:var(--ink2)">${I.doc}</span>${tr(L('Send a CV too', 'Enviar um currículo também'))}<span class="grow"></span>${I.chev}</div>
+    <label class="consent"><input type="checkbox" data-act="agree" ${S.agree ? 'checked' : ''}><span>${tr(L('I agree that Tynel shows my profile, without my name or contact, to companies with roles that fit me. My name only goes if I want it to.', 'Concordo que o Tynel mostre meu perfil, sem nome nem contato, a empresas com vagas que combinam comigo. Meu nome só vai se eu quiser.'))}<br><span class="u" style="color:var(--ink3);font-size:12px">${tr(L('Terms', 'Termos'))}</span> · <span class="u" style="color:var(--ink3);font-size:12px">${tr(L('Privacy', 'Privacidade'))}</span></span></label>
+    <button class="btn-dark" data-act="checkok">${tr(L("Yes, it's right", 'Sim, está certo'))}</button>
+    <div style="display:flex;justify-content:center;gap:28px;margin-top:16px;font-size:13.5px;color:var(--ink2)"><span>${tr(L('Fix something', 'Corrigir algo'))}</span><span>${tr(L("I'd rather see only public roles", 'Prefiro só vagas públicas'))}</span></div></div></div>`;
+}
+
+function renderWhatsapp() {
+  if (S.screen === 'code') {
+    const c = S.codeN || 0;
+    return `<div class="ob">${obTop(5)}<div class="ob-col"><h1>${tr(L('Check your WhatsApp.', 'Confira seu WhatsApp.'))}</h1>
+      <div class="code">${'702668'.split('').map((d, i) => `<span>${i < c ? d : ''}</span>`).join('')}</div>
+      <div style="font-size:12px;color:var(--ink3);margin-top:10px">${tr(L('Sent to', 'Enviado para'))} +55 11 9••••-••••</div>
+      <div style="font-size:12.5px;margin-top:4px;display:flex;gap:14px"><span>${tr(L('Change number', 'Trocar número'))}</span><span style="color:var(--ink3)">${tr(L('Resend in 0:20', 'Reenviar em 0:20'))}</span></div>
+      <button class="btn-dark" style="margin-top:44px" disabled>${tr(L('Confirm', 'Confirmar'))} ···</button>
+      <p style="text-align:center;font-size:12.5px;color:var(--ink3);margin-top:12px">${tr(L('Do it later', 'Fazer depois'))}</p></div></div>`;
+  }
+  return `<div class="ob">${obTop(5)}<div class="ob-col"><h1>${tr(L("What's your WhatsApp?", 'Qual é o seu WhatsApp?'))}</h1>
+    <div class="field" style="display:flex;align-items:center;gap:12px;background:#fff;border-color:var(--ink)"><span style="color:var(--ink3)">+55</span><span style="width:1px;height:18px;background:var(--line)"></span><span>11 9 •••• ••••</span></div>
+    <div class="mockchip" style="margin-top:10px">${tr(L('A made-up number. This mock sends nothing.', 'Número inventado. Este mock não envia nada.'))}</div>
+    <button class="btn-dark" style="margin-top:20px" data-act="getcode">${tr(L('Get the code', 'Receber código'))}</button>
+    <button style="display:block;margin:12px auto 0;font-size:12.5px;color:var(--ink2)" data-act="later">${tr(L('Do it later', 'Fazer depois'))}</button></div></div>`;
+}
+
+async function codeScript() {
+  S.codeN = 0; go('code', 'whatsapp');
+  for (let i = 1; i <= 6; i++) { await sleep(170); S.codeN = i; render(); }
+  await sleep(900);
+  return phaseIntro();
+}
+
+// ============================================================================
+// The app: sidebar, the chat with Thomas, and the panel on the right
+// ============================================================================
+
+function renderAppShell() {
+  return `<div class="app">
+    <aside class="sb ${S.sbOpen ? 'open' : ''}" id="sb"></aside>
+    <section class="chat" aria-label="Thomas">
+      <div class="chat-head" id="chead"></div>
+      <div class="chat-list" id="clist" aria-live="polite"></div>
+      <div class="chat-foot" id="cfoot">
+        <div id="hint"></div>
+        <div class="composer" id="composer">
+          <textarea id="ta" rows="1" placeholder="${tr(L('Talk to Thomas', 'Fale com o Thomas'))}" aria-label="${tr(L('Talk to Thomas', 'Fale com o Thomas'))}"></textarea>
+          <div class="row"><span id="plus"></span><span class="grow"></span>${I.mic}<button class="send" id="send" aria-label="Send">${I.arrow}</button></div>
+        </div>
+        <div class="footnote" id="fnote"></div>
+      </div>
+    </section>
+    <section class="panel" id="panel"></section></div>`;
+}
+
+function renderSidebar() {
+  const el = $('#sb'); if (!el) return;
+  const on = (p) => (S.panel === p || (p === 'line' && ['line', 'intro', 'explorex'].includes(S.panel)) ? 'on' : '');
+  el.className = `sb ${S.sbOpen ? 'open' : ''}`;
+  el.innerHTML = `<span class="logo">${I.logo(18)} tynel</span>
+    <nav class="nav">
+      <button class="${on('line')}" data-nav="line">${tr(L('Home', 'Início'))}</button>
+      <button class="${on('roles')}" data-nav="roles">${tr(L('Roles', 'Vagas'))}</button>
+      <button class="${on('tracking')}" data-nav="tracking">${tr(L('Tracking', 'Acompanhando'))}</button>
+      <button class="${on('companies')}" data-nav="companies">${tr(L('Companies', 'Empresas'))}</button>
+      <button class="${on('train')}" data-nav="train">${tr(L('Train', 'Treinar'))}</button>
+    </nav>
+    <h6>${tr(L('Conversations', 'Conversas'))}</h6>
+    <nav class="nav"><button class="conv ${S.thread ? '' : 'on'}" data-act="mainconv"><span>Thomas</span>${S.thread ? '<small>1</small>' : ''}</button>
+      ${S.thread ? `<button class="sub on" data-act="noop">↳ ${tr(L('a new fantasy for players', 'uma nova fantasia para jogadores'))}</button>` : ''}</nav>
+    <div class="sb-user"><span class="av">${PERSON.initials}</span><div style="min-width:0"><b>${PERSON.name}</b><small>${PERSON.email}</small></div><span class="grow"></span><span style="color:var(--ink3)">···</span></div>`;
+}
+
+function renderHead() {
+  const el = $('#chead'); if (!el) return;
+  const any = S.head === 'any';
+  const title = S.thread ? tr(L('a new fantasy for players', 'uma nova fantasia para jogadores')) : 'Thomas';
+  el.innerHTML = `<button class="icbtn mob" data-act="sb" aria-label="Menu">${I.menu}</button>
+    ${S.thread ? `<button class="icbtn" data-act="closethread" aria-label="Back">${I.left}</button>` : ''}
+    <span class="mini">${I.mini}</span>
+    <div class="ch-t"><b>${esc(title)}${S.thread ? ` <em style="font-style:normal;font-weight:400;color:var(--ink3);font-size:12px">${tr(L('Theme', 'Tema'))}</em>` : ''}</b>
+      <small><i></i>${any ? tr(L('With you, on any page', 'Com você, em qualquer página')) : tr(L('First conversation', 'Primeira conversa'))}</small></div>
+    <span class="grow"></span><button class="icbtn" data-act="noop" aria-label="Sparkle">${I.sparkle}</button>
+    ${any ? `<button class="callpill" data-act="call">${I.phone}${tr(L('Call', 'Ligar'))}<span>10 min</span></button>` : ''}
+    <button class="icbtn mob" data-act="viewpanel" aria-label="${tr(L('Your line', 'Sua linha'))}">${I.chev}</button>`;
+}
+
+function renderMsg(m, i) {
+  const a = m.anim ? ' anim' : '';
+  switch (m.k) {
+    case 'intro':
+      return `<div class="intro">${S.introStage >= 1 ? `<div class="face">${I.face}</div>` : '<div style="width:58px"></div>'}
+        <div class="ibs">${S.introBubbles.map((b) => `<div class="ib${b.anim ? ' anim' : ''}">${tr(b.t)}</div>`).join('')}</div></div>`;
+    case 'introcard':
+      return `<div class="m${a}"><button class="skip u" data-act="intro-skip">${tr(L('Skip the intro', 'Pular a apresentação'))}</button>
+        <div class="icard"><h4>${tr(L("You're more than your LinkedIn.", 'Você é mais que o seu LinkedIn.'))}</h4>
+          <p class="s">${tr(L('From this conversation you leave with:', 'Desta conversa você sai com:'))}</p>
+          <div class="irow"><span class="ic">${I.inbox}</span><div><b>${tr(L('Your line', 'Sua linha'))}</b><em>${tr(L('Stays on Home', 'Fica no Início'))}</em><p>${tr(L('Where you are and where you want to get, in your words.', 'Onde você está e aonde quer chegar, nas suas palavras.'))}</p></div></div>
+          <div class="irow"><span class="ic">${I.explore}</span><div><b>${tr(L('What I notice in you', 'O que eu noto em você'))}</b><em>${tr(L('In Explore together', 'Em Explorar juntos'))}</em><p>${tr(L('A guess of mine, that only stays if you confirm it.', 'Um palpite meu, que só fica se você confirmar.'))}</p></div></div>
+          <div class="irow" style="margin:0"><span class="ic">${I.inbox}</span><div><b>${tr(L('Your list of roles', 'Sua lista de vagas'))}</b><em>${tr(L('In Roles', 'Em Vagas'))}</em><p>${tr(L('Picked from what you said, not by keyword.', 'Escolhidas pelo que você disse, não por palavra-chave.'))}</p></div></div></div>
+        <button class="btn-dark" style="margin-top:14px" data-act="intro-talk">${tr(L('Talk with Thomas', 'Conversar com o Thomas'))}</button>
+        <p class="fine">${tr(L('Five questions, about five minutes, and then the roles. What comes out of the conversation stays in a notebook of yours. If a Tynel partner company has a role that fits you, Thomas can tell them about you without saying who you are.', 'Cinco perguntas, uns cinco minutos, e depois as vagas. O que sair da conversa fica num caderno seu. Se uma empresa parceira do Tynel tiver uma vaga que combine com você, o Thomas pode falar de você para ela, sem dizer quem você é.'))} <span class="u">${tr(L('Talk without this', 'Conversar sem isso'))}</span></p></div>`;
+    case 't':
+      return `<div class="m m-t${a}"${m.isNew ? ` data-new="${tr(L('New', 'Novo'))}"` : ''}>${[].concat(m.t).map((p) => `<p>${esc(tr(p))}</p>`).join('')}</div>`;
+    case 'u':
+      return `<div class="m m-u${a}"><div class="b">${esc(tr(m.t))}</div>${m.cap ? `<div class="cap">${tr(m.cap)} · <button data-see="${m.see || 'line'}">${tr(L('See', 'Ver'))}</button></div>` : ''}</div>`;
+    case 'chips':
+      return `<div class="chips under${a}">${m.items.map((c) => `<button class="chip" data-chip="${m.key}" data-v="${c.v}">${tr(c.t)}</button>`).join('')}</div>`;
+    case 'guess': {
+      const ok = S.guess === 'fits';
+      return `<div class="m${a}"><div class="gc ${ok ? 'ok' : ''}"><div class="lbl"><span class="ic">${I.explore}</span>${ok
+        ? `${tr(L('What I noticed', 'O que eu notei'))} · <span class="okchip">✓ ${tr(L('You confirmed', 'Você confirmou'))}</span>`
+        : tr(L('My guess · only you confirm', 'Palpite meu · só você confirma'))}</div>
+        <h4>${tr(GUESS.h)}</h4><p>${tr(GUESS.p)}</p></div></div>`;
+    }
+    case 'fork': return renderFork(m, a);
+    case 'result': return renderResult(m, a);
+    case 'mock': return `<div class="m${a}"><div class="mocknote">${tr(m.t)}</div></div>`;
+    case 'stays': return `<div class="m${a}"><div class="gc ok" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px"><b style="font-weight:500">${tr(L('What stays from today', 'O que fica de hoje'))}</b><button class="callpill" data-act="noop" style="padding:0 10px">${tr(L('Open', 'Abrir'))}</button></div></div>`;
+    default: return '';
+  }
+}
+
+function renderFork(m, a) {
+  const opts = [];
+  if (m.beach) opts.push(['beach', I.beach, FORK.beach, true]);
+  opts.push(['explore', I.explore, FORK.explore], ['roles', I.inbox, FORK.roles], ['call', I.phone, FORK.call]);
+  return `<div class="m${a}"${m.beach ? ` data-new="${tr(L('Changed', 'Mudou'))}"` : ''}><div class="fork"><div class="hd"><span class="ic">${I.check}</span>${tr(FORK.title)}</div>
+    ${opts.map(([v, ic, [t, s], isNew]) => `<button class="opt ${m.chosen === v ? 'picked' : ''}" data-fork="${m.id}" data-v="${v}" ${m.chosen ? 'disabled' : ''}${isNew ? ` data-new="${tr(L('New', 'Novo'))}"` : ''}><span class="ic">${ic}</span><div><b>${tr(t)}</b><span>${tr(s)}</span></div></button>`).join('')}
+    <button class="stay u" data-fork="${m.id}" data-v="stay" ${m.chosen ? 'disabled' : ''}>${tr(FORK.stay)}</button></div></div>`;
+}
+
+function renderChat() {
+  const el = $('#clist'); if (!el) return;
+  const atBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
+  el.innerHTML = S.msgs.map(renderMsg).join('') + (S.thinking ? `<div class="thinking"><span><i></i><i></i><i></i></span>${tr(L('Thinking…', 'Pensando…'))}</div>` : '');
+  for (const m of S.msgs) m.anim = false;
+  for (const b of S.introBubbles) b.anim = false;
+  if (atBottom || S.scrollNext) { el.scrollTop = el.scrollHeight; S.scrollNext = false; }
+  renderFoot();
+}
+
+function renderFoot() {
+  const hint = $('#hint'), fnote = $('#fnote'), plus = $('#plus'), comp = $('#composer');
+  if (!hint) return;
+  hint.innerHTML = S.composer ? `<button class="mockchip" data-act="fill">↵ ${tr(L('Fill in the answer from the recording', 'Preencher a resposta da gravação'))}</button>` : '';
+  if (S.thread) hint.innerHTML = `<p style="text-align:center;font-size:11.5px;color:var(--ink3);margin:0 0 6px">${tr(L('Pick something on your line, or an invitation.', 'Escolha algo na sua linha, ou um convite.'))}</p>
+    <div class="chips" style="margin-bottom:8px"><button class="chip" data-act="noop">${tr(L('Explore something else', 'Explorar outra coisa'))}</button><button class="chip" data-act="closethread">${tr(L('Close for today', 'Fechar por hoje'))}</button></div>`;
+  fnote.textContent = S.head === 'any' ? tr(L("The more you tell me, the better I can help. It's optional: the roles are already open to you.", 'Quanto mais você me contar, melhor eu te ajudo. É opcional: as vagas já estão abertas para você.')) : '';
+  plus.innerHTML = S.head === 'any' ? I.plus : '';
+  comp.classList.toggle('hot', !!S.composer);
+  const ta = $('#ta');
+  ta.placeholder = tr(L('Talk to Thomas', 'Fale com o Thomas'));
+  $('#send').classList.toggle('ready', !!ta.value.trim());
+}
+
+function push(m) { m.anim = true; S.msgs.push(m); S.scrollNext = true; renderChat(); return m; }
+function dropChips() { S.msgs = S.msgs.filter((m) => m.k !== 'chips'); }
+async function thomas(t, extra = {}) {
+  S.thinking = true; S.scrollNext = true; renderChat();
+  await sleep(extra.wait ?? 950);
+  S.thinking = false;
+  return push({ k: 't', t, ...extra });
+}
+async function typeInto(text) {
+  const ta = $('#ta'); if (!ta) return;
+  const key = S.composer;
+  ta.value = '';
+  for (let i = 0; i <= text.length; i += 3) {
+    if (S.composer !== key) return;
+    ta.value = text.slice(0, i); grow(ta);
+    await new Promise((r) => setTimeout(r, 6));
+  }
+  ta.value = text; grow(ta); ta.focus();
+  $('#send').classList.toggle('ready', true);
+}
+function grow(ta) { ta.style.height = 'auto'; ta.style.height = Math.min(150, ta.scrollHeight) + 'px'; }
+function send() {
+  const ta = $('#ta'); const v = ta.value.trim();
+  if (!v) return;
+  ta.value = ''; grow(ta);
+  if (S.composer) {
+    const rec = S.composer.text;
+    answer('answer', v === tr(rec).trim() ? rec : v);
+  } else {
+    push({ k: 'u', t: v });
+    push({ k: 'mock', t: L('Free chat is not part of this mock. Use the cards and the notes to move through the flow.', 'Conversa livre não faz parte deste mock. Use os cards e as notas pra seguir o fluxo.') });
+  }
+  $('#send').classList.remove('ready');
+}
+
+// ---- the panel ----
+
+function setPanel(p, opts = {}) {
+  if (S.beach.status === 'playing' && p !== 'beach') { answer('beach', { left: true }); }
+  S.panel = p;
+  if (opts.view !== false && innerWidth <= 880) S.view = 'panel';
+  if (['companies', 'train', 'tracking', 'roles', 'explorex'].includes(p)) S.step = p;
+  S.sbOpen = false;
+  render();
+}
+
+function renderPanel() {
+  const el = $('#panel'); if (!el) return;
+  document.body.classList.toggle('view-panel', S.view === 'panel');
+  if (S.panel === 'beach') { if (!BEACH || !el.contains(BEACH.root)) mountBeachPanel(el); else BEACH.lang(); return; }
+  if (BEACH) destroyBeach();
+  const back = `<button class="back" data-act="viewchat">${I.left}Thomas</button>`;
+  const lineTabs = (cur) => `${back}<button class="p-tab ${cur === 'line' ? 'on' : ''}" data-nav="line">${tr(L('Your line', 'Sua linha'))}</button>
+    <button class="p-tab ${cur === 'explorex' ? 'on' : ''}" data-nav="explorex">${tr(L('Explore together', 'Explorar juntos'))}${S.explore ? `<span class="badge">${S.explore}</span>` : ''}</button>`;
+  let head = '', body = '';
+  switch (S.panel) {
+    case 'intro':
+      head = `${back}<span class="p-tab on">${tr(L('How Thomas sees you', 'Como o Thomas te vê'))}</span>`;
+      body = S.introStage >= 2 ? renderIntroLine() : '';
+      break;
+    case 'line': head = lineTabs('line'); body = renderLine(); break;
+    case 'explorex': head = lineTabs('explorex'); body = renderExplore(); break;
+    case 'roles':
+      head = `${back}<span class="p-title">${tr(L('New roles', 'Vagas novas'))}<i></i></span><span class="p-act">··· ${tr(L('Search again', 'Buscar de novo'))}</span>`;
+      body = renderRoles(); break;
+    case 'companies': head = `${back}<span class="p-title">${tr(L('Companies', 'Empresas'))}</span>`; body = renderCompanies(); break;
+    case 'train': head = `${back}<span class="p-title">${tr(L('Train', 'Treinar'))}<i></i></span>`; body = renderTrain(); break;
+    case 'tracking': head = `${back}<span class="p-title">${tr(L('Tracking', 'Acompanhando'))}</span>`; body = renderTracking(); break;
+  }
+  const keep = $('.p-body', el)?.scrollTop;
+  el.innerHTML = `<div class="p-head">${head}</div><div class="p-body" id="pbody">${body}</div>${S.panel === 'intro' && S.introStage >= 2 ? `<div class="todaypin">↓ ${tr(L('Today', 'Hoje'))}</div>` : ''}`;
+  const pb = $('#pbody');
+  if (S.panel === 'line' && S.fresh) { const f = $('.fresh', pb); if (f) setTimeout(() => f.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); }
+  else if (S.panel === 'line' && S.panelKeep !== 'line' && !S.resume) { const t = $('.today', pb); if (t) pb.scrollTop = t.getBoundingClientRect().top - pb.getBoundingClientRect().top - 90; }
+  else if (S.panel === 'intro') pb.scrollTop = 0;
+  else if (keep && S.panelKeep === S.panel) pb.scrollTop = keep;
+  S.panelKeep = S.panel;
+}
+
+function pastNodes(animate) {
+  const nodes = PATH.map(([y, org, t, soft], i) => `<div class="node ${soft ? 'soft' : ''} ${animate ? 'anim' : ''}" style="${animate ? `animation-delay:${i * 55}ms` : ''}"><small>${y} · ${esc(org)}</small><b>${esc(t)}</b></div>`);
+  nodes.push(`<div class="node ${animate ? 'anim' : ''}" style="${animate ? `animation-delay:${PATH.length * 55}ms` : ''}"><small>${tr(L('Current job', 'No trabalho atual'))} · Luzia</small><b>Senior Product Designer</b></div>`);
+  return nodes.map((n, i) => (i ? `<div class="conn ${i > 14 ? 'grey' : ''}"></div>` : '') + n).join('');
+}
+
+function renderIntroLine() {
+  return `<p class="ldesc">${tr(L('A draft that fills in while you two talk. After this conversation, it becomes your line and keeps growing.', 'Um rascunho que se completa enquanto vocês conversam. Depois desta conversa, ele vira a sua linha e continua crescendo.'))}</p>
+    <div class="legend"><span><i class="t"></i>${tr(L('What Thomas thinks', 'O que o Thomas acha'))}</span><span><i></i>${tr(L('Your words', 'Suas palavras'))}</span><span><i class="o"></i>${tr(L('Still open', 'Ainda em aberto'))}</span><span class="lock">${I.lock}${tr(L('No company sees', 'Nenhuma empresa vê'))}</span></div>
+    <div class="lc">${pastNodes(true)}</div>`;
+}
+
+function renderLine() {
+  const A = S.answers;
+  const fresh = (k) => (S.fresh === k ? 'fresh' : '');
+  const quote = (v) => esc(tr(v));
+  const rows = [];
+  rows.push(`<div class="fr glow"><div class="l"></div><div class="a"><span class="today">${tr(L('Today', 'Hoje'))}</span></div><div class="r"></div></div>`);
+  rows.push(`<div class="fr"><div class="l">${A.today ? `<div class="lcard ${fresh('today')}"><div class="k">${tr(L('What you do today', 'O que você faz hoje'))}</div><q>${quote(A.today)}</q></div>` : ''}</div><div class="a"><span class="dotn"></span></div><div class="r"></div></div>`);
+  rows.push(`<div class="fr"><div class="l"></div><div class="a" style="padding:8px 0"><span class="pillnode">${tr(L('On the way', 'No caminho'))}</span></div><div class="r"></div></div>`);
+  rows.push(`<div class="fr dash"><div class="l">${A.way ? `<div class="lcard ${fresh('way')}"><q>${quote(A.way)}</q></div>` : `<div class="lcard" style="background:transparent;box-shadow:none;border:1px dashed var(--line2);color:var(--ink3)">${tr(L('On the way', 'No caminho'))}</div>`}</div><div class="a">${A.way ? '<span class="reddot"></span>' : '<span class="ring" style="width:8px;height:8px"></span>'}</div><div class="r"></div></div>`);
+  if (S.tests.length) {
+    rows.push(`<div class="fr dash"><div class="l"></div><div class="a" style="padding:8px 0"><span class="pillnode">${tr(L('To test', 'Para testar'))}</span></div><div class="r"></div></div>`);
+    for (const t of S.tests) {
+      const beach = t.who === 'beach';
+      rows.push(`<div class="fr dash"><div class="l"><div class="lcard test ${fresh(t.key)}"${beach ? ` data-new="${tr(L('New', 'Novo'))}"` : ''}><div class="k"><i></i>${I.test} ${beach ? tr(L('To test · from the beach', 'Para testar · da praia')) : tr(L("To test · Thomas's suggestion", 'Para testar · a sugestão do Thomas'))}</div>
+        <b>${tr(t.text)}</b><span class="yes">${I.check} ${tr(L("You're in", 'Você topou'))}</span></div></div><div class="a"><span class="cyc">${I.cycle}</span></div><div class="r"></div></div>`);
+    }
+  }
+  rows.push(`<div class="fr dash end"><div class="l"></div><div class="a" style="padding:12px 0 0"><span class="ring"></span></div><div class="r"></div></div>`);
+  rows.push(`<div class="wherelbl">${tr(L('Where you want to get', 'Onde você quer chegar'))}</div>`);
+  rows.push(`<div class="fr"><div class="l"></div><div></div><div class="r">${A.where ? `<div class="lcard where ${fresh('where')}"><q>${quote(A.where)}</q></div>` : `<div class="lcard" style="background:transparent;box-shadow:none;border:1px dashed var(--line2);color:var(--ink3)">${tr(L('Still open', 'Ainda em aberto'))}</div>`}</div></div>`);
+  const resume = S.resume ? `<div class="resume"><small>${I.cycle} ${tr(L('Resume', 'Retomar'))}</small><b>${tr(L('Our first conversation.', 'A nossa primeira conversa.'))}</b><p>${tr(L('5 questions left.', 'Faltam 5 perguntas.'))}</p>
+    <div class="r"><button class="btn-dark" data-act="viewchat">${tr(L('Start with Thomas', 'Começar com o Thomas'))}</button><span>✓ ${tr(L("I'll remind you on WhatsApp", 'Te lembro no WhatsApp'))}</span></div></div>` : '';
+  return `${resume}<div class="lc">${pastNodes(false)}<div class="conn"></div>${rows.join('')}</div>`;
+}
+
+function renderExplore() {
+  const items = [];
+  if (S.guess) items.push(`<div class="gc ${S.guess === 'fits' ? 'ok' : ''}"><div class="lbl"><span class="ic">${I.explore}</span>${tr(L('What I noticed', 'O que eu notei'))}${S.guess === 'fits' ? ` · <span class="okchip">✓ ${tr(L('You confirmed', 'Você confirmou'))}</span>` : ''}</div><h4>${tr(GUESS.h)}</h4></div>`);
+  const r = S.beach.result;
+  if (r && r.gate) items.push(`<div class="gc ${S.beach.reaction === 'fits' ? 'ok' : ''}" data-new="${tr(L('New', 'Novo'))}"><div class="lbl"><span class="ic">${I.beach}</span>${tr(L('What I saw on the beach', 'O que eu vi na praia'))}${S.beach.reaction === 'fits' ? ` · <span class="okchip">✓ ${tr(L('You confirmed', 'Você confirmou'))}</span>` : S.beach.reaction === 'set_aside' ? ` · ${tr(L('set aside, not used', 'deixado de lado, não é usado'))}` : ''}</div><h4>${tr(CLAIM[r.level])}</h4><p style="font-size:12.5px;color:var(--ink3);margin:0">${tr(L('Today, on this beach. Not shown to any company.', 'Hoje, nesta praia. Nenhuma empresa vê.'))}</p></div>`);
+  if (S.gap) items.push(`<h5>${tr(L('An open question', 'Uma pergunta em aberto'))}</h5><div class="gc" data-new="${tr(L('New', 'Novo'))}"><p style="color:var(--ink)">${esc(tr(S.gap))}</p></div>`);
+  items.push(`<h5>${tr(L('Threads', 'Fios'))}</h5><div class="gc ok"><div class="lbl">${I.chat} ${tr(L('Theme', 'Tema'))}</div><h4 style="font-weight:500;font-size:14.5px;margin-bottom:0">${tr(L('a new fantasy for players', 'uma nova fantasia para jogadores'))}</h4></div>`);
+  return `<div class="xlist">${items.join('')}</div>`;
+}
+
+function renderRoles() {
+  const R = S.roles;
+  if (R.step === 0) {
+    return `<div class="rp"><div class="qcard"><small>${tr(L('For the search · 1 of 2', 'Para a busca · 1 de 2'))}</small><h4>${tr(L('What work model works for you?', 'Que modelo de trabalho funciona para você?'))}</h4>
+      <div class="chips">${[L('Hybrid in São Paulo', 'Híbrido em São Paulo'), L('Remote', 'Remoto'), L('On-site in São Paulo', 'Presencial em São Paulo')].map((c) => `<button class="chip" data-act="role-q">${tr(c)}</button>`).join('')}</div>
+      <p>${tr(L('This only counts for the search. Change it whenever you like in Your search.', 'Isso vale só para a busca. Você muda quando quiser em Sua busca.'))}</p></div></div>`;
+  }
+  if (R.step === 1) {
+    return `<div class="rp"><div class="qcard" data-new="${tr(L('Inferred', 'Inferido'))}"><small>${tr(L('For the search · 2 of 2', 'Para a busca · 2 de 2'))}</small><h4>${tr(L('Which roles should I look for?', 'Que vagas eu procuro?'))}</h4>
+      <div class="chips">${['Senior Product Designer', 'Product Designer', 'Head of Product'].map((c) => `<button class="chip" data-act="role-q">${c}</button>`).join('')}<button class="chip" data-act="role-q">${tr(L('All three', 'As três'))}</button></div>
+      <p>${tr(L('This only counts for the search. Change it whenever you like in Your search.', 'Isso vale só para a busca. Você muda quando quiser em Sua busca.'))}</p></div></div>`;
+  }
+  const canOffer = !R.offerOff && ['none', 'left'].includes(S.beach.status);
+  if (canOffer && !R.offerShown) { R.offerShown = true; track('game_offered', { slot: 'during_search', position: 1 }); }
+  return `<div class="rp">
+    <div class="rolecard"><div class="top"><span class="logo2">${I.enot}</span><div><b>${tr(L('Product & design engineer', 'Engenheira(o) de produto e design'))}</b><small>Enot Labs · ${tr(L('Remote', 'Remoto'))}</small></div><span class="prem">● Premium</span></div>
+      <div class="say"><span class="bot">${I.robot}</span>${tr(L('I set this one aside for you.', 'Separei essa pra você.'))}</div><hr>
+      <p>${tr(L('Few people see this role. If you want the intro, your profile goes straight to the Enot Labs team, with no application and without your name.', 'Poucas pessoas veem esta vaga. Se você quiser a intro, seu perfil vai direto pro time da Enot Labs, sem candidatura e sem seu nome.'))}</p>
+      <div class="acts"><button class="w" data-act="intro-req">${tr(L('I want the intro', 'Quero a intro'))}</button><button class="o" data-act="role-see">${tr(L('See the role', 'Ver a vaga'))}</button><button class="t" data-act="noop">${tr(L('Not now', 'Agora não'))}</button></div></div>
+    <p class="nextsearch"><b>Senior Product Designer, Product Designer ${tr(L('and', 'e'))} Head of Product</b> · ${tr(L('next search tomorrow at around 2 pm', 'próxima busca amanhã por volta das 14h'))}</p>
+    <div class="search"><div class="looking">${ldots}${tr(L('Searching for', 'Procurando'))} Senior Product Designer · AI Product Designer · Product Designer</div><div class="bar"><i></i></div></div>
+    ${canOffer ? `<div class="offer" data-new="${tr(L('New · 2nd slot', 'Novo · 2º lugar'))}"><span class="ic">${I.beach}</span><div><b>${tr(L('Still searching.', 'Ainda procurando.'))}</b><p>${tr(L("Two minutes on a beach while you wait? Something I can't learn by asking.", 'Dois minutos numa praia enquanto espera? Uma coisa que não dá pra saber perguntando.'))}</p>
+      <div class="acts"><button class="btn-dark" style="width:auto;height:30px;padding:0 12px;font-size:12.5px;border-radius:9px" data-act="beach-search">${tr(L('Go to the beach', 'Ir pra praia'))}</button><button class="chip" data-act="offer-off">${tr(L('Not now', 'Agora não'))}</button></div></div></div>` : ''}
+    <div class="week"><div><small>${tr(L('First week · 2 of 5 done', 'Primeira semana · 2 de 5 feitos'))}</small><b>${tr(L('Talk with Thomas', 'Converse com o Thomas'))}</b></div><span style="color:var(--ink3)">${I.x}</span></div>
+    ${R.modal ? `<div class="modal" data-act="role-close"><div class="card"><h4>${tr(L('Product & design engineer', 'Engenheira(o) de produto e design'))} · Enot Labs</h4>
+      <p>${tr(L('Rebuilt only in short. The recording (17:18) shows the full description.', 'Refeito só em resumo. A gravação (17:18) mostra a descrição inteira.'))}</p>
+      <p><b style="color:var(--ink);font-weight:500">${tr(L('What the role solves:', 'O que a vaga resolve:'))}</b> ${tr(L('Create an AI career agent and a marketplace experience that turns marketing contacts into engaged users.', 'Criar um agente de carreira com IA e uma experiência de marketplace que transforme contatos de marketing em usuários engajados.'))}</p>
+      <p style="color:var(--ink3)">${tr(L('Not clear yet: salary and benefits; team size; the stages of the process.', 'Ainda não está claro: salário e benefícios; tamanho do time; etapas do processo.'))}</p><button class="chip" data-act="role-close">${tr(L('Close', 'Fechar'))}</button></div></div>` : ''}</div>`;
+}
+
+function renderCompanies() {
+  return `<div class="co"><div style="position:relative;width:max-content"><span style="position:absolute;left:10px;top:9px;color:var(--ink3)">${I.search}</span><input placeholder="${tr(L('Search companies', 'Buscar empresa'))}" aria-label="${tr(L('Search companies', 'Buscar empresa'))}"></div>
+    <button class="tile" data-act="company" aria-label="Enot Labs">${I.enot.replace('width="22" height="18"', 'width="46" height="38"')}</button>
+    <div class="foot"><span>○ ${S.company ? 1 : 0} ${tr(L('of 1 for you', 'de 1 pra você'))}</span><span class="nx">${tr(L('Next: Enot Labs', 'Próxima: Enot Labs'))} →</span></div>
+    ${S.company ? `<div class="side"><div style="display:flex;gap:10px;align-items:center"><span class="mini" style="width:32px;height:32px">${I.enot}</span><div><b style="font-weight:500">Enot Labs</b><small style="display:block;font-size:12px;color:var(--ink3)">${tr(L('No open roles right now', 'Nenhuma vaga aberta agora'))}</small></div><span class="grow"></span><button class="icbtn" data-act="company" aria-label="Close">${I.x}</button></div>
+      <div class="chips" style="margin:14px 0"><button class="chip" data-act="notin">${tr(L('Is this company for me?', 'Essa empresa é pra mim?'))}</button><button class="chip" data-act="notin">${tr(L('Are these roles for me?', 'Essas vagas são pra mim?'))}</button></div>
+      <p style="font-size:13px;color:var(--ink2)">${tr(L('No open roles right now.', 'Nenhuma vaga aberta agora.'))}</p></div>` : ''}</div>`;
+}
+
+function renderTrain() {
+  const rows = [[I.phone, L('Mock interview', 'Simulado de entrevista'), 1], [I.chat, L('A hard conversation', 'Uma conversa difícil')], [I.chat, L('Your 30-second pitch', 'Seu pitch em 30 segundos')],
+    [I.explore, L('Questions your roles will ask', 'Perguntas que suas vagas vão fazer')], [I.inbox, L('Negotiate salary', 'Negociar salário')], [I.cycle, L('After a hard interview', 'Depois de uma entrevista difícil')], [I.chat, L('Plan the next step', 'Planejar o próximo passo')]];
+  return `<div class="rp"><div class="eng"><span>${tr(L("How's your English?", 'Como está seu inglês?'))}</span>${[L('Basic', 'Básico'), L('Intermediate', 'Intermediário'), L('Advanced', 'Avançado'), L('Fluent', 'Fluente')].map((x) => `<button class="chip" data-act="noop">${tr(x)}</button>`).join('')}</div>
+    <div class="trainl">${rows.map(([ic, t, d]) => `<div><span class="ic">${ic}</span>${tr(t)}<button class="${d ? 'd' : ''}" data-act="notin">${d ? tr(L('Call', 'Ligar')) : tr(L('Start', 'Começar'))}</button></div>`).join('')}</div></div>`;
+}
+
+function renderTracking() {
+  return `<div class="rp"><div class="qcard" style="text-align:center;padding:28px 18px"><h4 style="margin:0 0 6px">${tr(L('Nothing to track yet.', 'Nada pra acompanhar ainda.'))}</h4><p style="font-size:13px;color:var(--ink2);margin:0">${tr(L('When you ask for an intro, it shows up here, with what happens next.', 'Quando você pedir uma intro, ela aparece aqui, com o que acontecer depois.'))}</p></div>
+    <div class="mocknote" style="margin-top:14px">${tr(L("From game_in_tynel.md: the first real no lands here (an intro declined, no reply, a rejection). Thomas's next message uses the beach reading, if it was confirmed, and after_real_setback checks the reading against what the person actually does.", 'Do game_in_tynel.md: o primeiro não de verdade chega aqui. A próxima mensagem do Thomas usa a leitura da praia, se confirmada, e after_real_setback confere a leitura com o que a pessoa faz de verdade.'))}</div></div>`;
+}
+
+// ============================================================================
+// The conversation, step by step
+// ============================================================================
+
+async function phaseIntro() {
+  freshApp(); S.screen = 'app'; S.step = 'intro'; S.panel = 'intro';
+  render();
+  await sleep(700);
+  S.introStage = 1; S.msgs = [{ k: 'intro' }]; renderChat();
+  for (const t of INTRO) { await sleep(700); S.introBubbles.push({ t, anim: true }); renderChat(); }
+  await sleep(500);
+  S.introStage = 2; renderPanel();
+  await sleep(1600);
+  push({ k: 'introcard' });
+  await waitFor('intro');
+  return phaseConversation(0);
+}
+
+async function phaseConversation(from) {
+  if (from === 0) {
+    S.msgs = []; S.introBubbles = []; S.panel = 'line'; S.resume = true; S.view = 'chat'; S.step = 'q1';
+    render();
+    await thomas(OPENING);
+  }
+  for (let i = from; i < QS.length; i++) {
+    const q = QS[i];
+    S.step = q.step; renderNotes();
+    await thomas(q.q);
+    if (q.chip) push({ k: 'chips', key: 'answer', items: [{ v: 'chip', t: q.chip }] });
+    S.composer = { text: q.a }; renderFoot();
+    const v = await waitFor('answer');
+    dropChips(); S.composer = null;
+    const said = v === 'chip' ? q.chip : v;
+    push({ k: 'u', t: said, cap: q.cap, see: 'line' });
+    S.answers[q.key] = said; S.resume = false;
+    if (['today', 'where', 'way'].includes(q.key)) { S.fresh = q.key; }
+    renderPanel(); renderSidebar();
+  }
+  return phaseGuess();
+}
+
+async function phaseGuess() {
+  S.step = 'guess';
+  await thomas(CLOSING, { wait: 1400 });
+  S.head = 'any'; S.guess = 'pending'; S.explore = 1;
+  push({ k: 'guess' });
+  push({ k: 'chips', key: 'guess', items: REACT });
+  render();
+  const v = await waitFor('guess');
+  dropChips(); S.guess = v;
+  const said = REACT.find((r) => r.v === v).said;
+  push({ k: 'u', t: said, cap: v === 'fits' ? L('In Explore together', 'Em Explorar juntos') : null, see: 'explorex' });
+  if (v === 'fits') { S.explore = 2; S.tests = [{ who: 'thomas', key: 't0', text: GUESS.p }]; S.fresh = 't0'; renderPanel(); }
+  track('first_conversation_closed', { questions_answered: 5, guess_reaction: v });
+  return phaseFork('after_guess', { reacted: v });
+}
+
+async function phaseFork(slot, o = {}) {
+  const beachOpen = ['none', 'left'].includes(S.beach.status);
+  S.step = beachOpen ? 'fork' : 'fork2'; renderNotes();
+  if (o.reacted) {
+    const first = o.reacted === 'fits' ? DEAL : o.reacted === 'not_quite'
+      ? L("Fair. I'll leave it open in Explore together and keep listening.", 'Justo. Deixo em aberto em Explorar juntos e sigo ouvindo.')
+      : L("Done, I've set it aside.", 'Feito, deixei de lado.');
+    await thomas(first);
+  }
+  if (beachOpen && !o.noOffer) await thomas(OFFER, { isNew: true });
+  if (!o.quiet) await thomas(YOU_CHOOSE, { wait: 500 });
+  const m = push({ k: 'fork', id: (S.forkN = (S.forkN || 0) + 1), beach: beachOpen });
+  if (beachOpen) track('game_offered', { slot, position: 1 });
+  const v = await waitFor('fork' + m.id);
+  m.chosen = v; track('fork_choice', { choice: v });
+  renderChat();
+  const label = v === 'stay' ? FORK.stay : FORK[v][0];
+  push({ k: 'u', t: label });
+  switch (v) {
+    case 'beach': return phaseBeach('after_guess');
+    case 'roles': S.roles.step = S.roles.step || 0; await thomas(L("Two practical questions, and I'll search.", 'Duas perguntas práticas, e eu busco.')); setPanel('roles'); return;
+    case 'explore': return phaseExplore();
+    case 'call': toast(NOT_IN); await thomas(L("Calling isn't part of this mock.", 'Ligar não faz parte deste mock.'), { wait: 400 }); return phaseFork(slot, { noOffer: true, quiet: true });
+    case 'stay': await thomas(L("Sure. Everything's open whenever you want it.", 'Claro. Tá tudo aberto quando você quiser.')); return phaseFork(slot, { noOffer: true, quiet: true });
+  }
+}
+
+async function phaseExplore() {
+  S.step = 'explore'; S.main = S.msgs;
+  S.thread = true; S.msgs = []; render();
+  await thomas(L('Here we can go deep into a new fantasy for players, no rush.', 'Aqui dá para ir fundo em uma nova fantasia para jogadores, sem pressa.'));
+  await thomas(L('In Luzia Games / Create, what was the last design decision you made after looking at how people used the product?', 'No Luzia Games / Create, qual foi a última decisão de design que você tomou depois de olhar como as pessoas usavam o produto?'));
+  push({ k: 'mock', t: L('The recording continues here for 9.5 minutes (7:05 to 16:24), about fifteen questions with no count. Not rebuilt. "Close for today" goes back to the main conversation.', 'A gravação segue aqui por 9,5 minutos (7:05 a 16:24), umas quinze perguntas sem contagem. Não foi refeito. "Fechar por hoje" volta pra conversa principal.') });
+  push({ k: 'stays' });
+  await waitFor('closethread');
+  S.thread = null; S.msgs = S.main || []; render();
+  return phaseFork('after_guess', { noOffer: true, quiet: true });
+}
+
+async function phaseBeach(source) {
+  S.step = 'beach'; S.beach.status = 'playing'; S.beach.source = source;
+  if (source === 'during_search' && !S.thread) push({ k: 'u', t: L('Go to the beach', 'Ir pra praia') });
+  await thomas(L("Here's the beach. Take your time, I'll be here at sunset.", 'Taí a praia. Vai no seu tempo, te encontro no pôr do sol.'), { wait: 500, isNew: true });
+  setPanel('beach');
+  const r = await waitFor('beach');
+  destroyBeach();
+  if (r.left) {
+    S.beach.status = 'left'; S.panel = S.beach.source === 'during_search' ? 'roles' : 'line'; S.view = 'chat'; render();
+    await thomas(L('No problem. The beach will be here.', 'Sem problema. A praia fica aqui.'), { isNew: true });
+    return phaseFork('after_guess', { noOffer: true, quiet: true });
+  }
+  S.beach.status = 'done'; S.beach.result = r.result; S.panel = 'line'; S.view = 'chat'; render();
+  return phaseResult();
+}
+
+async function phaseResult() {
+  S.step = 'result'; renderNotes();
+  const r = S.beach.result;
+  if (!r.gate) {
+    await thomas(L("I didn't see enough on the beach to say anything about you. That's fine: it wasn't a test.", 'Não vi o bastante na praia pra dizer algo sobre você. Tudo bem: não era um teste.'), { isNew: true });
+    track('result_shown', { level: null, confidence: 'none' });
+    return phaseFork('after_result', { noOffer: true });
+  }
+  await thomas(L('The sea won, as it always does. Here is what I saw:', 'O mar ganhou, como sempre. Olha o que eu vi:'), { isNew: true });
+  S.explore += 1;
+  push({ k: 'result' });
+  push({ k: 'chips', key: 'result', items: REACT });
+  track('result_shown', { level: r.level, confidence: r.confidence });
+  render();
+  const v = await waitFor('result');
+  dropChips(); S.beach.reaction = v;
+  track('result_reaction', { reaction: v });
+  push({ k: 'u', t: REACT.find((x) => x.v === v).said, cap: v === 'fits' ? L('In Explore together', 'Em Explorar juntos') : null, see: 'explorex' });
+  if (v === 'fits') {
+    S.explore += 1; S.tests.push({ who: 'beach', key: 't1', text: TO_TEST[r.level] }); S.fresh = 't1';
+    track('reading_kept', { in: 'explore_together' });
+    renderPanel();
+    await thomas(L("Deal. It stays in Explore together. When the first real no comes, I'll bring this back.", 'Combinado. Fica em Explorar juntos. Quando vier o primeiro não de verdade, eu volto nisso.'), { isNew: true });
+  } else if (v === 'not_quite') {
+    await thomas(L("Fair. Then it stays an open question, not something I know about you.", 'Justo. Então fica como pergunta em aberto, não como algo que eu sei sobre você.'), { isNew: true });
+  } else {
+    await thomas(L("Done. I won't use it.", 'Feito. Não vou usar.'), { isNew: true });
+  }
+  const nb = r.wins[2];
+  if (v !== 'set_aside' && S.answers.way && nb.valid) {
+    S.gap = gapQuestion(nb); S.explore += 1;
+    await thomas(S.gap, { isNew: true });
+  }
+  renderPanel();
+  return phaseFork('after_result', { noOffer: true });
+}
+
+// ============================================================================
+// The beach result, in the grammar of Thomas's guess card
+// ============================================================================
+
+const CLAIM = {
+  keep: L('I think when something you made falls apart, you go straight back to it.', 'Eu acho que, quando algo que você fez desmorona, você volta direto pra ele.'),
+  steady: L('I think when something you made falls apart, you take a moment, then pick it back up at your own pace.', 'Eu acho que, quando algo que você fez desmorona, você para um instante e retoma no seu ritmo.'),
+  letgo: L('I think when something you made falls apart, you let it go and put your energy somewhere else.', 'Eu acho que, quando algo que você fez desmorona, você deixa ir e põe sua energia em outra coisa.'),
+};
+const TO_TEST = {
+  keep: L("The first time a company says no, before you ask for the next intro, check you're not sending the same thing again.", 'Na primeira vez que uma empresa disser não, antes de pedir a próxima intro, confere se você não tá mandando a mesma coisa de novo.'),
+  steady: L('The first time a company says no, give it a day, then line up the next intro.', 'Na primeira vez que uma empresa disser não, dá um dia e depois engata a próxima intro.'),
+  letgo: L("Before you hear back from your first intro, line up the next two, so one no doesn't stop the search.", 'Antes de ter resposta da primeira intro, engata as próximas duas, pra um não sozinho não parar a busca.'),
+};
+
+function momentText(w) {
+  const n = w.handfuls, s = w.first != null ? (w.first / 1000).toFixed(1) : null;
+  const en = {
+    tide: [`The tide took about ${n} handful${n > 1 ? 's' : ''} of what you'd built by the water, and moved the brown teddy.`, "The tide didn't reach anything you'd built, so it doesn't count."],
+    kid: [`A kid ran through about ${n} handful${n > 1 ? 's' : ''} of your sand and knocked the pink teddy over.`, "The kid didn't run through anything you'd built, so it doesn't count."],
+    neighbour: ['The neighbour built over your spot and set the honey teddy aside.', "The neighbour didn't build over anything of yours, so it doesn't count."],
+  };
+  const pt = {
+    tide: [`A maré levou uns ${n} punhado${n > 1 ? 's' : ''} do que você construiu perto da água e tirou o ursinho marrom do lugar.`, 'A maré não chegou em nada que você construiu, então não conta.'],
+    kid: [`Uma criança passou correndo por uns ${n} punhado${n > 1 ? 's' : ''} da sua areia e derrubou o ursinho rosa.`, 'A criança não passou por nada que você construiu, então não conta.'],
+    neighbour: ['O vizinho construiu em cima do seu canto e tirou o ursinho mel do caminho.', 'O vizinho não construiu em cima de nada seu, então não conta.'],
+  };
+  const next = { tide: L('the kid came', 'a criança chegar'), kid: L('the neighbour came', 'o vizinho chegar'), neighbour: L('sunset', 'o pôr do sol') }[w.type];
+  const base = (S.lang === 'pt' ? pt : en)[w.type][w.valid ? 0 : 1];
+  if (!w.valid) return base;
+  let resp;
+  if (s != null) {
+    const where = { teddy: L(', next to that teddy.', ', do lado desse ursinho.'), same: L(', in the same place.', ', no mesmo lugar.'), elsewhere: L(', somewhere else.', ', em outro canto.') }[w.where] || L('.', '.');
+    resp = tr(L(` You were building again in ${s} s`, ` Você voltou a construir em ${s} s`)) + tr(where);
+  } else if (w.sat) resp = tr(L(' You sat and watched the sea.', ' Você sentou e ficou olhando o mar.'));
+  else resp = tr(L(` You didn't build again before ${tr(next)}.`, ` Você não voltou a construir antes ${S.lang === 'pt' ? (w.type === 'neighbour' ? 'do' : 'da') : ''} ${tr(next)}.`)).replace('antes da a criança', 'antes da criança').replace('antes da o vizinho', 'antes do vizinho').replace('antes do o pôr', 'antes do pôr');
+  return base + resp;
+}
+const NAMES = { tide: L('The tide', 'A maré'), kid: L('The kid', 'A criança'), neighbour: L('The neighbour', 'O vizinho') };
+
+function gapQuestion(w) {
+  const resp = w.first == null
+    ? (w.sat ? L('sat and watched the sea', 'sentou e ficou olhando o mar') : L('stopped building', 'parou de construir'))
+    : { elsewhere: L('moved somewhere else and kept building', 'foi pra outro canto e continuou construindo'), same: L('went back to the same spot', 'voltou pro mesmo lugar'), teddy: L('went back to the teddy the neighbour moved', 'voltou pro ursinho que ele tirou do lugar') }[w.where] || L('kept building', 'continuou construindo');
+  return L(`You told me what gets in your way is space. When the neighbour took yours, you ${resp.en}. Which is closer to how you work?`,
+    `Você me disse que o que atrapalha é espaço. Quando o vizinho tomou o seu, você ${resp.pt}. O que tá mais perto de como você trabalha?`);
+}
+
+function renderResult(m, a) {
+  const r = S.beach.result; if (!r) return '';
+  const ok = S.beach.reaction === 'fits';
+  const pct = (v) => ((v + 1) / 2) * 100;
+  const lo = pct(clamp(r.pos - r.half, -1, 1)), hi = pct(clamp(r.pos + r.half, -1, 1));
+  return `<div class="m${a}" data-new="${tr(L('New', 'Novo'))}"><div class="gc ${ok ? 'ok' : ''}"><div class="lbl"><span class="ic">${I.beach}</span>${ok
+    ? `${tr(L('What I saw on the beach', 'O que eu vi na praia'))} · <span class="okchip">✓ ${tr(L('You confirmed', 'Você confirmou'))}</span>`
+    : tr(L('What I saw on the beach · only you confirm', 'O que eu vi na praia · só você confirma'))}</div>
+    <h4>${tr(CLAIM[r.level])}</h4>
+    <div class="axis" role="img" aria-label="${tr(CLAIM[r.level])}"><div class="track"><span class="band" style="left:${lo}%;width:${hi - lo}%"></span><span class="dot" style="left:${pct(r.pos)}%"></span></div>
+      <div class="ticks"><span>${tr(L('Let go', 'Deixa ir'))}</span><span>${tr(L('Steady', 'No seu ritmo'))}</span><span>${tr(L('Keep going', 'Volta direto'))}</span></div></div>
+    <p class="sure">${tr(L(`Today, on this beach. ${r.n === 1 ? 'One moment makes' : `${r.n} moments make`} a guess, not a verdict. Neither end is better.`, `Hoje, nesta praia. ${r.n === 1 ? 'Um momento é' : `${r.n} momentos são`} um palpite, não um veredito. Nenhum lado é melhor.`))}</p>
+    <details class="moments" data-act="moments"><summary>${tr(L('The three moments', 'Os três momentos'))}</summary><ol>${r.wins.map((w) => `<li><b>${tr(NAMES[w.type])}.</b> ${esc(momentText(w))}</li>`).join('')}</ol></details>
+    <p class="try">${tr(L("I'd start: ", 'Eu começaria: '))}${tr(TO_TEST[r.level]).replace(/^./, (c) => c.toLowerCase())}</p></div></div>`;
+}
+
+// ============================================================================
+// The beach (a stand-in for mid_prototype_4)
+// ============================================================================
+//
+// A grid of sand seen at an angle, the sea at the far end. The hand works as in
+// game_directions.md: touch the sand to grab a handful from a ring around the
+// finger, hold still to grab more, drag, let go to drop it where the shadow is.
+// Water floods in from the sea through anything lower than it, so a wall
+// seaward of a teddy keeps it dry. The day is scripted and the same for
+// everyone: the tide at 28 s, a kid at 52 s, the neighbour at 76 s, sunset at 98 s.
+
+const B = (() => {
+  const COLS = 25, ROWS = 38, C = 4, K = 1.6, SKY = 26, SHORE = 9, SLOPE = 0.18;
+  const BW = COLS * C, BH = 172;
+  const LOCKS = [[28, 34], [52, 55.5], [76, 80], [98, 1e9]];
+  const WINDOWS = [
+    { type: 'tide', lock: 28, from: 34, to: 52, teddy: 0 },
+    { type: 'kid', lock: 52, from: 55.5, to: 76, teddy: 1 },
+    { type: 'neighbour', lock: 76, from: 80, to: 98, teddy: 2 },
+  ];
+  const END = 107;
+  const HOME = [{ x: 8, y: 13, kind: 'brown' }, { x: 15, y: 19, kind: 'pink' }, { x: 17, y: 29, kind: 'honey' }];
+  const MOVED = [{ x: 4, y: 14 }, { x: 19, y: 23 }, { x: 2, y: 33 }];
+  const KINDS = { brown: ['#A77B5B', '#80493A', '#E5CEB4'], pink: ['#EDC8C4', '#CF8ACB', '#F2F0E5'], honey: ['#EDE19E', '#D3A068', '#F2F0E5'] };
+  const OUT = '#352B42', EYE = '#212123';
+  const base = (y) => (y - SHORE) * SLOPE;
+  const smooth = (u) => u * u * (3 - 2 * u);
+  const hash = (x, y) => { let h = (x * 374761393 + y * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967295; };
+  function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function level(t) {
+    let L = Math.sin(t * 1.6) * 0.06;
+    if (t >= 28 && t < 38) { const u = t - 28; L += u < 4 ? 2.05 * smooth(u / 4) : u < 6 ? 2.05 : 2.05 * (1 - smooth((u - 6) / 4)); }
+    if (t >= 98) L += 6.8 * smooth(Math.min(1, (t - 98) / 7));
+    return L;
+  }
+
+  function world(opt = {}) {
+    const N = COLS * ROWS;
+    const built = new Float32Array(N), own = new Uint8Array(N), wet = new Float32Array(N), flood = new Uint8Array(N), kicked = new Uint8Array(N);
+    const queue = new Int32Array(N);
+    const R = rng(20261217);
+    const emit = opt.emit || (() => {});
+    const idx = (x, y) => y * COLS + x;
+    const inb = (x, y) => x >= 0 && y >= 0 && x < COLS && y < ROWS;
+    const g = (i) => base((i / COLS) | 0) + built[i];
+    for (let y = SHORE; y < ROWS; y++) for (let x = 0; x < COLS; x++) built[idx(x, y)] = (hash(x, y) - 0.5) * 0.16;
+    const w = {
+      t: 0, started: false, ended: false, L: 0, locked: false, sitting: false, hand: null, banner: null,
+      teddies: HOME.map((h, i) => ({ i, x: h.x, y: h.y, kind: h.kind, wet: false, pose: 'sit', ax: 0, ay: 0, drift: 0 })),
+      kid: null, neigh: null, drops: [], grabs: [], sits: [], firstGrab: null, winFirst: [null, null, null], returned: [false, false, false],
+      sb: [0, 1, 2].map(() => ({ lost: 0, sx: 0, sy: 0, near: false })), built, own, wet, flood, COLS, ROWS,
+      bot: opt.bot ? { type: opt.bot, next: 0.6, k: 0, held: false, sat: false } : null,
+    };
+    w.L = level(0);
+    const teddyAt = (x, y) => w.teddies.find((td) => td.x === x && td.y === y && td.pose !== 'float');
+    const sbNow = (t) => (t >= 28 && t < 38 ? 0 : t >= 52 && t < 55.5 ? 1 : t >= 76 && t < 80 ? 2 : -1);
+    function remove(i, d, s) {
+      built[i] -= d;
+      if (own[i] === 1 && s >= 0) { const b = w.sb[s]; b.lost += d; b.sx += (i % COLS) * d; b.sy += ((i / COLS) | 0) * d; }
+    }
+    function floodFill() {
+      flood.fill(0); let h = 0, n = 0;
+      for (let x = 0; x < COLS; x++) if (g(x) < w.L) { flood[x] = 1; queue[n++] = x; }
+      while (h < n) {
+        const i = queue[h++], x = i % COLS, y = (i / COLS) | 0;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const nx = x + dx, ny = y + dy; if (!inb(nx, ny)) continue;
+          const j = idx(nx, ny); if (flood[j] || g(j) >= w.L) continue;
+          flood[j] = 1; queue[n++] = j;
+        }
+      }
+    }
+    // Where the player built most on dry land: the window with the most of their sand.
+    function peak(wx, wy) {
+      let best = null;
+      for (let y = SHORE + 3; y < ROWS - 2; y++) for (let x = 0; x < COLS; x++) {
+        let sum = 0;
+        for (let yy = y - wy; yy <= y + wy; yy++) for (let xx = x - wx; xx <= x + wx; xx++) if (inb(xx, yy)) { const i = idx(xx, yy); if (own[i] === 1 && built[i] > 0) sum += built[i]; }
+        if (!best || sum > best.sum) best = { x, y, sum };
+      }
+      return best && best.sum >= 1 ? best : null;
+    }
+    function nearOwn(td, r = 4) {
+      let s = 0;
+      for (let y = td.y - r; y <= td.y + r; y++) for (let x = td.x - r; x <= td.x + r; x++) if (inb(x, y)) { const i = idx(x, y); if (own[i] === 1 && built[i] > 0) s += built[i]; }
+      return s > 1;
+    }
+    function moveTeddy(n, pose) {
+      const td = w.teddies[n], to = MOVED[n];
+      w.sb[n].near = w.sb[n].near || nearOwn(td);
+      td.ax = td.x - to.x; td.ay = td.y - to.y; td.x = to.x; td.y = to.y;
+      if (pose) td.pose = pose;
+    }
+    function relax(cx, cy, maxS) {
+      for (let it = 0; it < 6; it++) for (let y = cy - 4; y <= cy + 4; y++) for (let x = cx - 4; x <= cx + 4; x++) {
+        if (!inb(x, y)) continue; const i = idx(x, y); if (own[i] === 2 || teddyAt(x, y)) continue;
+        for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) {
+          const nx = x + dx, ny = y + dy; if (!inb(nx, ny) || teddyAt(nx, ny)) continue;
+          const j = idx(nx, ny); if (own[j] === 2) continue;
+          const d = g(i) - g(j);
+          if (d > maxS) { const m = Math.min((d - maxS) * 0.25, built[i] + 1.2); if (m <= 0) continue; built[i] -= m; built[j] += m; if (own[j] === 0 && built[j] > 0.15) own[j] = 1; }
+        }
+      }
+    }
+    function takeMore(a) {
+      const h = w.hand; const ring = [];
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+        const d = Math.abs(dx) + Math.abs(dy); if (d < 1 || d > 2) continue;
+        const x = h.ox + dx, y = h.oy + dy; if (!inb(x, y)) continue;
+        const i = idx(x, y); if (own[i] === 2 || teddyAt(x, y)) continue;
+        const avail = built[i] + 1.2; if (avail > 0.02) ring.push([i, avail]);
+      }
+      if (!ring.length) return;
+      const per = a / ring.length; let got = 0;
+      for (const [i, avail] of ring) { const d = Math.min(per, avail); built[i] -= d; if (built[i] <= 0.05 && own[i] === 1) own[i] = 0; got += d; }
+      h.amt += got;
+    }
+    floodFill();
+    const winAt = (t) => WINDOWS.findIndex((W) => t >= W.from && t < W.to);
+    w.start = () => { if (w.started) return; w.started = true; emit('session_start', { source: opt.source || 'after_guess', device: innerWidth < 700 ? 'phone' : 'desktop', bot: opt.bot || undefined }); };
+    w.grab = (x, y) => {
+      if (!w.started || w.ended) return 'off';
+      if (w.locked) return 'locked';
+      if (w.sitting) return 'sitting';
+      if (!inb(x, y)) return 'outside';
+      const i = idx(x, y), td = teddyAt(x, y);
+      if (td) { emit('teddy_touch', { teddy: td.kind }); return 'teddy'; }
+      if (own[i] === 2) return 'neighbour';
+      if (flood[i] && w.L - g(i) > 0.7) return 'deep';
+      const from = flood[i] || g(i) < w.L + 0.5 ? 'shore' : built[i] < -0.3 ? 'hole' : own[i] === 1 ? 'own' : 'dry';
+      w.hand = { x, y, ox: x, oy: y, amt: 0, moved: false, from, wet: from === 'shore' || wet[i] > 0.35 || built[i] < -0.4 };
+      takeMore(1.4);
+      if (w.hand.amt < 0.2) { w.hand = null; return 'nothing'; }
+      if (w.firstGrab == null) { w.firstGrab = w.t; emit('first_touch', { ms: Math.round(w.t * 1000) }); }
+      w.grabs.push({ t: w.t, x, y, from });
+      const wi = winAt(w.t);
+      if (wi >= 0 && w.winFirst[wi] == null) { w.winFirst[wi] = w.t; emit('first_grab_after_setback', { setback: WINDOWS[wi].type, ms: Math.round((w.t - WINDOWS[wi].from) * 1000) }); }
+      emit('grab', { from });
+      return true;
+    };
+    w.move = (x, y) => { if (!w.hand) return; x = clamp(x, 0, COLS - 1); y = clamp(y, 0, ROWS - 1); if (x !== w.hand.ox || y !== w.hand.oy) w.hand.moved = true; w.hand.x = x; w.hand.y = y; };
+    w.release = () => {
+      const h = w.hand; if (!h) return; w.hand = null;
+      let tx = h.moved ? h.x : h.ox, ty = h.moved ? h.y : h.oy;
+      if (teddyAt(tx, ty)) ty = clamp(ty - 1, 0, ROWS - 1);
+      const a = h.amt;
+      const put = (x, y, v) => { if (!inb(x, y) || teddyAt(x, y)) return; const i = idx(x, y); if (own[i] === 2) return; built[i] += v; if (own[i] === 0 && built[i] > 0.1) own[i] = 1; if (h.wet) wet[i] = Math.max(wet[i], 0.6); };
+      put(tx, ty, a * 0.52); put(tx - 1, ty, a * 0.12); put(tx + 1, ty, a * 0.12); put(tx, ty - 1, a * 0.12); put(tx, ty + 1, a * 0.12);
+      relax(tx, ty, h.wet ? 1.5 : 0.75);
+      let near = null, nd = 99;
+      for (const td of w.teddies) { const d = Math.hypot(td.x - tx, td.y - ty); if (d < nd) { nd = d; near = td; } }
+      const seaward = w.teddies.some((td) => Math.abs(td.x - tx) <= 3 && td.y - ty >= 1 && td.y - ty <= 4);
+      w.drops.push({ t: w.t, x: tx, y: ty, amt: a });
+      emit('drop', { grains: +a.toFixed(1), wet: h.wet, near_teddy: nd <= 3 ? near.kind : null, seaward_of_teddy: seaward });
+      const wi = winAt(w.t);
+      if (wi >= 0 && !w.returned[wi]) { const td = w.teddies[WINDOWS[wi].teddy]; if (Math.hypot(td.x - tx, td.y - ty) <= 3.5) { w.returned[wi] = true; emit('returned_to_teddy', { teddy: td.kind, ms: Math.round((w.t - WINDOWS[wi].from) * 1000) }); } }
+    };
+    w.sit = () => {
+      if (!w.started || w.ended || w.locked) return;
+      if (w.hand) w.release();
+      w.sitting = !w.sitting;
+      if (w.sitting) { w.sits.push(w.t); w.sitAt = w.t; emit('sit', {}); } else emit('stand', { idle_ms: Math.round((w.t - w.sitAt) * 1000) });
+    };
+    function botAct() {
+      const b = w.bot; const t = w.t;
+      const fi = t < 55.5 ? 0 : t < 80 ? 1 : 2;
+      const td = w.teddies[fi]; const k = b.k++;
+      const tx = clamp(td.x - 2 + (k % 5), 0, COLS - 1), ty = clamp(td.y - 2 - ((k / 5 | 0) % 2), 0, ROWS - 1);
+      let sx = clamp(td.x - 3 + ((k * 2) % 7), 0, COLS - 1); const sy = clamp(td.y + 3, 0, ROWS - 1);
+      for (let n = 0; n < 6 && w.grab(sx, sy) !== true; n++) sx = (sx + 3) % COLS;
+      if (!w.hand) return;
+      takeMore(2.2); w.move(tx, ty); w.release();
+    }
+    w.step = (dt) => {
+      if (!w.started || w.ended) return;
+      w.t += dt; const t = w.t;
+      w.L = level(t);
+      const wasLocked = w.locked;
+      w.locked = LOCKS.some(([a, b]) => t >= a && t < b);
+      if (w.locked && !wasLocked) { if (w.hand) w.release(); if (w.sitting && t < 98) { /* keep sitting through it */ } }
+      floodFill();
+      const s = sbNow(t);
+      for (let i = 0; i < N; i++) {
+        if (flood[i]) {
+          wet[i] = 1;
+          if (built[i] > 0) remove(i, Math.min(built[i], (t >= 98 ? 1.5 : 0.9) * dt), s);
+          else if (built[i] < 0) built[i] = Math.min(0, built[i] + 0.5 * dt);
+          if (own[i] === 2 && built[i] <= 0.05) own[i] = 0;
+        } else {
+          wet[i] = Math.max(0, wet[i] - dt / 30);
+          if (w.L > 0.4 && built[i] > 0) {
+            const x = i % COLS, y = (i / COLS) | 0;
+            if ((y > 0 && flood[i - COLS]) || (x > 0 && flood[i - 1]) || (x < COLS - 1 && flood[i + 1])) remove(i, Math.min(built[i], 0.35 * dt), s);
+          }
+        }
+      }
+      for (const td of w.teddies) {
+        if (td.pose !== 'float' && flood[idx(td.x, td.y)] && !td.wet) { td.wet = true; emit('teddy_wet', { teddy: td.kind }); }
+        td.ax *= Math.exp(-5 * dt); td.ay *= Math.exp(-5 * dt);
+      }
+      // the tide sets the brown teddy down somewhere new
+      if (t >= 33 && !w.f1) { w.f1 = true; moveTeddy(0); }
+      if (t >= 34 && !w.e1) { w.e1 = true; emit('setback', { type: 'tide', lost: +w.sb[0].lost.toFixed(1), teddy_moved: 'brown' }); }
+      // a kid runs through, kicking up what is in the way
+      if (t >= 52 && !w.kidPath) {
+        // through where you built most, and through the pink teddy's spot
+        const pk = peak(2, 2), T2 = w.teddies[1];
+        w.kidPath = !pk ? { a: T2.y, m: 0, x0: 0 } : Math.abs(pk.x - T2.x) < 3 ? { a: pk.y, m: 0, x0: 0 } : { a: pk.y, m: (T2.y - pk.y) / (T2.x - pk.x), x0: pk.x };
+      }
+      if (t >= 52 && t < 55.5) {
+        const kp = w.kidPath, kx = -2 + (COLS + 4) * (t - 52) / 3.4, ky = clamp(kp.a + kp.m * (kx - kp.x0), SHORE + 2, ROWS - 2) + Math.sin(kx * 0.9) * 0.4;
+        w.kid = { x: kx, y: ky, f: Math.floor(t * 9) % 2 };
+        for (let y = Math.floor(ky - 2); y <= Math.ceil(ky + 2); y++) for (let x = Math.floor(kx - 1); x <= Math.ceil(kx + 1); x++) {
+          if (!inb(x, y)) continue; const i = idx(x, y);
+          if (built[i] > 0.15 && !kicked[i]) {
+            kicked[i] = 1; const a = built[i] * 0.8; remove(i, a, 1);
+            const nx = x + ((R() * 5) | 0) - 2, ny = y + 1 + ((R() * 3) | 0);
+            if (inb(nx, ny) && !teddyAt(nx, ny)) { const j = idx(nx, ny); if (own[j] !== 2) built[j] += a * 0.45; }
+          }
+        }
+        if (!w.f2 && kx >= w.teddies[1].x) { w.f2 = true; moveTeddy(1, 'side'); }
+      } else if (t >= 55.5) w.kid = null;
+      if (t >= 55.5 && !w.e2) { w.e2 = true; emit('setback', { type: 'kid', lost: +w.sb[1].lost.toFixed(1), teddy_moved: 'pink' }); }
+      // the neighbour builds over where you built most, and sets a teddy aside
+      if (t >= 76 && !w.plan) {
+        const pk = peak(3, 2);
+        w.plan = { cx: clamp(pk ? pk.x : 12, 4, COLS - 5), cy: clamp(pk ? pk.y : 26, SHORE + 4, ROWS - 4) };
+      }
+      if (t >= 76 && t < 98) {
+        const p = w.plan;
+        w.neigh = { x: t < 78 ? COLS + 2 - (COLS + 2 - (p.cx + 4)) * ((t - 76) / 2) : p.cx + 4, y: p.cy + 2, f: t < 78 ? Math.floor(t * 7) % 2 : 0 };
+        if (t >= 78 && !w.castle) {
+          w.castle = true;
+          for (let y = p.cy - 2; y <= p.cy + 1; y++) for (let x = p.cx - 3; x <= p.cx + 3; x++) {
+            if (!inb(x, y) || teddyAt(x, y)) continue; const i = idx(x, y);
+            if (own[i] === 1 && built[i] > 0) remove(i, built[i], 2);
+            const corner = (x === p.cx - 3 || x === p.cx + 3) && (y === p.cy - 2 || y === p.cy + 1);
+            built[i] = corner ? 3.8 : x === p.cx && y === p.cy + 1 ? 1.4 : 2.5; own[i] = 2; wet[i] = 0;
+          }
+        }
+        if (t >= 79 && !w.f3) { w.f3 = true; moveTeddy(2); }
+      } else if (t >= 98) w.neigh = null;
+      if (t >= 80 && !w.e3) { w.e3 = true; emit('setback', { type: 'neighbour', lost: +w.sb[2].lost.toFixed(1), teddy_moved: 'honey' }); }
+      // sunset: the sea takes everything, and the teddies float off together
+      if (t >= 100) for (const td of w.teddies) { if (td.pose !== 'float') { td.pose = 'float'; } td.drift += dt * 0.9; }
+      w.banner = t >= 28 && t < 32 ? 'tide' : t >= 52 && t < 55 ? 'kid' : t >= 76 && t < 79.5 ? 'neighbour' : t >= 98 && t < 103 ? 'sunset' : null;
+      // a bot, for the notes panel and for jumping to the result
+      const b = w.bot;
+      if (b) {
+        if (w.locked) b.held = true;
+        else {
+          if (b.held) { b.held = false; b.next = t + { keep: 0.8, steady: 4.6, letgo: 0 }[b.type]; }
+          if (b.type === 'letgo' && t >= 34) { if (!b.sat) { b.sat = true; w.sit(); } }
+          else if (t >= b.next && !w.sitting) { botAct(); b.next = t + { keep: 1.0, steady: 1.9, letgo: 1.3 }[b.type]; }
+        }
+      }
+      if (t >= END) { w.ended = true; w.hand = null; emit('session_end', { completed: true }); }
+    };
+    w.cellAt = (bx, by) => {
+      const x = clamp(Math.floor(bx / C), 0, COLS - 1);
+      for (let y = ROWS - 1; y >= 0; y--) {
+        const i = idx(x, y); const h = flood[i] ? w.L : g(i);
+        const top = SKY + y * C - h * K;
+        if (by >= top && by < top + C) return { x, y };
+      }
+      return { x, y: clamp(Math.floor((by - SKY) / C), 0, ROWS - 1) };
+    };
+    w.topOf = (x, y) => { const i = idx(x, y); return SKY + y * C - (flood[i] ? w.L : g(i)) * K; };
+    return w;
+  }
+
+  // Seven of the classification rules from game_directions.md, section 6: rates
+  // against the player's own round-one pace, missing evidence kept missing.
+  function score(w) {
+    const r1 = w.drops.filter((d) => d.t < 28);
+    const span = w.firstGrab == null ? 28 : Math.max(8, 28 - w.firstGrab);
+    const baseRate = (r1.length / span) * 10;
+    const wins = WINDOWS.map((W, i) => {
+      const sb = w.sb[i];
+      const valid = sb.lost >= 1.2 || sb.near;
+      const drops = w.drops.filter((d) => d.t >= W.from && d.t < W.to);
+      const grabs = w.grabs.filter((g) => g.t >= W.from && g.t < W.to);
+      const first = grabs.length ? Math.round((grabs[0].t - W.from) * 1000) : null;
+      const sat = w.sits.some((s) => s >= W.lock && s < W.to && (first == null || s < W.from + first / 1000));
+      const ratio = baseRate > 0 ? ((drops.length / (W.to - W.from)) * 10) / baseRate : 0;
+      let cls = null;
+      if (valid) cls = first == null || first > 8000 || ratio < 0.4 ? 'letgo' : first <= 3000 && ratio >= 0.75 ? 'keep' : 'steady';
+      let where = null;
+      if (drops[0]) {
+        const d = drops[0], td = w.teddies[W.teddy];
+        const cx = sb.lost > 0 ? sb.sx / sb.lost : null, cy = sb.lost > 0 ? sb.sy / sb.lost : null;
+        where = Math.hypot(d.x - td.x, d.y - td.y) <= 4 ? 'teddy' : cx != null && Math.hypot(d.x - cx, d.y - cy) <= 4 ? 'same' : 'elsewhere';
+      }
+      return { type: W.type, valid, lost: sb.lost, handfuls: Math.max(1, Math.round(sb.lost / 3.5)), first, ratio: +ratio.toFixed(2), cls, sat, where };
+    });
+    const v = wins.filter((x) => x.cls);
+    const val = { keep: 1, steady: 0, letgo: -1 };
+    const pos = v.length ? v.reduce((a, x) => a + val[x.cls], 0) / v.length : 0;
+    return {
+      gate: r1.length >= 3 && v.length > 0, pos, half: v.length ? Math.max(0.3, 0.55 / Math.sqrt(v.length)) : 1, n: v.length,
+      level: pos > 0.34 ? 'keep' : pos < -0.34 ? 'letgo' : 'steady', confidence: v.length >= 3 ? 'fair' : v.length ? 'low' : 'none', wins, baseRate: +baseRate.toFixed(1),
+    };
+  }
+
+  function simulate(bot) {
+    const w = world({ bot, source: 'after_guess' });
+    w.start();
+    while (!w.ended) w.step(1 / 30);
+    return score(w);
+  }
+
+  // ---- drawing: everything at 1 px per pixel, scaled up by the page ----
+  const SPR = {
+    sit: ['BB...BB', 'BBBBBBB', 'BKBBBKB', 'BBMMMBB', '.BBBBB.', 'BBBMBBB', 'BB...BB'],
+    droop: ['.......', 'BBBBBBB', 'BKBBBKB', 'BBMMMBB', '.BBBBB.', 'BBBMBBB', 'BB...BB'],
+    kid: [['.HH..', '.HHS.', '.SSS.', 'TTTTT', '.TTT.', '.TTT.', '.L.L.', 'L...L'], ['.HH..', '.HHS.', '.SSS.', 'TTTTT', '.TTT.', '.TTT.', '.L.L.', '.L.L.']],
+    neigh: [['YYYYY', '.YYY.', '.SSS.', '.SSS.', 'TTTTT', 'TTTTT', '.TTT.', '.PPP.', '.S.S.', 'S...S'], ['YYYYY', '.YYY.', '.SSS.', '.SSS.', 'TTTTT', 'TTTTT', '.TTT.', '.PPP.', '.S.S.', '.S.S.']],
+  };
+  const rot = (m) => m[0].split('').map((_, c) => m.map((r) => r[c]).reverse().join(''));
+  SPR.side = rot(SPR.sit);
+  function sprite(ctx, map, x, y, pal) {
+    x = Math.round(x); y = Math.round(y);
+    ctx.fillStyle = OUT;
+    map.forEach((row, j) => [...row].forEach((c, i) => { if (c !== '.') { ctx.fillRect(x + i - 1, y + j, 1, 1); ctx.fillRect(x + i + 1, y + j, 1, 1); ctx.fillRect(x + i, y + j - 1, 1, 1); ctx.fillRect(x + i, y + j + 1, 1, 1); } }));
+    map.forEach((row, j) => [...row].forEach((c, i) => { if (c !== '.' && pal[c]) { ctx.fillStyle = pal[c]; ctx.fillRect(x + i, y + j, 1, 1); } }));
+  }
+  const SKIES = [['#68C2D3', '#A2DCC7', '#F2F0E5'], ['#A2DCC7', '#EDE19E', '#F2F0E5'], ['#D3A068', '#EDE19E', '#EDC8C4'], ['#6A536E', '#B45252', '#D3A068'], ['#352B42', '#6A536E', '#B45252']];
+  function draw(ctx, w, now) {
+    const t = w.t, p = clamp((t - 86) / 20, 0, 1);
+    const sky = SKIES[Math.min(4, Math.floor(p * 4.99))];
+    for (let y = 0; y < SKY + 4; y++) {
+      const band = y < 12 ? 0 : y < 22 ? 1 : 2, nextB = Math.min(2, band + 1), edge = y === 11 || y === 21;
+      for (let x = 0; x < BW; x++) { ctx.fillStyle = sky[edge && (x + y) % 2 ? nextB : band]; ctx.fillRect(x, y, 1, 1); }
+    }
+    const WATER = p > 0.55 ? ['#EDC8C4', '#CF8ACB', '#6A536E', '#4B4158', '#352B42'] : ['#A2DCC7', '#68C2D3', '#4B80CA', '#43436A', '#3A3858'];
+    const { built, own, wet, flood, L } = w;
+    for (let y = 0; y < ROWS; y++) {
+      for (let x = 0; x < COLS; x++) {
+        const i = y * COLS + x, gg = base(y) + built[i];
+        if (flood[i]) {
+          const d = L - gg, top = Math.round(SKY + y * C - L * K);
+          const wi = d < 0.12 ? 0 : d < 0.7 ? 1 : d < 4.2 ? 2 : d < 6 ? 3 : 4;
+          ctx.fillStyle = WATER[wi];
+          ctx.fillRect(x * C, top, C, C + 1);
+          if (wi >= 2 && hash(x, y + Math.floor(now / 500)) > 0.94) { ctx.fillStyle = WATER[wi - 1]; ctx.fillRect(x * C + 1, top + 1, 2, 1); }
+          if (y + 1 < ROWS && !flood[i + COLS] && hash(x, Math.floor(now / 250)) > 0.25) { ctx.fillStyle = '#F2F0E5'; ctx.fillRect(x * C, top + C - 1, C, 1); }
+          continue;
+        }
+        const top = Math.round(SKY + y * C - gg * K);
+        let next = BH;
+        if (y + 1 < ROWS) { const j = i + COLS; next = Math.round(SKY + (y + 1) * C - (flood[j] ? L : base(y + 1) + built[j]) * K); }
+        const isWet = wet[i] > 0.35 || gg < L + 0.45, soaked = wet[i] > 0.75 || gg < L + 0.15;
+        const theirs = own[i] === 2;
+        if (next > top + C) {
+          ctx.fillStyle = theirs ? '#868188' : isWet ? '#80493A' : '#D3A068';
+          ctx.fillRect(x * C, top + C, C, next - top - C);
+          if (next - top - C >= 3) { ctx.fillStyle = theirs ? '#646365' : isWet ? '#4B4158' : '#A77B5B'; ctx.fillRect(x * C, next - 1, C, 1); }
+        }
+        ctx.fillStyle = theirs ? '#B8B5B9'
+          : isWet ? (built[i] > 0.25 ? '#D3A068' : built[i] < -0.25 ? '#80493A' : soaked ? '#A77B5B' : '#D3A068')
+          : built[i] > 0.25 ? '#F2F0E5' : built[i] < -0.25 ? '#D3A068' : '#E5CEB4';
+        ctx.fillRect(x * C, top, C, C);
+        if (hash(x, y) < 0.1) { ctx.fillStyle = theirs ? '#868188' : isWet ? '#A77B5B' : '#D3A068'; ctx.fillRect(x * C + ((hash(y, x) * 3) | 0), top + 1 + ((hash(x + 7, y) * 2) | 0), 1, 1); }
+      }
+      // what stands on this row
+      for (const td of w.teddies) {
+        if (Math.round(td.y + td.ay) !== y && !(td.pose === 'float')) continue;
+        if (td.pose === 'float' && y !== ROWS - 1) continue;
+        const [lit, shade, muzzle] = KINDS[td.kind];
+        const pal = { B: td.wet ? shade : lit, M: muzzle, K: EYE };
+        const px = (td.x + td.ax) * C + C / 2 - 3.5;
+        if (td.pose === 'float') {
+          const fy = clamp(td.y - td.drift * 2.2, 1, ROWS), top = SKY + fy * C - L * K + Math.sin(now / 300 + td.i * 2) * 1.2;
+          sprite(ctx, SPR.droop.slice(0, 5), px + td.drift * (td.i - 1) * 0.8, top - 5, pal);
+          ctx.fillStyle = '#F2F0E5'; ctx.fillRect(Math.round(px + td.drift * (td.i - 1) * 0.8) - 1, Math.round(top), 9, 1);
+          continue;
+        }
+        const map = td.pose === 'side' ? SPR.side : td.wet ? SPR.droop : SPR.sit;
+        sprite(ctx, map, px, w.topOf(td.x, td.y) + C / 2 - 7 + td.ay * C * 0.3, pal);
+      }
+      if (w.kid && Math.round(w.kid.y) === y) {
+        const kx = w.kid.x * C, ky = w.topOf(clamp(Math.round(w.kid.x), 0, COLS - 1), y);
+        sprite(ctx, SPR.kid[w.kid.f], kx - 2, ky - 6, { H: '#352B42', S: '#D3A068', T: '#B45252', L: '#43436A' });
+      }
+      if (w.neigh && Math.round(w.neigh.y) === y) {
+        const nx = w.neigh.x * C, ny = w.topOf(clamp(Math.round(w.neigh.x), 0, COLS - 1), y);
+        sprite(ctx, SPR.neigh[w.neigh.f], nx - 2, ny - 8, { Y: '#EDE19E', S: '#D3A068', T: '#4B80CA', P: '#352B42' });
+      }
+    }
+    // the hand: the shadow where it will land, the clump above the finger
+    const h = w.hand;
+    if (h && w.ptr) {
+      const tx = h.moved ? h.x : h.ox, ty = h.moved ? h.y : h.oy, top = Math.round(w.topOf(tx, ty));
+      ctx.fillStyle = 'rgba(53,43,66,.55)'; ctx.fillRect(tx * C, top, C, 1); ctx.fillRect(tx * C, top + C - 1, C, 1); ctx.fillRect(tx * C, top, 1, C); ctx.fillRect(tx * C + C - 1, top, 1, C);
+      const r = 1 + Math.min(3, h.amt * 0.45), cx = Math.round(w.ptr.x), cy = Math.round(w.ptr.y - 10);
+      for (let pass = 0; pass < 2; pass++) for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+        const d = Math.hypot(dx, dy * 1.15); if (d > r + (pass ? 0 : 1)) continue;
+        ctx.fillStyle = pass ? (dy < 0 && dx < 0 ? (h.wet ? '#D3A068' : '#F2F0E5') : h.wet ? '#A77B5B' : '#E5CEB4') : OUT;
+        ctx.fillRect(cx + dx, cy + dy, 1, 1);
+      }
+    }
+    if (w.sitting) { ctx.fillStyle = 'rgba(53,43,66,.18)'; ctx.fillRect(0, 0, BW, BH); }
+  }
+  return { world, score, simulate, draw, BW, BH, END };
+})();
+
+let BEACH = null;
+function destroyBeach() { if (BEACH) { BEACH.destroy(); BEACH = null; } }
+
+function mountBeachPanel(panel, opt = {}) {
+  destroyBeach();
+  const bot = opt.bot || null;
+  panel.innerHTML = `<div class="p-head"><button class="back" data-act="viewchat">${I.left}Thomas</button><span class="p-title" data-new="${tr(L('New', 'Novo'))}">${tr(L('On the beach', 'Na praia'))}</span>
+      <button class="leave u" data-act="leavebeach">${tr(L('Leave the beach', 'Sair da praia'))}</button></div>
+    <div class="stage" id="stage"><div class="bframe" id="bframe"><canvas width="${B.BW}" height="${B.BH}" aria-label="${tr(L('A beach with three teddies on it. Touch the sand to grab a handful, drag, and let go to drop it.', 'Uma praia com três ursinhos. Toque na areia pra pegar um punhado, arraste e solte.'))}"></canvas>
+      <div class="btop"><svg viewBox="0 0 132 32" aria-hidden="true"><path d="M6 30 Q66 -8 126 30" fill="none" stroke="#212123" stroke-width="1.5" stroke-dasharray="2 3" opacity=".5"/><circle id="sun" r="5" fill="#EDE19E" stroke="#212123" stroke-width="1.5"/></svg><div class="goal"></div></div>
+      <div class="bbanner"></div><div class="bhint"></div><button class="bsit" type="button"></button><div class="bcard" id="bcard"></div></div></div>`;
+  const root = panel.firstElementChild.parentElement;
+  const frame = $('#bframe', panel), canvas = $('canvas', frame), ctx = canvas.getContext('2d');
+  const sun = $('#sun', panel), goal = $('.goal', frame), banner = $('.bbanner', frame), hint = $('.bhint', frame), sitBtn = $('.bsit', frame), card = $('#bcard', frame);
+  const w = B.world({ bot, source: S.beach.source, emit: (e, p) => track(e, p) });
+  const speed = bot ? 4.5 : 1;
+  let raf = 0, last = performance.now(), dead = false, hintT = 0;
+  const TEXT = {
+    goal: L('Keep the teddies dry until sunset.', 'Mantenha os ursinhos secos até o pôr do sol.'),
+    how: L('Touch the sand to grab a handful. Hold still to grab more. Drag, and let go to drop it.', 'Toque na areia pra pegar um punhado. Segure parado pra pegar mais. Arraste e solte pra largar.'),
+    start: L('Start', 'Começar'),
+    end: L('Sunset. The sea always takes the beach. What I watched was what you did each time it came.', 'Pôr do sol. O mar sempre leva a praia. O que eu observei foi o que você fez cada vez que ele veio.'),
+    see: L('See what Thomas saw', 'Ver o que o Thomas viu'),
+    sit: L('Sit and watch the sea', 'Sentar e olhar o mar'), up: L('Get up', 'Levantar'),
+    tide: L("The tide's coming in", 'A maré tá subindo'), kid: L('A kid!', 'Uma criança!'), neighbour: L('The neighbour', 'O vizinho'), sunset: L('Sunset', 'Pôr do sol'),
+    deep: L('Too deep', 'Fundo demais'), teddy: L('Teddies stay put', 'Os ursinhos ficam onde estão'), neighbourH: L("That's the neighbour's", 'Isso é do vizinho'),
+    sitting: L("You're sitting. Get up to build.", 'Você tá sentado. Levanta pra construir.'), nothing: L('No sand here', 'Sem areia aqui'),
+  };
+  function lang() {
+    goal.textContent = tr(TEXT.goal);
+    if (!w.started) card.innerHTML = `<h3>${tr(TEXT.goal)}</h3><p>${tr(TEXT.how)}</p><button type="button" data-b="start">${tr(TEXT.start)}</button>`;
+    else if (w.ended) card.innerHTML = `<p style="color:#F2F0E5;font-size:14.5px">${tr(TEXT.end)}</p><button type="button" data-b="end">${tr(TEXT.see)}</button>`;
+    sitBtn.textContent = tr(w.sitting ? TEXT.up : TEXT.sit);
+  }
+  function fit() {
+    const st = $('#stage', panel); if (!st) return;
+    const r = st.getBoundingClientRect(), pad = innerWidth <= 880 ? 0 : 32;
+    let s = Math.min((r.width - pad) / B.BW, (r.height - pad) / B.BH);
+    if (s >= 3 && innerWidth > 880) s = Math.floor(s * 2) / 2;
+    frame.style.width = `${Math.round(B.BW * s)}px`; frame.style.height = `${Math.round(B.BH * s)}px`;
+  }
+  const ro = new ResizeObserver(fit); ro.observe($('#stage', panel)); fit();
+  function showHint(k) {
+    const m = { deep: TEXT.deep, teddy: TEXT.teddy, neighbour: TEXT.neighbourH, sitting: TEXT.sitting, nothing: TEXT.nothing }[k];
+    if (!m) return; hint.textContent = tr(m); hint.style.opacity = 1; hintT = performance.now();
+  }
+  const toBB = (e) => { const r = canvas.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * B.BW, y: ((e.clientY - r.top) / r.height) * B.BH }; };
+  let ptr = null;
+  canvas.addEventListener('pointerdown', (e) => {
+    if (bot || ptr) return;
+    const p = toBB(e), c = w.cellAt(p.x, p.y), r = w.grab(c.x, c.y);
+    if (r === true) { canvas.setPointerCapture(e.pointerId); ptr = { id: e.pointerId, sx: e.clientX, sy: e.clientY }; w.ptr = p; } else showHint(r);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!ptr || e.pointerId !== ptr.id || !w.hand) return;
+    const p = toBB(e); w.ptr = p;
+    if (Math.hypot(e.clientX - ptr.sx, e.clientY - ptr.sy) > 8) { const c = w.cellAt(p.x, p.y); w.move(c.x, c.y); }
+  });
+  const up = (e) => { if (!ptr || e.pointerId !== ptr.id) return; ptr = null; w.release(); w.ptr = null; };
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  sitBtn.addEventListener('click', () => { w.sit(); lang(); });
+  card.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-b]'); if (!b) return;
+    if (b.dataset.b === 'start') { w.start(); track('intro_shown', {}); card.style.display = 'none'; }
+    if (b.dataset.b === 'end') answer('beach', { result: B.score(w) });
+  });
+  function frameLoop(now) {
+    if (dead) return;
+    const dt = Math.min(0.05, (now - last) / 1000) * speed; last = now;
+    if (w.started && !w.ended) {
+      const n = Math.ceil(dt / (1 / 30));
+      for (let i = 0; i < n; i++) w.step(dt / n);
+      if (w.ended) { card.style.display = ''; lang(); }
+    }
+    if (w.locked && ptr) ptr = null;
+    B.draw(ctx, w, now);
+    const sp = clamp(w.t / 98, 0, 1), q = 1 - sp;
+    sun.setAttribute('cx', (q * q * 6 + 2 * q * sp * 66 + sp * sp * 126).toFixed(1));
+    sun.setAttribute('cy', (q * q * 30 + 2 * q * sp * -8 + sp * sp * 30).toFixed(1));
+    sun.setAttribute('fill', sp > 0.88 ? '#B45252' : sp > 0.7 ? '#D3A068' : '#EDE19E');
+    banner.textContent = w.banner ? tr(TEXT[w.banner]) : ''; banner.style.opacity = w.banner ? 1 : 0;
+    if (hintT && now - hintT > 1300) { hint.style.opacity = 0; hintT = 0; }
+    sitBtn.disabled = !w.started || w.ended || (w.locked && !w.sitting);
+    sitBtn.classList.toggle('on', w.sitting); sitBtn.textContent = tr(w.sitting ? TEXT.up : TEXT.sit);
+    raf = requestAnimationFrame(frameLoop);
+  }
+  lang();
+  if (bot) { card.style.display = 'none'; w.start(); }
+  raf = requestAnimationFrame(frameLoop);
+  BEACH = {
+    root: panel.firstElementChild, world: w, lang,
+    destroy() { dead = true; cancelAnimationFrame(raf); ro.disconnect(); if (w.started && !w.ended) track('session_end', { completed: false, quit_at: +w.t.toFixed(1) }); },
+  };
+  return root;
+}
+
+// ============================================================================
+// Rendering, events, notes
+// ============================================================================
+
+function render() {
+  document.documentElement.lang = S.lang === 'pt' ? 'pt-BR' : 'en';
+  document.body.classList.toggle('mark', S.mark);
+  const app = $('#app');
+  if (S.screen === 'app') {
+    if (!$('.app', app)) app.innerHTML = renderAppShell();
+    renderSidebar(); renderHead(); renderChat(); renderPanel();
+  } else {
+    destroyBeach();
+    document.body.classList.remove('view-panel');
+    app.innerHTML = S.screen === 'landing' ? renderLanding() : S.screen === 'signin' ? renderSignin() : S.screen === 'reading' ? renderReading()
+      : S.screen === 'check' ? renderCheck() : renderWhatsapp();
+  }
+  renderNotes();
+}
+
+function renderNotes() {
+  const el = $('#notes');
+  const st = STEPS[S.step] || STEPS.landing;
+  const tagName = { rec: L('From the recording', 'Da gravação'), chg: L('Changed', 'Mudou'), new: L('New', 'Novo') }[st.tag];
+  if (S.notesMin) {
+    el.className = 'min';
+    el.innerHTML = `<div class="nh" data-n="open" role="button" tabindex="0"><b>${tr(L('Notes', 'Notas'))}</b><span>${st.at ? `${tr(L('Recording', 'Gravação'))} ${st.at}` : tr(tagName)}</span></div>`;
+    return;
+  }
+  el.className = '';
+  const jumpOn = (k) => S.step === k || (k === 'q1' && /^q\d$/.test(S.step)) || (k === 'fork' && S.step === 'fork2');
+  el.innerHTML = `<div class="nh"><b>${tr(L('Concept mock', 'Mock de conceito'))}</b><span>${tr(L('not Tynel', 'não é o Tynel'))}</span>
+      <span class="grow"></span><div class="seg" role="group" aria-label="Language"><button data-lang="en" class="${S.lang === 'en' ? 'on' : ''}">EN</button><button data-lang="pt" class="${S.lang === 'pt' ? 'on' : ''}">PT</button></div>
+      <button class="x" data-n="min" aria-label="Minimise">${I.x}</button></div>
+    <div class="nb">
+      <div><span class="at">${st.at ? `${tr(L('Recording', 'Gravação'))} ${st.at}` : tr(L('Not in the recording', 'Não está na gravação'))}</span><span class="tag ${st.tag}">${tr(tagName)}</span></div>
+      <h5>${tr(st.t)}</h5><p>${tr(st.p)}</p>
+      ${st.rec ? `<h6>${tr(L('Records', 'Registra'))}</h6><code>${esc(st.rec)}</code>` : ''}
+      ${st.bots && S.panel === 'beach' ? `<h6>${tr(L('Watch a bot play, fast', 'Ver um bot jogando, rápido'))}</h6><div class="bots"><button data-bot="keep">${tr(L('Keep going', 'Volta direto'))}</button><button data-bot="steady">${tr(L('Steady', 'No seu ritmo'))}</button><button data-bot="letgo">${tr(L('Let go', 'Deixa ir'))}</button></div>` : ''}
+      ${S.feed.length ? `<h6>${tr(L('Events so far', 'Eventos até agora'))}</h6><div class="feed" id="feed"></div>` : ''}
+      <div class="opts"><select data-n="jump" aria-label="${tr(L('Jump to a step', 'Ir para um passo'))}"><option value="">${tr(L('Jump to…', 'Ir para…'))}</option>${JUMPS.map(([k, t]) => `<option value="${k}" ${jumpOn(k) ? 'selected' : ''}>${tr(t)}</option>`).join('')}</select>
+        <label><input type="checkbox" data-n="mark" ${S.mark ? 'checked' : ''}>${tr(L("Mark what's new", 'Marcar o que é novo'))}</label></div>
+    </div>`;
+  renderFeed();
+}
+
+function renderFeed() {
+  const f = $('#feed'); if (!f) return;
+  f.innerHTML = S.feed.length ? S.feed.slice(-14).map((x) => `<div><b>${x.e}</b> ${esc(Object.entries(x.p).filter(([, v]) => v !== undefined && v !== null).map(([k, v]) => `${k}: ${v}`).join(', '))}</div>`).join('')
+    : `<div style="color:#7D7896">${tr(L('Nothing yet. Our events start at Where next?', 'Nada ainda. Nossos eventos começam em Por onde seguir?'))}</div>`;
+  f.scrollTop = f.scrollHeight;
+}
+
+// ---- jumping straight to a step ----
+
+function seedConversation(n) {
+  S.msgs.push({ k: 't', t: OPENING });
+  for (let i = 0; i < n; i++) {
+    const q = QS[i];
+    S.msgs.push({ k: 't', t: q.q }, { k: 'u', t: q.a, cap: q.cap, see: 'line' });
+    S.answers[q.key] = q.a;
+  }
+}
+function seedGuess() {
+  S.msgs.push({ k: 't', t: CLOSING }, { k: 'guess' }, { k: 'u', t: REACT[0].said, cap: L('In Explore together', 'Em Explorar juntos'), see: 'explorex' }, { k: 't', t: DEAL });
+  S.head = 'any'; S.guess = 'fits'; S.explore = 2; S.tests = [{ who: 'thomas', key: 't0', text: GUESS.p }];
+}
+function seedFork(chosen) {
+  S.msgs.push({ k: 't', t: OFFER, isNew: true }, { k: 't', t: YOU_CHOOSE }, { k: 'fork', id: (S.forkN = 1), beach: true, chosen }, { k: 'u', t: FORK[chosen][0] });
+}
+
+function jump(key) {
+  cancelAll(); destroyBeach(); freshApp(); S.feed = [];
+  S.read = 0; S.opening = false;
+  if (['landing', 'signin', 'check', 'whatsapp'].includes(key)) { go(key); return; }
+  if (key === 'reading') { run(readingScript); return; }
+  S.screen = 'app'; $('#app').innerHTML = '';
+  if (key === 'intro') { run(phaseIntro); return; }
+  if (key === 'q1') { run(() => phaseConversation(0)); return; }
+  seedConversation(5); render();
+  if (key === 'guess') { run(phaseGuess); return; }
+  seedGuess(); S.panel = 'line'; render();
+  if (key === 'fork') { run(() => phaseFork('after_guess', {})); S.step = 'fork'; return; }
+  if (key === 'beach') { seedFork('beach'); run(async () => { await sleep(10); return phaseBeach('after_guess'); }); return; }
+  if (key === 'result') {
+    seedFork('beach');
+    const bot = ['keep', 'steady', 'letgo'].includes(Q.get('bot')) ? Q.get('bot') : 'keep';
+    S.beach.status = 'done'; S.beach.source = 'after_guess'; S.beach.result = B.simulate(bot);
+    const bn = { keep: L('keeps going', 'volta direto'), steady: L('goes at a steady pace', 'vai no seu ritmo'), letgo: L('lets go', 'deixa ir') }[bot];
+    S.msgs.push({ k: 'mock', t: () => L(`Jumped here: a bot that ${bn.en} played the beach. Play it yourself from "The beach", or try the other bots there.`, `Pulou pra cá: um bot que ${bn.pt} jogou a praia. Jogue você mesmo em "A praia", ou teste os outros bots lá.`) });
+    run(phaseResult); return;
+  }
+  if (key === 'roles') {
+    S.roles.step = 0;
+    S.msgs.push({ k: 't', t: OFFER, isNew: true }, { k: 't', t: YOU_CHOOSE }, { k: 'fork', id: (S.forkN = 1), beach: true, chosen: 'roles' }, { k: 'u', t: FORK.roles[0] }, { k: 't', t: L("Two practical questions, and I'll search.", 'Duas perguntas práticas, e eu busco.') });
+    S.panel = 'roles'; S.view = innerWidth <= 880 ? 'panel' : 'chat'; S.step = 'roles'; render(); return;
+  }
+}
+
+// ---- one click handler for everything ----
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-act],[data-nav],[data-chip],[data-fork],[data-see],[data-jump],[data-lang],[data-n],[data-bot]');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.jump) { jump(d.jump); return; }
+  if (d.lang) { S.lang = d.lang; render(); return; }
+  if (d.n === 'min') { S.notesMin = true; renderNotes(); return; }
+  if (d.n === 'open') { S.notesMin = false; renderNotes(); return; }
+  if (d.n === 'mark') { S.mark = t.checked; document.body.classList.toggle('mark', S.mark); return; }
+  if (d.bot) { if (S.panel === 'beach') { const p = $('#panel'); mountBeachPanel(p, { bot: d.bot }); track('bot', { plays: d.bot }); } return; }
+  if (d.nav) { if (d.nav === 'explorex') S.step = 'explorex'; setPanel(d.nav); return; }
+  if (d.see) { setPanel(d.see); return; }
+  if (d.chip) { answer(d.chip, d.v); return; }
+  if (d.fork) { answer('fork' + d.fork, d.v); return; }
+  switch (d.act) {
+    case 'signin': go('signin'); break;
+    case 'tina': toast(NOT_IN); break;
+    case 'linkedin': S.opening = true; render(); run(async () => { await sleep(1300); S.opening = false; return readingScript(); }); break;
+    case 'emailgo': run(readingScript); break;
+    case 'agree': S.agree = t.checked; break;
+    case 'checkok': go('whatsapp'); break;
+    case 'getcode': run(codeScript); break;
+    case 'later': run(phaseIntro); break;
+    case 'intro-talk': case 'intro-skip': answer('intro', d.act); break;
+    case 'fill': if (S.composer) typeInto(tr(S.composer.text)); break;
+    case 'sb': S.sbOpen = !S.sbOpen; renderSidebar(); break;
+    case 'viewpanel': S.view = 'panel'; renderPanel(); break;
+    case 'viewchat': S.view = 'chat'; document.body.classList.remove('view-panel'); renderPanel(); break;
+    case 'mainconv': if (S.thread) answer('closethread'); S.sbOpen = false; S.view = 'chat'; renderSidebar(); renderPanel(); break;
+    case 'closethread': answer('closethread'); break;
+    case 'call': case 'notin': toast(NOT_IN); break;
+    case 'leavebeach': answer('beach', { left: true }); break;
+    case 'role-q': S.roles.step++; renderPanel(); break;
+    case 'role-see': S.roles.modal = true; renderPanel(); break;
+    case 'role-close': if (e.target === t || t.tagName === 'BUTTON') { S.roles.modal = false; renderPanel(); } break;
+    case 'intro-req': toast(L('An intro would show up in Tracking. Not in the recording.', 'Uma intro apareceria em Acompanhando. Não está na gravação.')); break;
+    case 'offer-off': S.roles.offerOff = true; renderPanel(); break;
+    case 'beach-search': run(() => phaseBeach('during_search')); break;
+    case 'company': S.company = !S.company; renderPanel(); break;
+    case 'moments': break;
+    default: break;
+  }
+});
+document.addEventListener('toggle', (e) => { if (e.target.matches?.('.moments') && e.target.open) track('moments_expanded', {}); }, true);
+document.addEventListener('keydown', (e) => {
+  if (e.target.id === 'ta' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+  if (e.target.dataset?.n === 'open' && (e.key === 'Enter' || e.key === ' ')) { S.notesMin = false; renderNotes(); }
+});
+document.addEventListener('change', (e) => { if (e.target.dataset?.n === 'jump' && e.target.value) jump(e.target.value); });
+document.addEventListener('input', (e) => { if (e.target.id === 'ta') { grow(e.target); $('#send').classList.toggle('ready', !!e.target.value.trim()); } });
+document.addEventListener('focusin', (e) => { if (e.target.id === 'ta' && S.composer && !e.target.value) typeInto(tr(S.composer.text)); });
+document.addEventListener('click', (e) => { if (e.target.closest('#send')) send(); });
+addEventListener('resize', () => { if (S.screen === 'app' && innerWidth > 880) document.body.classList.remove('view-panel'); });
+
+window.__mock = { S, jump, B, render };
+render();
+if (Q.get('step')) jump(Q.get('step'));
+</script>
+</body>
+</html>
