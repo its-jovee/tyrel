@@ -1,0 +1,10 @@
+{
+  "name": "tynel-beach-mid-prototype-3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node tools/serve.js",
+    "test": "node --test --test-reporter=tap test/*.test.js",
+    "check": "node tools/check-browser.js"
+  }
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#44415D">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Beach sandbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../shared/palette.css">
+  <link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+  <main id="phone">
+    <canvas id="beach" aria-label="A small beach seen from above at an angle, with a bucket. Click or tap the sand to turn the bucket over; hold to fill it."></canvas>
+    <header class="top">
+      <nav class="sizes" aria-label="Patch size"><a data-size="24">24</a><a data-size="28">28</a><a data-size="32">32</a></nav>
+      <span class="grow"></span>
+      <button type="button" id="wave">Wave</button>
+      <button type="button" id="tide">Tide</button>
+      <button type="button" id="reset">Reset</button>
+      <button type="button" id="settings">Feel</button>
+    </header>
+    <div class="hint" id="hint" hidden></div>
+    <div class="badge" id="badge" hidden><span></span></div>
+    <section class="sheet" id="sheet" hidden>
+      <div class="sheet-head"><b>Feel</b><button type="button" id="close">Done</button></div>
+      <div id="sliders"></div>
+      <p class="note">Changes apply at once. Reset keeps them. Reload to go back to the defaults. The patch's size is in the top bar.</p>
+    </section>
+  </main>
+  <script type="module">
+    import { startSandbox } from '../shared/sandbox.js';
+    startSandbox();
+  </script>
+  <noscript>This prototype needs JavaScript.</noscript>
+</body>
+</html>
