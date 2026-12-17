@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#44415D">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Sandbox, isometric</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../shared/palette.css">
+  <link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+  <main id="phone">
+    <canvas id="beach" aria-label="A beach seen from above at an angle. Pick a tool below, then click or drag on the sand."></canvas>
+    <header class="top">
+      <nav class="views" aria-label="View"><span>Iso</span><a href="../3d/">3D</a></nav>
+      <span class="grow"></span>
+      <button type="button" id="wave">Wave</button>
+      <button type="button" id="tide">Tide</button>
+      <button type="button" id="reset">Reset</button>
+      <button type="button" id="settings">Feel</button>
+    </header>
+    <div class="hint" id="hint" hidden></div>
+    <div class="turns">
+      <button type="button" class="turn" data-dir="-1" aria-label="Turn left (Q)"><canvas class="icon"></canvas></button>
+      <button type="button" class="turn" data-dir="1" aria-label="Turn right (E)"><canvas class="icon"></canvas></button>
+    </div>
+    <div class="badge" id="badge" hidden><canvas class="icon"></canvas><span></span></div>
+    <nav class="tools" aria-label="Tools">
+      <button type="button" data-tool="spade"><kbd>1</kbd><canvas class="icon"></canvas>Spade</button>
+      <button type="button" data-tool="bucket"><kbd>2</kbd><span class="count"></span><canvas class="icon"></canvas>Bucket</button>
+      <button type="button" data-tool="hand"><kbd>3</kbd><canvas class="icon"></canvas>Hand</button>
+    </nav>
+    <section class="sheet" id="sheet" hidden>
+      <div class="sheet-head"><b>Feel</b><button type="button" id="close">Done</button></div>
+      <div id="sliders"></div>
+      <p class="note">Changes apply at once. Reset keeps them. Reload to go back to the defaults.</p>
+    </section>
+  </main>
+  <script type="module">
+    import { startSandbox } from '../shared/sandbox.js';
+    import { createIsoView } from '../shared/iso.js';
+    startSandbox((canvas, world) => createIsoView(canvas, world));
+  </script>
+  <noscript>This prototype needs JavaScript.</noscript>
+</body>
+</html>

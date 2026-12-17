@@ -1,0 +1,166 @@
+/* The sandbox pages. Four tones only (palette.css): no opacity, no blur, no
+   rounded corners, because each of those mixes in colours outside the four. */
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--darkest);
+  color: var(--lightest);
+  font-family: "Pixelify Sans", ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 16px;
+  line-height: 1.3;
+  overscroll-behavior: none;
+}
+
+body { display: flex; justify-content: center; align-items: center; }
+
+button, a.btn {
+  font: inherit;
+  color: var(--darkest);
+  background: var(--lightest);
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 2px var(--darkest), 0 3px 0 var(--darkest);
+  padding: 0 10px;
+  height: 36px;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+button:active, a.btn:active { transform: translateY(2px); box-shadow: inset 0 0 0 2px var(--darkest), 0 1px 0 var(--darkest); }
+button:focus-visible, a.btn:focus-visible { outline: 2px solid var(--lightest); outline-offset: 2px; }
+
+canvas.icon { image-rendering: pixelated; display: block; }
+
+#phone {
+  position: relative;
+  width: min(100vw, 430px);
+  height: min(100dvh, 932px);
+  overflow: hidden;
+  background: var(--darkest);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+@media (min-width: 500px) {
+  #phone { height: min(96dvh, 932px); box-shadow: 0 0 0 4px var(--dark); }
+}
+
+#beach {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+  touch-action: none;
+  image-rendering: pixelated;
+}
+
+/* ---- top bar -------------------------------------------------------------- */
+
+.top {
+  position: absolute; left: 8px; right: 8px;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  display: flex; gap: 6px; align-items: center;
+}
+.top .grow { flex: 1; }
+.top button { padding: 0 8px; font-size: 15px; }
+.views { display: flex; }
+.views a, .views span {
+  height: 36px; padding: 0 10px; display: inline-flex; align-items: center; font-size: 15px;
+  box-shadow: inset 0 0 0 2px var(--darkest);
+}
+.views span { background: var(--darkest); color: var(--lightest); box-shadow: inset 0 0 0 2px var(--lightest); }
+.views a { background: var(--lightest); color: var(--darkest); text-decoration: none; }
+
+/* ---- the hint -------------------------------------------------------------- */
+
+.hint {
+  position: absolute; left: 8px; right: 8px;
+  top: calc(env(safe-area-inset-top, 0px) + 56px);
+  padding: 8px 10px;
+  background: var(--darkest);
+  color: var(--lightest);
+  box-shadow: inset 0 0 0 2px var(--light);
+  font-size: 15px;
+  pointer-events: none;
+}
+.hint[hidden] { display: none; }
+.hint b { color: var(--lightest); font-weight: 600; text-decoration: underline; text-decoration-color: var(--light); }
+
+/* ---- the cursor badge -------------------------------------------------------- */
+
+.badge {
+  position: absolute; left: 0; top: 0;
+  display: flex; align-items: center; gap: 4px;
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.badge[hidden] { display: none; }
+.badge canvas { width: 28px; height: 28px; }
+.badge span:empty { display: none; }
+.badge span {
+  background: var(--darkest); color: var(--lightest);
+  padding: 2px 6px;
+  box-shadow: inset 0 0 0 2px var(--lightest);
+}
+.badge.nudge span { background: var(--lightest); color: var(--darkest); box-shadow: inset 0 0 0 2px var(--darkest); }
+
+/* ---- the tool bar --------------------------------------------------------------- */
+
+.tools {
+  position: absolute; left: 8px; right: 8px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+}
+.tools button {
+  height: 72px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 0 2px;
+  position: relative;
+  font-size: 15px;
+}
+.tools button canvas { width: 42px; height: 42px; }
+.tools button[data-tool="bucket"] canvas { height: 36px; }
+.tools button kbd {
+  position: absolute; top: 4px; left: 6px;
+  font: inherit; font-size: 13px;
+}
+.tools button .count { position: absolute; top: 4px; right: 6px; font-size: 13px; }
+.tools button.on { background: var(--darkest); color: var(--lightest); box-shadow: inset 0 0 0 2px var(--lightest), 0 3px 0 var(--lightest); }
+.tools button.call { animation: call 0.5s steps(1) infinite; }
+@keyframes call { 50% { background: var(--light); } }
+
+/* ---- the settings sheet ------------------------------------------------------------ */
+
+.sheet {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  max-height: 72%; overflow-y: auto;
+  padding: 12px 14px calc(env(safe-area-inset-bottom, 0px) + 14px);
+  background: var(--darkest);
+  box-shadow: 0 -4px 0 var(--lightest);
+}
+.sheet[hidden] { display: none; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 8px 0; border-top: 2px solid var(--dark); font-size: 15px; }
+.row output { color: var(--light); }
+.row input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--light); }
+.row.check { grid-template-columns: auto 1fr; align-items: center; }
+.row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--light); margin: 0; }
+.note { font-size: 13px; color: var(--light); margin: 10px 0 0; }
+
+/* ---- turning ---------------------------------------------------------------------- */
+
+.turns {
+  position: absolute; right: 8px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 98px);
+  display: flex; gap: 6px;
+}
+.turn { width: 40px; padding: 0; }
+.turn canvas { width: 20px; height: 16px; }

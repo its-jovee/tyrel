@@ -1,0 +1,9 @@
+/* The four tones. Everything is drawn in these and nothing else: the sand,
+   the sea, the sky, the tools, the text. The views read them from here, so
+   the palette changes in one place. From Kenney's pirate pack (CC0). */
+:root {
+  --lightest: #B5B0DD;
+  --light: #8E8BB7;
+  --dark: #666389;
+  --darkest: #44415D;
+}
