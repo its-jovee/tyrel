@@ -23,7 +23,20 @@ initial prototype design
 -- you say what you should. faking moved a questionnaire by 1.62 SDs vs 0.95 for a game (Ohlms 2025).
 -- you can't report what you never notice about yourself. how fast you give up. what a loss does to your next move.
 -- nothing happens. a questionnaire can't watch you react, because there's nothing to react to.
-- the flip side hurt our old pick. for a stable preference like safety vs growth, asking actually works BETTER. stated risk lined up with real-life risky behaviour at .13, behavioural tasks at .03, and one single question correlated .57 with the general risk trait (Frey 2017). so that's not where a game wins.
+- the flip side hurt our old pick. for a stable preference like risk, asking beat watching. Frey 2017 gave 1,507 adults 39 risk measures:
+-- real-life risky behaviour (smoking, gambling, risky driving…) lined up with questionnaires at .13, with behavioural tasks at .03
+-- questionnaires agreed with each other at .20, tasks at .08
+-- questionnaires were more stable over 6 months, .68 vs .46
+-- one single question correlated .57 with the general risk trait
+- why asking wins there:
+-- a question makes you average years of your own life. a task samples 5 minutes of one weird gamble.
+-- people make up their preference on the spot to fit the setup (framing, format, how losses are shown), so each task mostly measures its own little situation. that's why nine tasks barely agreed with each other (Frey 2017, Dang 2020).
+-- self-report has a kernel of truth. self-rated impulsivity matched what people who know you say at ~.5, tasks at ~.1 (cited in Frey).
+- but it's narrower than "asking wins":
+-- Frey is general risk, mostly health and leisure. not career safety vs growth. there's a separate work-risk factor, and nobody in our folder tested career trade-offs.
+-- their people had no reason to fake. in tynel, "I go for growth" might be the flattering answer, and Ohlms found the more obvious the good option, the more people fake it.
+-- .13 is still small. asking wins a weak contest.
+- so the honest version: for a stable preference, there's no evidence a short game beats one good question, and decent evidence it doesn't. safety vs growth is still worth asking in the chat, it's just not the game's job.
 - where a game wins: making something happen and watching what changes. time on unsolved problems in a physics game predicted learning, the persistence questionnaire predicted nothing (Ventura & Shute 2013). scripted bad luck changed people's risk-taking for the rest of the game (Kóbor 2021).
 
 - so the filter for "what the game learns". it has to be something where:
@@ -39,6 +52,37 @@ initial prototype design
 -- persisting when stuck: yes, but quitting a game you didn't ask for is rational, so it needs care.
 -- what a setback does to your next moves: passes all five.
 
+## why persistence: the research picked it
+
+- saying this plainly because it's the main argument. we're not picking persistence because it's a cute fit for a sandcastle. we're picking it because it's the ONE trait in everything we read where a game measurably beat a questionnaire. the rest of the folder then tells us how to build it.
+
+- the head-to-head, Ventura & Shute 2013:
+-- 154 students played Newton's Playground, a physics puzzle game, for ~4 hours.
+-- persistence in the game (GAP) = time spent on problems they hadn't solved yet.
+-- checked against an outside test (PMP): impossible anagrams and picture comparisons mixed in with easy ones, with a skip button, scored as time spent on the impossible ones before giving up.
+-- for the 70 players who were struggling: GAP and PMP correlated .51, and both predicted how much physics they learned, even after controlling for gaming experience, pretest and enjoyment (r = .26 and .27).
+-- the persistence questionnaire: .10 with PMP, −.01 with GAP, predicted nothing. their explanation: performance measures are less open to social desirability, and time spent on hard problems is much closer to what persistence actually is than rating yourself on it.
+-- careful with the first number though. "doesn't match the questionnaire" alone proves nothing, it could just be noise (Dang 2020). what matters is that the game predicted learning and the questionnaire didn't.
+-- for the 84 who breezed through, the game score didn't work. you can only see persistence when someone is actually being challenged.
+
+- put that next to Frey. same kind of comparison, opposite result:
+-- risk: the questionnaire beat the tasks (.13 vs .03 with real life).
+-- persistence: the game beat the questionnaire (.51 vs .10 with the impossible-task test, and only the game predicted learning).
+-- that's the whole decision. a game should measure the thing where watching beats asking.
+
+- why persistence flips it: it's about what you do when it gets hard, a reaction to something happening. a questionnaire can only ask you to imagine it, and "I never give up" is exactly what you think you should say (Dang 2020, Ohlms 2025). a game makes the hard moment actually happen.
+
+- and the rest of the reading turns into design rules:
+-- **it only shows under challenge** (Ventura & Shute: struggling vs breezing) → scripted setbacks put EVERYONE in the struggling condition. the setbacks are the point.
+-- **setbacks change what comes after them.** early bad luck kept people more cautious for the rest of the task (Kóbor 2021), and people given impossible anagrams spent MORE time on the next task (Eisenberger & Leonard 1980, cited in Ventura & Shute) → the same script and the same order for everyone.
+-- **one observation is never enough**, and before-minus-after scores are the least reliable kind (Hedge 2018) → three setbacks, and pace goes in as a covariate, not subtracted.
+-- **obvious good options get faked** (Ohlms 2025) → the reveal comes after play, and the reading comes from what you do, not a labelled choice.
+-- **design the trait in, don't hope to find it later.** ML on 327 logged features couldn't find a trait the game wasn't built for (Auer 2022) → persistence is built into the mechanic: you build, it's undone, what now.
+-- **a Bayes net doesn't create signal** (Kim et al. 2016) → one target, a few observables, weights tuned on real players.
+-- **validate against real behaviour, not a questionnaire** (Frey 2017) → tynel sees real rejections. that's our outside test.
+
+- the honest gap: Ventura & Shute was 4 hours, students, physics, $25. we're 3 minutes, on a phone, with someone who didn't ask. and there persistence was time on puzzles, here it's rebuilding after setbacks. that jump is ours, not theirs, which is why the validation plan matters.
+
 ## what the game learns
 
 - persistence after a setback. when something you worked on gets undone, do you keep going, change how you're doing it, do something else, or let it go?
@@ -49,14 +93,6 @@ initial prototype design
 -- and it's the only candidate with a check built in. tynel sees real rejections. after one, does the person apply again, and how soon?
 - why it's hard to ask: everyone says they bounce back.
 - it's the nearest neighbour of the brief's "how much risk they take after a mistake", and I'm ok with that. we got here from first principles, it covers the whole response and not just risk, and it gets checked against tynel's own rejection data.
-
-## the research behind it (Ventura & Shute 2013)
-
-- 154 students played Newton's Playground for ~4 hours. persistence in the game (GAP) = time spent on problems they hadn't solved. checked against an outside test (PMP): impossible anagrams and picture comparisons mixed in with easy ones, with a skip button, scored as time spent on the impossible ones before giving up.
-- for the 70 players who were struggling: GAP and PMP correlated .51, and both predicted physics learning even after controlling for gaming experience, pretest and enjoyment (r = .26 and .27). self-reported persistence: .10 with PMP, −.01 with GAP. nothing.
-- for the 84 who breezed through, it didn't work. you can only see persistence when someone is actually being challenged.
-- so the setbacks ARE the point. scripted setbacks put everyone in the struggling condition.
-- they also cite Eisenberger & Leonard (1980): people given impossible anagrams spent MORE time on the next task. setbacks change what comes after them, so the order has to be the same for everyone.
 
 ## the game
 
