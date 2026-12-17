@@ -1,233 +1,179 @@
-# initial prototype design
+initial prototype design
 
-The third thinking doc, after `initial_thinking` and `final_research_thinking.md`. That one settled on option A, a sandcastle game structured in time and reading one axis. This one designs it in enough detail to build a first playable. Evidence for each choice is in `research/summary.md`, cited by author and year.
+- this replaces the first version of this doc. v1 was a sandcastle that read "how someone trades safety for growth": limited sand per wave, wet sand near the water builds taller, flags count at sunset. it was fine, but it broke in two places. writing down how we got here, because the path is half the argument.
 
-The doc is split into what's proposed, what's an open question, and what playtesting has to decide.
+## how we got off safety vs growth
 
----
+- first it felt like the sand thing was a little off from what they're asking. what about those mobile games where you're a king on horseback with coins, hiring archers, building towers and palisades to protect yourself? or splatoon, painting the floor and conquering flags, spreading yourself thin to get more ground. or War, the board game. strategy, defending yourself. that felt closer to "safety vs growth".
+- checked it against the research and a war/strategy theme doesn't hold up:
+-- an opponent turns it into a skill contest. anyone who plays strategy games knows the rush vs turtle playbook and plays that, not themselves. in Kim & Shute 2015 the skill-type badges tracked gaming habit at .36–.52, and in Landers 2021 visual-spatial minigames widened the gender gap.
+-- the enemy has to be scripted so everyone gets the same game (Kóbor 2021, Ohlms 2025). a scripted army is just the tide wearing armour, with more to explain.
+-- in a Kingdom-style game most of the time is walking the horse around. 3 minutes = a handful of decisions, and we need ~10.
+-- a "win" goal means whatever wins is the right answer, and everyone converges on it.
+-- it's war, right after a coaching chat. and War is huge in Brazil, which makes it legible, but also means a lot of people already know the strategies.
+- the king idea did point at something real though. growth in a career isn't gambling for more flags, it's investing now in something that pays later (archers, farms) vs protecting what you already have.
 
-## 0. what we're designing to
+- then the bigger thing. the exact wording from the brief:
+-- "What the game learns. One thing only. It has to matter for the person's career, for matching them to roles or for Thomas's coaching, and it has to be hard to learn by asking. To calibrate, not to pick from: how someone trades safety for growth when they cannot have both; what they do first when nobody says where to start; how much risk they take after a mistake; whether they go deep on one thing or open many."
+-- to calibrate, NOT to pick from. we picked straight off the list. they wrote that example, they'd notice.
 
-From the brief:
-- a phone, three minutes, right after the first chat with Thomas;
-- the player didn't ask for it and has some doubt;
-- it learns ONE thing, from what they do rather than what they answer, and that thing matters for matching or coaching;
-- every screen has two jobs: one for the person, one for what Tynel learns.
+## back to first principles: what can't a questionnaire get?
 
-From the research:
-- **many comparable decisions:** about 10, not one big moment;
-- **real trade-offs with no dominant strategy and no virtuous-looking option:** Hedge 2018, Dang 2020, Ohlms 2025;
-- **one fixed script for everyone:** Kóbor 2021;
-- **choices rather than dexterity:** Kim & Shute 2015, Landers 2021;
-- **every event logged with the game state:** Mislevy 2014;
-- **the reading is a state with error bars, shown with the moves behind it:** Frey 2017, Shute 2011.
+- a questionnaire gets who you think you are, averaged over imagined situations, with nothing at stake (Dang 2020). it breaks in three ways:
+-- you say what you should. faking moved a questionnaire by 1.62 SDs vs 0.95 for a game (Ohlms 2025).
+-- you can't report what you never notice about yourself. how fast you give up. what a loss does to your next move.
+-- nothing happens. a questionnaire can't watch you react, because there's nothing to react to.
+- the flip side hurt our old pick. for a stable preference like safety vs growth, asking actually works BETTER. stated risk lined up with real-life risky behaviour at .13, behavioural tasks at .03, and one single question correlated .57 with the general risk trait (Frey 2017). so that's not where a game wins.
+- where a game wins: making something happen and watching what changes. time on unsolved problems in a physics game predicted learning, the persistence questionnaire predicted nothing (Ventura & Shute 2013). scripted bad luck changed people's risk-taking for the rest of the game (Kóbor 2021).
 
----
+- so the filter for "what the game learns". it has to be something where:
+-- self-report fails
+-- it only shows up when something happens
+-- it repeats a few times in 3 minutes
+-- it matters for matching or coaching
+-- tynel can check it later, in real life
+- running the candidates through it:
+-- safety vs growth: asking works better. out.
+-- what you do first: happens once. out.
+-- deep vs wide: too thin for 3 minutes.
+-- persisting when stuck: yes, but quitting a game you didn't ask for is rational, so it needs care.
+-- what a setback does to your next moves: passes all five.
 
-## 1. what the game learns
+## what the game learns
 
-**One axis: how someone trades safety for growth when they can't have both.** It's two-ended and neither end is better. There are three levels (leans safety / balanced / leans growth), plus how sure we are.
+- persistence after a setback. when something you worked on gets undone, do you keep going, change how you're doing it, do something else, or let it go?
+- it's an axis, not a grade. let go ↔ keep going, steady in the middle. letting go can be knowing when to cut your losses. keeping going can be grit, or stubbornness. neither end is better.
+- why tynel needs it: job hunting is mostly setbacks. rejections, silence, someone else getting the role.
+-- coaching: thomas can say "when something falls apart you tend to step back for a while, let's plan for that before you start applying."
+-- matching: roles hand out very different amounts of failure. sales and startups vs stable roles.
+-- and it's the only candidate with a check built in. tynel sees real rejections. after one, does the person apply again, and how soon?
+- why it's hard to ask: everyone says they bounce back.
+- it's the nearest neighbour of the brief's "how much risk they take after a mistake", and I'm ok with that. we got here from first principles, it covers the whole response and not just risk, and it gets checked against tynel's own rejection data.
 
-- **why Tynel needs it:**
-  - matching: should Tynel show this person stretch roles or steady ones?
-  - coaching: Thomas can talk about a gap between "I want growth" and playing it safe, or the reverse.
-- **why it's hard to ask:** "I want to grow" is the answer everyone thinks they should give. Ohlms 2025 found that the more obvious the "good" option, the more people shifted it when trying to look good.
-- **how it shows up in the castle:** every wave, the player splits a limited bucket of sand between height and protection. They also choose how close to the water to build: near the water the sand builds higher, but the sea reaches it.
+## the research behind it (Ventura & Shute 2013)
 
----
+- 154 students played Newton's Playground for ~4 hours. persistence in the game (GAP) = time spent on problems they hadn't solved. checked against an outside test (PMP): impossible anagrams and picture comparisons mixed in with easy ones, with a skip button, scored as time spent on the impossible ones before giving up.
+- for the 70 players who were struggling: GAP and PMP correlated .51, and both predicted physics learning even after controlling for gaming experience, pretest and enjoyment (r = .26 and .27). self-reported persistence: .10 with PMP, −.01 with GAP. nothing.
+- for the 84 who breezed through, it didn't work. you can only see persistence when someone is actually being challenged.
+- so the setbacks ARE the point. scripted setbacks put everyone in the struggling condition.
+- they also cite Eisenberger & Leonard (1980): people given impossible anagrams spent MORE time on the next task. setbacks change what comes after them, so the order has to be the same for everyone.
 
-## 2. the goal: what we tell the player
+## the game
 
-This is the decision everything else depends on. The goal players *think* they have decides what their actions mean. In Physics Playground, changing only the level map flipped which badge tracked physics knowledge (Kim & Shute 2015).
+- you're on a beach. you tap and a handful of sand drops where you tapped. you build. the sea is coming.
+- one tap = one handful, exactly where you chose. no wobbly physics. height has to be a choice, not thumb skill (Kim & Shute 2015).
+- the goal, one line: **"keep your flag standing until sunset."**
+-- it was missing a goal. without one, stopping is the rational move, and stopping looks like low persistence.
+-- the sun is visible and going down, so you can always see the time left (Wilson 2014).
+-- every setback knocks the flag over, so rebuilding means something.
+-- the last stretch is calm. if you're still building, you get a flag at sunset. persistence pays off, and you leave with something.
+- most waves fall short. only three things actually land. same trick as PMP: the impossible items hidden among easy ones.
+- you can always quit, with dignity: **"sit and watch the sea."** PMP had a skip button, and its score was how long you lasted before pressing it. without one, giving up looks like idling (which looks like being confused), or closing the app (which loses the data).
+- shells and seaweed on the beach from the first second. no reward, no prompt. just showing that art is possible.
 
-What the goal has to do:
-1. give height a reason;
-2. give safety a reason;
-3. let neither win outright, so players split;
-4. make sense in one line with no tutorial;
-5. use no career words. A "safe job vs dream job" label is a questionnaire with art (Ohlms 2025);
-6. carry no stakes. "This decides your jobs" invites faking;
-7. give someone who didn't ask a reason to care. Otherwise they rush, and rushing looks like caution (MacLean 2018).
+## the three setbacks
 
-### candidate goal lines
+- they map onto a job hunt, which I love:
+-- 1. **the sea** washes everything away. impersonal, and you were warned. the market.
+-- 2. **a freak accident.** a kid chasing a ball runs straight through your castle. arbitrary, nobody's fault. something unfair happening to you.
+-- 3. **the neighbour.** someone starts building next to you, faster and bigger, and their castle spreads into your space and pushes your flag over. comparison, someone getting ahead of you.
+- the neighbour has to actually threaten the flag. if nothing of yours gets destroyed, working harder could just mean competitive, not persistent. spreading into your space makes it a real setback (and borrows the splatoon territory idea a bit).
+- the kid and the neighbour are obviously game characters. never pretend it's another tynel user.
+- same order for everyone (Kóbor 2021, and the Eisenberger point above).
+- three different situations, one of each, so careful. nine risk tasks barely agreed with each other (.08, Frey 2017). all three feed ONE persistence reading, with the setback type as context. the pattern goes to the person as a description ("the sea didn't stop you, the neighbour did"), not as a finding. one observation per type can't carry that.
 
-| goal line | what players will do | problem |
-|---|---|---|
-| none ("here's a beach") | whatever they feel like | no trade-off, so we read taste. Only the first move means anything. |
-| "survive the tide" | walls, walls, walls | safety dominates, so there's no spread and no reading |
-| "build the tallest castle" | one tower, ignore the sea | growth dominates, and the sea doesn't matter |
-| "make something you're proud of" | art | lovely, but nothing to measure or validate |
-| **"The tide comes in over 10 waves. At sunset, every flag still standing is yours."** | build up for flags, protect them from the sea | **the trade-off exists**, but it only works if it's tuned (below) |
+## the flow (~3 minutes)
 
-**Proposed:** the last line.
-- Each level of a tower carries a flag. Flags are the only value.
-- A flag counts only if it's still standing at sunset.
-- Height is how you earn, and the sea is how you lose. That's the balloon task's "pump for more vs cash out" in sand (MacLean 2018).
+- intro, ~10s: the beach, the line, the sun.
+- round 1, ~30s: build. small waves fall short. this is the baseline: how fast you build when nothing's wrong, where you start, whether you decorate.
+- setback 1: the sea.
+- round 2, ~30s.
+- setback 2: the kid.
+- round 3, ~30s.
+- setback 3: the neighbour.
+- round 4, ~30s: the tide calms down, the sun's low.
+- sunset: is the flag standing? then the reveal and the reading.
+- needs testing on a real phone. if it doesn't fit, shorten the rounds, not the setbacks.
 
-### the wet-sand rule: a trade-off people already know
-- Near the waterline, sand is wet and holds a tall tower, up to 6 levels.
-- Up the beach, sand is dry and crumbles above 3 levels.
-- So growth means building closer to the danger. Anyone who has built a sandcastle knows this without being told.
-- A beach is also a familiar setting for most of Tynel's users.
+## after each setback, four things can happen
 
-### the balancing rule
-This is what keeps the reading a preference and not a skill score.
-- Before building art, simulate strategies against the fixed tide script: all-height near the water, balanced, all-walls up the beach.
-- Tune sand per wave, wave reach and wall strength until each strategy ends with roughly the **same average number of flags but a different spread**. Bold builds sometimes end big and sometimes end with nothing. Safe builds always end with a few.
-- When the averages match, choosing between them reveals attitude to risk, not competence (Dang 2020). It also leaves no "correct" strategy for anyone who wants to look good.
-- Then check in playtests that players actually split (Hedge 2018).
+- rebuild the same way (same spot, same shape)
+- rebuild differently (walls, further up the beach, smaller)
+- do something else (decorate, build somewhere else)
+- stop (sit and watch, or just idle)
+- plus how long until the first tap after it hits. the pause is data too.
+- decorating after a setback isn't quitting, it's redirecting. that's why art needs its own category, even though we never score taste. taste isn't the one thing, nothing validates it, and it's cultural.
 
----
+## the bayes net
 
-## 3. the mechanic
+- "one thing only" doesn't make the net harder, it makes it smaller. one target, a few things feeding it. it's basically board 04.
+- **target:** persistence after a setback. let go / steady / keep going.
+- **nuisance:** pace. how much you build when nothing's wrong, from round 1. so fast tappers, younger people and gamers don't just read as "persistent". it goes in as a covariate, NOT subtracted, because before-minus-after scores are the least reliable kind (Hedge 2018).
+- **moderator:** how much each setback actually cost you. built nothing, lost nothing → that observation is missing, not "persistent" (Kim et al. 2016). same idea as struggling vs breezing in Ventura & Shute.
+- **context:** which setback it was (sea / accident / neighbour).
+- **observables, per setback (x3):**
+-- pause before the first tap
+-- flag replanted? how fast?
+-- how much got rebuilt
+-- which of the four responses
+-- "sit and watch" pressed? when?
+- **later evidence into the same node:** one question in the thomas chat ("when something you worked on falls apart, what do you usually do?"), and what they do after real rejections in tynel.
+- weights start as guesses and get tuned after a pilot. in Physics Playground the experts' guesses correlated ~.1 with the outside test, ~.36 after tuning on real players (Kim et al. 2016).
+- honestly, with 3 setbacks it's thin. the result shows that as uncertainty, not fake confidence.
 
-- **the screen (portrait):** sea at the top, beach below. A wet band of darker sand near the waterline. The wave counter is always visible ("wave 4 of 10"), so the player can see how much is left (Wilson 2014).
-- **building:**
-  - tap a spot and a handful of sand drops there, snapped to a column;
-  - tapping the same column stacks it higher;
-  - a row of taps on the sea side of a structure becomes a wall.
-  - No physics wobble: one tap places one unit, exactly where the player chose. Height has to be a choice, not thumb skill (Kim & Shute 2015).
-- **the bucket:** about 8 handfuls per wave, shown as a bucket emptying. Unused sand is lost when the wave comes, so placing nothing is visible as not playing.
-- **the build phase:** it ends when the bucket is empty or after about 10 seconds, whichever comes first. There's also a "ready" button, which gives pace data. The timer keeps the whole thing within 3 minutes.
-- **waves:**
-  - each wave's reach is fixed by the script and unknown to the player until it arrives, like the hidden pop points in the balloon task;
-  - a wave that reaches a structure loses strength against walls;
-  - whatever strength is left knocks levels off the towers it hits, and their flags with them.
-- **the engine labels every handful** as `height`, `wall` or `decoration`, based on where it lands relative to the structures and the sea. Raw coordinates alone can't be interpreted later (Kim 2016).
+## do they even understand?
 
----
+- kept from v1. lots of signal: a long wait before the first tap, taps on stuff that does nothing, a round with no sand placed, help opened, rage taps after a hit, quitting early.
+- it's a gate, not a trait. confusion is caused as much by the UI, reading speed, age and phone habits as by the person.
+- gate: no reading unless round 1 shows they placed sand and planted the flag. otherwise the result says "not enough to go on".
+- extra important here because of the note on board 04: a long time on something can mean persistent OR lost. round 1 and the gate are how we tell them apart.
+- check the gate rate by age and device. a gate that only filters out older people is a bias.
 
-## 4. the script, wave by wave
+## events
 
-Same for everyone. Ten waves at about 10–12 seconds each is roughly 2 minutes. With a ~15-second intro and a ~30-second result, it fits in 3 minutes. Playtesting has to confirm that; if it doesn't fit, cut to 8 waves.
+- every event carries: session_id, ms, round, game_version, script_id.
+- session: `session_start {source: after_thomas_chat, device}`, `intro_shown`, `session_end {completed, quit_at}`
+- play:
+-- `first_touch {x, y, ms_since_start}`
+-- `sand_placed {x, y, kind: castle|wall|decoration, height_after}`
+-- `flag_planted {ms_since_round_start}`
+-- `setback {type: sea|accident|neighbour, sand_lost, flag_down}`
+-- `first_tap_after_setback {ms}`
+-- `response_classified {setback, kind: same|different|elsewhere|stopped}` (computed at the end of each round)
+-- `sit_and_watch {ms}`
+-- `round_state` (heartbeat at the end of each round) `{sand_total, flag_up, tallest, decoration_count, dist_to_water}`
+- quality: `dead_tap`, `help_opened`, `rage_tap_burst`
+- result: `result_shown {level, confidence}`, `moments_expanded`, `result_reaction {sounds_like_me: yes|partly|no}`, `thomas_followup_opened`
 
-| wave | what happens | why | scored? |
-|---|---|---|---|
-| 1 | tiny wave, reaches nothing | learn to tap, see the bucket, see the sea move | no: practice. Almost everyone improves on a second try (Mislevy 2014) |
-| 2 | small wave licks the edge of the wet band | shows that the sea reaches the wet sand | no: still learning the rules (confound on board 08) |
-| 3 | **the freak wave**: clearly bigger than anything before (a passing boat's wake?), and it flattens *everything*, walls included | the planted mistake. The same loss for everyone, framed as bad luck rather than a verdict on their strategy, so it doesn't teach "walls are useless" | it's the turning point, not a scored wave |
-| 4 | normal wave | first rebuild: higher, the same, or retreat up the beach? | yes, plus the post-wipe reading |
-| 5–9 | the tide slowly rises and waves vary on the script; the wet band (high value) moves up the beach | 5 more allocation choices, and the recovery window. Kóbor 2021 saw recovery starting about 5–10 rounds after bad luck | yes |
-| 10 | last wave, then sunset; standing flags are counted | the end state, and what the person keeps | yes |
+## the ending
 
-That gives 7 scored opportunities (waves 4–10) for the main axis, plus one post-loss reading. That's thin but honest. The doc says so and the result screen shows it as uncertainty.
+- this is where the philosophical bit goes. you do work, it gets washed away. again. again. at sunset the game tells the truth: **"the sea always wins. what we watched was what you did each time it did."**
+- then the three moments, each with what you did. something like "the sea took everything and you were building again in 2 seconds. the kid ran through it and you moved up the beach. when the neighbour took your spot, you sat down and watched."
+- the axis with a soft band for how sure we are. neither end is better.
+- your castle at sunset, with whatever art you made. something to keep.
+- "sounds like you?" then thomas picks it up in the chat: the gap between what you told him and what you did.
+- the reveal comes after play, never before. if you know it's measuring persistence, you just keep tapping.
 
----
+## how we'd know it's right
 
-## 5. the neighbour at wave 5
+- the full plan is in research/summary.md, section 6. the prototype just has to make it possible:
+-- game_version + script_id on everything.
+-- the same thomas question before the game, for said vs did.
+-- result_reaction as a quick gut check.
+-- a session id that joins to what they do after real rejections in tynel. that's the real test.
+-- retest: some people replay a version with different setbacks a few weeks later.
 
-The idea: at wave 5, someone else starts building a castle next to yours. How do you react?
+## risks
 
-**What it could show:**
-- building toward them or away;
-- joining walls (cooperating);
-- building taller than theirs (competing);
-- copying them;
-- ignoring them.
+- frustration. three knocks in 3 minutes for someone who didn't ask is a lot. track dropout at each setback. if it spikes at the kid, the kid is too much.
+- tapping speed read as persistence. pace nuisance + check by age and device.
+- faking. if you know what's being measured you just keep tapping. reveal after, not before.
+- rational quitting. Ventura & Shute paid their players $25, we have nothing like that. the flag at sunset has to feel worth it.
 
-There's research behind social context mattering: in MacLean 2018, people pumped the balloon more when alone than when with others.
+## still open
 
-**Problems in v1:**
-- **it overlaps the recovery window.** The wipe is at wave 3, and recovery shows over the next 5–10 waves. A neighbour at wave 5 lands in the middle. You couldn't tell whether a change at wave 6 came from bouncing back after the loss or from reacting to the neighbour. With only 10 waves there isn't room for both readings.
-- **it adds a second construct.** Cooperating vs competing isn't safety vs growth, and the brief says one thing only.
-- **it's one observation.** One reaction to one neighbour can't be reliable (Hedge 2018).
-- **honesty:** the neighbour has to be clearly a game character, like a kid with a bucket, never presented as another real Tynel user. Ohlms 2025's game used computer characters whose behaviour was fixed, so everyone got the same game. Tynel can do that without pretending.
-
-**Options:**
-- **a. leave it out of v1. Proposed.**
-  - Keep it as the first experiment after launch: half of players get the neighbour and half don't.
-  - That answers "does a neighbour change how people trade safety for growth?" at the group level, without muddying anyone's individual reading. Kim & Shute 2015 ran this kind of A/B comparison.
-- **b. fold it into the axis** if it has to be in v1:
-  - the neighbour's castle is big and walled, and its lee (the sheltered side) is safe but in dry sand, so you can only build low there;
-  - building in its shelter = safety, staying out on the wet sand = growth;
-  - that's one more opportunity on the same axis instead of a new construct. It still overlaps the recovery window, so the post-wipe reading would have to be dropped.
-
----
-
-## 6. do they even understand what to do?
-
-Yes, there's a lot of signal here. But it's a **gate, not a trait.**
-- Reading confusion as "how you handle ambiguity" is tempting.
-- But confusion is equally caused by unclear UI, reading speed, phone habits, age and gaming experience. Those confounds would carry straight into the reading (Kim & Shute 2015; Landers 2021).
-
-| signal | event | what it suggests |
-|---|---|---|
-| a long wait before the first tap | `first_touch.ms_since_start` | reading, hesitating, or lost |
-| taps on things that do nothing | `dead_tap {x, y, target}` | doesn't know what's interactive |
-| a whole wave with no sand placed | `build_phase_end.sand_unused = all` | not playing, or stuck |
-| help opened, intro replayed | `help_opened`, `intro_replayed` | confused. Tutorial replays were a logged feature in Auer 2022 |
-| fast repeated taps after a wave hits | `rage_tap_burst` | frustration with the game, not a choice |
-| quitting before sunset | `session_end.completed = false, quit_at_wave` | dropout. Not random, so check it by group (Wilson 2021) |
-
-**How it's used:**
-- **the gate:** a reading is only produced if, during waves 1–2, the player placed sand in more than one spot and let at least one wave hit. They also need sand placed in at least 5 of the 7 scored waves. Otherwise the result says "not enough to go on" instead of guessing. This follows Kim 2016's observed-vs-missing rule and the people MacLean 2018 excluded for not playing.
-- **the person's job:** the same signals are the UX metrics for the intro. If many people trip the gate, the intro is broken, not the people.
-- **fairness:** check confusion rates by age and device, because a gate that only filters out older players is a bias.
-
----
-
-## 7. event list (v1)
-
-Format adapted from GlassLab: player, action, time, by (player or system), target, result (Mislevy 2014). Every event carries `session_id`, `ms`, `wave`, `game_version` and `script_id`.
-
-**Session**
-- `session_start {source: "after_thomas_chat", device, os, screen_w, screen_h}`
-- `intro_shown`, `intro_skipped {ms}`, `intro_replayed`
-- `session_end {completed, quit_at_wave, total_ms}`
-
-**Play**
-- `first_touch {x, y, zone: wet|dry, dist_to_water, ms_since_start}`
-- `sand_placed {column, zone, kind: height|wall|decoration, height_after, sand_left, ms_since_wave_start}`
-- `build_phase_end {sand_unused, ended_by: empty|timer|ready_button}`
-- `wave_hit {by: system, reach, columns_hit, wall_absorbed, levels_lost, flags_lost}`
-- `wave_state` (the heartbeat, after each wave) `{flags_standing, tallest, wall_strength, share_height, dist_main_to_water, structures_count}`
-
-**Quality**
-- `dead_tap {x, y, target}`, `help_opened`, `rage_tap_burst {count, ms}`
-
-**Result**
-- `result_shown {level, confidence}`, `moves_expanded` (tapped to see why)
-- `result_reaction {sounds_like_me: yes|partly|no}`. This lets the person push back. It also tracks whether the result feels like them, which barely moved in Landers 2021.
-- `thomas_followup_opened`
-
----
-
-## 8. how the events become the reading
-
-1. **Per scored wave (4–10):** `share_height` = sand spent on height in the wet band ÷ all sand placed. A wave "leans growth" when it's above 0.5.
-2. **Main observable:** leaned growth in k of 7 waves. This is a rate across opportunities, not a difference score (Hedge 2018; Mislevy 2014).
-3. **Secondary observable:** the response to the freak wave on wave 4 vs waves 1–3: rebuilt higher, the same, or retreated up the beach. It's reported as a description, not scored, because a single before/after difference is the least reliable kind of number (Hedge 2018).
-4. **Combine:** a one-node Bayes net. Leans safety / balanced / leans growth, fed by the k-of-7 count and the average distance to the water. Weights start as guesses and get tuned once pilot data exists. Expert guesses started near useless in Kim 2016.
-5. **Gate:** no reading if the comprehension or engagement gate in section 6 fails.
-
-**What the person sees**, as an example and not final copy:
-- their castle at sunset;
-- a two-ended bar with a marker and a soft band for uncertainty;
-- two or three sentences built from their moves. For example: *"You built down on the wet sand in 6 of 7 waves. After the freak wave you went back to the same spot and built higher. You lean toward growth, even when it costs you."*
-- "Sounds like you?"
-- Thomas follows up from there in the chat. The question is about the gap between what they said and what they did, never a verdict.
-
-Neither end is framed as better. The safety side gets its own strength, for example *"you kept something standing every single wave."*
-
----
-
-## 9. validation hooks built into v1
-
-The brief asks how we'd know after launch that the reading is right (full plan in `research/summary.md`, section 6). v1 just has to make that possible:
-- `game_version` and `script_id` on every event, so readings from different versions are never mixed (Frey 2017; Kim & Shute 2015);
-- scored waves split odd vs even (5, 7, 9 vs 4, 6, 8, 10) for the consistency check within a session;
-- one question in the Thomas chat before the game, for the "said vs did" comparison (Frey 2017: one general risk question correlated .57 with the overall risk trait);
-- `result_reaction` as a quick check on whether the reading feels right to the person;
-- a session ID that can later be joined with what the person does in Tynel (stretch vs safe roles applied to). That join is the real test.
-
----
-
-## 10. open, and what playtesting decides
-
-- **does the balance hold?** Equal average flags across strategies in the simulation, then real players actually splitting.
-- **do people understand the wet-sand rule and the flags** without being told? If not, what's the smallest hint that doesn't tell them which strategy is right?
-- **10 waves or 8?** Measure the real time on a phone.
-- **what does "yours" mean** at sunset? Is a castle snapshot enough of a reason to care, or does it need to show up again in Tynel (on the profile, in Thomas's next message)?
-- **the freak wave:** does it read as bad luck, or does it feel unfair and make people quit? Watch dropout around wave 3.
-- **the neighbour:** v1 out (option a), v2 A/B, unless the build makes option b cheap.
-- **the sea's position on a portrait screen:** top or bottom? The thumb zone is at the bottom.
+- does "keep your flag standing until sunset" land without explaining anything else?
+- 30s rounds, or shorter? test on a phone.
+- does the kid read as funny or as mean?
+- does anyone press "sit and watch the sea", or do people just close the app?
+- what does the castle at sunset become inside tynel? profile, thomas's next message, nothing?
