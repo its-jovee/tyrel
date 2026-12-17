@@ -82,8 +82,6 @@ export const BASE_CONFIG = {
     samePlaceRadius: { sea: 2.5, accident: 2.5, neighbour: 4 },
     // Change in the share of wall handfuls that counts as a different shape.
     wallShareDelta: 0.35,
-    // Change in handfuls per cell (tall-and-narrow vs low-and-wide).
-    stackRatio: 1.8,
   },
 
   // Data-quality signals. Not traits.

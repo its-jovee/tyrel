@@ -283,7 +283,7 @@ export function createSim(cfg, opts = {}) {
         taps: w.taps,
         sand: w.sand,
         decorationTaps: w.decorationTaps,
-        flagPlanted: w.flagPlanted,
+        flagUp: s.flag.state === 'planted',
         wallShare: w.sand ? w.wall / w.sand : 0,
         shift,
         sat,
@@ -291,7 +291,7 @@ export function createSim(cfg, opts = {}) {
       emit('response_classified', {
         setback: sb.type,
         index: s.round - 2,
-        kind: classifyResponse(s.pre, summary, sb.type, cfg.classify),
+        kind: classifyResponse(s.pre, summary, sb.type, cfg.classify, cfg.gate.needsFlag),
         window_ms: Math.round(s.wallMs - s.windowStartWall),
         taps: w.taps,
         sand: w.sand,
@@ -328,6 +328,7 @@ export function createSim(cfg, opts = {}) {
       ...p,
       flagUp,
       wallShare: w.sand ? w.wall / w.sand : 0,
+      decorationShare: w.taps ? w.decorationTaps / w.taps : 0,
       // Someone already sitting or idle has nothing left to react to.
       present: w.taps > 0 && !s.sitting,
     };
