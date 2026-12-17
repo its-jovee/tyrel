@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Tynel beach, mid prototypes</title>
+  <style>
+    body { margin: 0; padding: 32px 20px; background: #fbf3e4; color: #3b2f2a; font: 16px/1.45 ui-rounded, system-ui, sans-serif; }
+    main { max-width: 460px; margin: 0 auto; }
+    h1 { font-size: 24px; margin: 0 0 6px; }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #7b6a5e; margin: 28px 0 4px; }
+    p { color: #7b6a5e; margin: 6px 0 14px; }
+    a.card { display: block; background: #fffaf0; border: 1px solid #ead9bd; border-radius: 18px; padding: 16px 18px; margin: 10px 0; color: inherit; text-decoration: none; }
+    a.card b { display: block; font-size: 18px; }
+    a.card span { color: #7b6a5e; }
+    small a { color: #2f8fa3; margin-right: 10px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>The beach, with sand</h1>
+  <p>The second round of prototypes: real falling sand you scoop, carry and pour, and a lab that shows the model reading you while you play.</p>
+
+  <h2>1 · Is it fun?</h2>
+  <a class="card" href="sandbox/"><b>Sandbox</b><span>Sand and water, no game. Settle the feel here first. ⚙ has sliders for handful size and fill speed.</span></a>
+
+  <h2>2 · The game</h2>
+  <a class="card" href="a/"><b>Prototype A</b><span>"Keep your flag standing until sunset."</span></a>
+  <small><a href="a/?bot=keep&speed=4">bot: keep</a><a href="a/?bot=steady&speed=4">steady</a><a href="a/?bot=letgo&speed=4">letgo</a><a href="a/?bot=redirect&speed=4">redirect</a><a href="a/?bot=confused&speed=4">confused</a></small>
+  <a class="card" href="b/"><b>Prototype B</b><span>"It's your beach until sunset." The only change.</span></a>
+  <small><a href="b/?bot=keep&speed=4">bot: keep</a><a href="b/?bot=steady&speed=4">steady</a><a href="b/?bot=letgo&speed=4">letgo</a><a href="b/?bot=redirect&speed=4">redirect</a><a href="b/?bot=confused&speed=4">confused</a></small>
+
+  <h2>3 · The model, live</h2>
+  <a class="card" href="lab/"><b>Lab</b><span>Two phones: the game on the left, the network updating on the right. Best on a laptop.</span></a>
+  <small><a href="lab/?bot=keep">keep</a><a href="lab/?bot=steady">steady</a><a href="lab/?bot=letgo">letgo</a><a href="lab/?bot=redirect">redirect</a><a href="lab/?v=b&bot=redirect">redirect in B</a></small>
+</main>
+</body>
+</html>

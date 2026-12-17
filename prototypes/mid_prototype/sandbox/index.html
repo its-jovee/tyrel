@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#7CC4E6">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Sand sandbox</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="sandbox.css">
+</head>
+<body>
+  <main id="phone" class="sandbox">
+    <canvas id="beach" aria-label="A beach seen from the side. Hold the sand to scoop it, drag, and let go to pour."></canvas>
+    <div class="sb-top">
+      <button type="button" id="wave">Wave</button>
+      <button type="button" id="tide">Tide</button>
+      <button type="button" id="reset">Reset</button>
+      <button type="button" id="settings" aria-label="Settings">⚙</button>
+    </div>
+    <div class="sb-hint" id="hint">
+      <b>Hold</b> the sand to scoop. <b>Drag</b>, and <b>let go</b> to pour.<br>
+      <b>Tap</b> to pat it firm. <b>Pinch</b> to squeeze it together.<br>
+      Carry the flag to the top of a mound.
+    </div>
+    <div class="sb-stat" id="stat"></div>
+    <section class="sb-sheet" id="sheet" hidden>
+      <div class="sb-sheet-head"><b>Feel</b><button type="button" id="close">Done</button></div>
+      <div id="sliders"></div>
+      <p class="sb-note">Changes apply at once. "Reset" keeps them. Reload to go back to the defaults.</p>
+    </section>
+  </main>
+  <script type="module" src="../shared/sandbox.js"></script>
+  <noscript>This prototype needs JavaScript.</noscript>
+</body>
+</html>

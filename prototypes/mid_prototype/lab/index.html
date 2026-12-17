@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Beach lab</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body class="lab">
+  <header class="lab-bar">
+    <a class="lab-home" href="../">Beach lab</a>
+    <div class="seg" role="group" aria-label="Version">
+      <button type="button" data-v="a">A</button><button type="button" data-v="b">B</button>
+    </div>
+    <span class="lab-goal">“<span id="goal"></span>”</span>
+    <label>Player <select id="who"></select></label>
+    <label>Speed <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+    <button type="button" id="restart">Restart</button>
+    <button type="button" id="export">Export JSON</button>
+  </header>
+  <main class="lab-stage">
+    <figure class="frame">
+      <div class="screen">
+        <div id="game"></div>
+        <img id="replay" alt="The beach at this point in the replay">
+      </div>
+      <figcaption>The game</figcaption>
+    </figure>
+    <figure class="frame model">
+      <div class="screen" id="net"></div>
+      <figcaption>The model, live</figcaption>
+    </figure>
+  </main>
+  <footer class="lab-scrub">
+    <button type="button" id="play" title="Replay the session at 4×">▶ Replay</button>
+    <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Replay position">
+    <span id="scrublabel"></span>
+    <button type="button" id="live">Live</button>
+  </footer>
+  <script type="module" src="../shared/lab.js"></script>
+  <noscript>This prototype needs JavaScript.</noscript>
+</body>
+</html>
