@@ -118,6 +118,7 @@ function setbackEvidence(sb, { inRound, one }, pace, weights) {
     response: kind,
     exponent: +exponent.toFixed(3),
     cost: costWeight === c.large ? 'large' : 'small',
+    detail: { taps: cls.data.taps, sand: cls.data.sand, decorations: cls.data.decorations, window_ms: cls.data.window_ms },
     observations: obs,
   };
 }
