@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Hold the Wave</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Pixelify+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+  <style>
+    :root { --bg: #F6F5F0; --ink: #191917; --ink2: #52514B; --ink3: #8B8A83; --line: #E5E4DD; --dark: #141412; --lime: #B5D156; --lime-ink: #4D6A1F; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 'Geist', system-ui, sans-serif; }
+    main { max-width: 680px; margin: 0 auto; padding: 40px 16px 60px; }
+    h1 { font: 400 38px/1.1 'Source Serif 4', Georgia, serif; margin: 0 0 8px; }
+    .sub { color: var(--ink2); margin: 0 0 28px; }
+    h2 { font: 500 12px 'Geist', sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--ink3); margin: 30px 0 8px; }
+    a.card { display: block; background: #fff; border-radius: 16px; padding: 14px 16px; margin: 10px 0; color: var(--ink); text-decoration: none; box-shadow: 0 1px 2px rgba(20,20,18,.04), 0 8px 24px rgba(20,20,18,.05); }
+    a.card:hover { outline: 2px solid var(--ink); }
+    a.card b { display: block; font-size: 17px; font-weight: 600; }
+    a.card span { color: var(--ink2); font-size: 14px; }
+    a.card.main { background: var(--dark); color: #fff; }
+    a.card.main span { color: #C9C8C0; }
+    a.card.main b { color: var(--lime); }
+    .bots { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+    .bots a.card { margin: 0; }
+    ul { padding-left: 18px; color: var(--ink2); }
+    li { margin: 5px 0; }
+    code { font-size: 13px; background: #ECEBE4; border-radius: 5px; padding: 1px 5px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Hold the wave</h1>
+  <p class="sub">Mid prototype 5: the levels direction, built. Five small beaches, a teddy on each, 8 blocks of sand and a wave on its way. Try again or skip, always free. The Tynel head hosts it; the lab beside it shows the Bayesian network reading persistence after a failed attempt, live, and the outcome of the test when the day ends.</p>
+
+  <h2>Play</h2>
+  <a class="card main" href="play/"><b>Play, with the lab</b><span>Thomas's offer in the chat, the head switches on, five beaches, Thomas's second guess. The network updates beside it with every tap.</span></a>
+  <a class="card" href="play/?lab=0"><b>The player's view only</b><span>What a Tynel user would see: no lab.</span></a>
+
+  <h2>Watch a bot play (4× speed)</h2>
+  <div class="bots">
+    <a class="card" href="play/?bot=keep&speed=4"><b>Keeps going</b><span>Tries again after every failure; stays on beach 4 until the tide turns.</span></a>
+    <a class="card" href="play/?bot=steady&speed=4"><b>Steady</b><span>A go or two, then moves on.</span></a>
+    <a class="card" href="play/?bot=let_go&speed=4"><b>Lets go</b><span>Moves on after the first failure. Said "keep at it" in the chat.</span></a>
+    <a class="card" href="play/?bot=skip_all&speed=4"><b>Skips everything</b><span>No block, no wave: the gate closes, no reading.</span></a>
+    <a class="card" href="play/?bot=solver&speed=4"><b>Solves everything</b><span>Fails only on beach 4, so the reading is only a first guess.</span></a>
+  </div>
+
+  <h2>How to play</h2>
+  <ul>
+    <li>Tap the sand to put down a block; tap a block to take it back. The bucket holds 8.</li>
+    <li>Send the wave. It fills from the sea one cell at a time, for a fixed number of steps. Keep the teddy dry.</li>
+    <li>If it gets through, you see where. Try again or go to the next beach. Both are always there.</li>
+    <li>The castle kit: stack towers, cap them with a turret, plant a flag. Decorations never touch the water.</li>
+    <li>Each beach after the first has 45 seconds of sand in its hourglass.</li>
+  </ul>
+  <p class="sub">Run it with <code>npm run serve</code>; see <a href="README.md">README.md</a> for what each part does and what the checks showed.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#352B42">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Hold the Wave</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Pixelify+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
+  <link rel="stylesheet" href="../shared/style.css">
+  <!-- three.js r170, vendored so the prototype runs offline. -->
+  <script type="importmap">{ "imports": { "three": "../vendor/three.module.js", "three/addons/": "../vendor/addons/" } }</script>
+</head>
+<body>
+  <div id="stage">
+    <main id="phone">
+      <canvas id="beach" aria-label="A small beach with a teddy and a wave on its way. Tap the sand to put down a block of sand, tap a block to take it back, then send the wave."></canvas>
+
+      <div id="rail" aria-label="The five beaches"></div>
+      <button type="button" id="sound" class="px" aria-label="Sound on or off">♪</button>
+
+      <div id="headbox" aria-hidden="true"><canvas id="head"></canvas></div>
+      <div id="bubble" role="status" aria-live="polite" hidden><div class="txt"></div><button type="button" class="px cta" hidden></button></div>
+
+      <div id="quest" hidden><div class="qh"><span>The lesson</span><span class="count"></span></div><div class="items"></div></div>
+
+      <section id="tray" aria-label="Castle kit">
+        <div class="th"><span>Castle kit · stack towers, cap them, plant a flag</span><button type="button" class="px close">Done</button></div>
+        <div class="items"></div>
+      </section>
+
+      <footer id="bar" class="off">
+        <div id="bucket" aria-label="Sand left in the bucket"><div class="pips"></div><span><span class="n">8</span> left</span></div>
+        <div class="grow">
+          <button type="button" id="send" class="px primary">Send the wave</button>
+          <button type="button" id="retry" class="px" hidden>Try again</button>
+          <button type="button" id="next" class="px" hidden>Next beach</button>
+          <button type="button" id="skip" class="px">Skip</button>
+        </div>
+        <button type="button" id="deco" class="px" hidden aria-label="Decorate"><svg viewBox="0 0 14 12" shape-rendering="crispEdges"><path fill="#E5CEB4" d="M1 1h1v9H1zM11 1h1v9h-1zM5 4h3v6H5z"/><path fill="#D3A068" d="M2 2h1v8H2zM12 2h1v8h-1zM2 5h10v5H2z"/><path fill="#352B42" d="M6 7h2v3H6z"/><path fill="#C2D368" d="M6 2h2v1H6z"/><path fill="#A77B5B" d="M0 10h14v1H0z"/></svg></button>
+      </footer>
+
+      <div id="hand" hidden aria-hidden="true"><svg viewBox="0 0 12 14" width="30" height="35" shape-rendering="crispEdges"><path fill="#212123" d="M4 0h2v1H4zM3 1h1v6H3zM6 1h1v4H6zM7 4h2v1H7zM9 5h1v1H9zM10 5h1v1h-1zM11 6h1v5h-1zM1 6h2v1H1zM0 7h1v3H0zM1 10h1v2H1zM2 12h1v1H2zM3 13h7v1H3zM10 11h1v2h-1z"/><path fill="#F2F0E5" d="M4 1h2v12H4zM3 7h1v6H3zM1 7h2v3H1zM2 10h1v2H2zM6 5h1v8H6zM7 5h2v8H7zM9 6h2v5H9zM10 11h0v0z"/></svg></div>
+      <div id="badge" hidden></div>
+      <div id="toast" hidden></div>
+
+      <section id="intro">
+        <div class="top"><div class="av">T</div><div><b>Thomas</b><span>Your career agent · works for you, never for a company</span></div></div>
+        <div class="chat"></div>
+      </section>
+      <section id="result" hidden></section>
+    </main>
+    <aside id="lab" aria-label="The lab: the live reading"></aside>
+  </div>
+  <button type="button" id="labtoggle">Lab</button>
+  <script type="module">
+    import { startApp } from '../shared/app.js';
+    startApp().catch((err) => { console.error(err); document.body.insertAdjacentHTML('beforeend', `<pre style="position:fixed;left:8px;bottom:8px;background:#fff;color:#B45252;padding:8px;z-index:99">${String(err.stack || err)}</pre>`); });
+  </script>
+  <noscript>This prototype needs JavaScript.</noscript>
+</body>
+</html>
