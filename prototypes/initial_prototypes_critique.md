@@ -1,6 +1,6 @@
 # Critique of the initial prototypes
 
-The first prototypes (A and B, described in [README.md](README.md)) are not what was wanted. This file records the two problems and proposes what to build next. The two problems are Jovi's. The proposals under each are a first answer and are open to change.
+The first prototypes (A and B, described in [README.md](initial_prototype/README.md)) are not what was wanted. This file records the two problems and proposes what to build next. The two problems are Jovi's. The proposals under each are a first answer and are open to change.
 
 Order of work: the interaction first, then the live metrics view.
 

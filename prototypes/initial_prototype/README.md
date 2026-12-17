@@ -9,7 +9,7 @@ My opinion of the spec is in [REVIEW.md](REVIEW.md). This file covers how to run
 There is no build step and nothing to install. You need Python 3 for the static server and Node 20 or later for the tests.
 
 ```sh
-cd prototypes
+cd prototypes/initial_prototype
 npm run serve        # http://localhost:5173
 npm test             # 33 tests, headless
 npm run bots         # prints each bot's reading in A and B; add -- -v for the evidence
@@ -30,7 +30,7 @@ A session is about three minutes: roughly 20 seconds of chat, 111 seconds on the
 
 ## Deploy
 
-The folder is a static site. Serve `prototypes/` as the site root on any static host, with no build command and the output directory set to `.`. Paths are relative, so it also works from a subpath. The pages carry `noindex`.
+The folder is a static site. Serve `prototypes/initial_prototype/` as the site root on any static host, with no build command and the output directory set to `.`. Paths are relative, so it also works from a subpath. The pages carry `noindex`.
 
 Nothing has been deployed. It has only run on localhost.
 
