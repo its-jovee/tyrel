@@ -1,0 +1,10 @@
+{
+  "name": "tynel-beach-prototypes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 5173",
+    "test": "node --test test/*.test.js",
+    "bots": "node tools/print-bots.js"
+  }
+}
