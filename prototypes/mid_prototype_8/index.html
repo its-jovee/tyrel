@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffef9"><title>A home for the crabs · Tynel</title>
+<link rel="icon" href="assets/happy.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="conversation.css">
+<link rel="stylesheet" href="network.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head><body>
+<main>
+<section id="player">
+<header>
+ <div class="agent"><span class="face">▪ ▪</span><div>Thomas<small><i></i> Your career agent</small></div></div>
+ <span class="brand"><svg width="20" height="11" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 0L9 6L0 12ZM22 0L13 6L22 12Z" fill="currentColor"/><circle cx="11" cy="6" r="2.1" fill="currentColor"/></svg> tynel</span>
+ <div id="hands" hidden><div class="tools" role="group" aria-label="Sand tool">
+ <button id="pour" aria-pressed="true">Pour</button><button id="dig" aria-pressed="false">Dig</button></div>
+</div>
+ <button id="audio" aria-pressed="false" aria-label="Beach sounds"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2 7h4V5h2V3h2v14H8v-2H6v-2H2Z"/><path id="mute" d="m13 8 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.8"/><path id="sound" d="M13 7q3 3 0 6m3-9q5 6 0 12" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Sound off</span></button>
+</header>
+<div id="field" hidden>
+ <canvas id="beach" aria-label="Hold to pour sand. Drag a crab to move it or a berry to feed a crab."></canvas>
+ <button id="probe" hidden type="button"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M1 4H4V2H8V4H12V2H16V4H19M1 10H4V8H8V10H12V8H16V10H19" stroke="currentColor" stroke-width="2"/></svg><span>Test wave</span></button>
+ <div id="film" hidden><span id="speedLabel">Replay · 8×</span><button id="pause">Pause</button><button id="finish">Skip to chat →</button></div>
+</div>
+ <section id="panel" hidden><div class="speaker"><div><strong>Thomas</strong><h2>Can you make a home that works for all three?</h2><p>Drag to build a bank. Yellow fetches berries, Teal needs a way out and Coral wants a quiet spot by the sea. Drag a drifting shell back to dry sand.</p></div></div>
+ <button class="primary" id="start">Start building <span>→</span></button></section>
+<div id="voice" hidden>
+ <button id="ask" class="avatar" aria-expanded="false" aria-label="Ask Thomas" title="Ask Thomas"><span aria-hidden="true">•••</span></button>
+ <div class="speech"><div class="balloon"><p id="say" aria-live="polite"></p></div><div id="suggestions"></div></div>
+</div>
+<section id="thread"  aria-label="Conversation with Thomas"></section>
+<canvas id="head" aria-label="Thomas"></canvas>
+</section>
+<aside id="lab" hidden></aside>
+</main>
+<script type="module">
+if(location.protocol==='file:'){
+ const params=new URLSearchParams(location.search);
+ params.set('game','1');
+ location.replace('./latest.html?'+params+location.hash);
+}else await import('./app.js');
+</script></body></html>

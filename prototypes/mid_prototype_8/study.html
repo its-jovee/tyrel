@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/happy.png"><link rel="stylesheet" href="style.css"><title>First plays · Tynel</title>
+<style>
+body{max-width:1260px;margin:auto;padding:5vw 24px;overflow:auto;height:auto}
+a{color:var(--green)}h1{font:600 clamp(34px,5vw,62px)/1 var(--pixel);margin:30px 0 16px}
+p{max-width:700px;color:var(--muted);margin-bottom:18px}
+section{background:var(--white);border:1px solid var(--line);padding:18px;overflow:auto}
+input{max-width:100%}button,input::file-selector-button{background:var(--pale);display:inline-block;padding:12px 18px;border:0;font:inherit;color:var(--ink);cursor:pointer}
+table{border-collapse:collapse;font-size:14px;width:100%}th,td{text-align:left;vertical-align:top;min-width:148px;padding:14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;white-space:pre-line}
+td:nth-child(2),td:nth-child(3){min-width:240px}#status{margin:16px 0;white-space:pre-line}
+#replies{padding:16px;background:var(--pale);margin-bottom:18px;clip-path:var(--cut)}
+#replies h2{font:600 23px var(--pixel);margin-bottom:6px}
+#replies p{margin:6px 0;color:var(--ink);max-width:75ch}
+#replies small{color:var(--muted)}
+</style></head>
+<body><a href="./?lab=1">← Beach lab</a> · <a href="network.html">Explore the Bayesian network</a>
+<h1>What did the replay bring up?</h1>
+<p>Choose consented session files. Compare what happened with the player’s explanation. Files stay in this tab and clear on reload.</p>
+<section><input type="file" accept=".json,application/json" multiple id="files" aria-label="Session exports"> <button id="clear">Clear</button><p id="status" role="status"></p>
+<div id="replies" hidden>
+<h2>Did the conversation continue?</h2>
+<p id="decided"></p><p id="observed"></p>
+<small>Counts use the last saved answer to the opening question in each manual 8.6 export. They exclude simulations, tuned rounds, cold starts and files that never opened the lead. A follow-up means the player typed a second reply. Read those replies below to judge their depth.</small>
+</div>
+<table hidden><thead><tr><th>Session</th><th>Lead observation</th><th>First question and reply</th><th>Other replies</th><th>Continuation</th><th>Kept in Explore</th><th>Raw observations</th></tr></thead><tbody></tbody></table></section>
+<script type="module">
+const $=s=>document.querySelector(s),files=$('#files'),body=$('tbody');
+let batch=0;
+$('#clear').onclick=()=>{batch++;files.value='';body.replaceChildren();$('table').hidden=true;$('#replies').hidden=true;$('#status').textContent=''};
+files.onchange=async()=>{
+ const token=++batch,errors=[],seen=new Set(),groups=[[],[]];
+ body.replaceChildren();$('table').hidden=true;$('#replies').hidden=true;
+ for(const f of files.files){
+  try{
+   const raw=await f.text();if(batch!==token)return;
+   if(seen.has(raw)){errors.push('Duplicate skipped · '+f.name);continue}
+   const s=JSON.parse(raw);
+   if(!['crabs-8.1','crabs-8.2','crabs-8.3','crabs-8.4','crabs-8.5','crabs-8.6'].includes(s.version)||!s.chosen?.length)throw Error();
+   const lead=s.chosen[0],answers=Object.values(s.answers),m=s.metrics,first=s.cold||s.answers[lead.id];
+   const reply=a=>a?.corrected?'Correction · '+a.text:a?.skipped?'Skipped':a?.text||'No answer';
+   const links=s.transcript.filter(e=>e.action==='explore').length;
+   const kept=answers.filter(a=>a.kept&&a.followUp&&!a.dismissed&&!a.skipped&&!a.declined&&!a.corrected)
+    .map(a=>s.transcript.findLast(t=>t.action==='confirmed_work_check'&&t.id===a.id&&t.key===a.workKey))
+    .filter(Boolean).map(t=>t.criterion+'\n'+t.question);
+   const values=[
+    f.name+'\n'+(s.source==='manual'?'Manual':'Simulation · '+s.source)+'\nSeed '+s.seed+(s.tuned?' · tuned':''),
+    (lead.interest?lead.interest.title+' · '+lead.interest.points+' / 100 topic interest\n':'')+lead.line,
+    (s.cold?.question||lead.question)+'\n'+reply(first),
+    answers.filter(a=>a!==first).map(a=>a.question+'\n'+reply(a)).join('\n\n')||'—',
+    answers.map(a=>a.followUp|| (a.declined?'Bridge declined':'')).filter(Boolean).join('\n')+'\nExplore opened '+links+' times',
+    kept.join('\n\n')||'—',
+    'After wave · '+(m.sea.restart==null?'No pour':m.sea.restart.toFixed(1)+'s')+'\nPath share · '+(m.kid.share==null?'—':m.kid.share.toFixed(2))+'\nReturned · '+m.leaver.brought
+   ];
+   const tr=document.createElement('tr');for(const v of values)tr.insertCell().textContent=v;body.append(tr);seen.add(raw);
+   const opened=s.transcript.find(e=>e.action==='opened');
+   if(s.version==='crabs-8.6'&&s.source==='manual'&&!s.tuned&&!s.cold&&opened?.id===lead.id)
+    groups[Number(!!lead.interest)].push(first);
+  }catch{errors.push('Unsupported or invalid export · '+f.name)}
+ }
+ if(batch!==token)return;
+ $('#replies').hidden=!seen.size;
+ for(const [i,title] of ['Observations','Decisions'].entries()){
+  const rows=groups[i],n=rows.length;
+  const count=fn=>rows.filter(a=>a&&fn(a)).length;
+  const answered=a=>!a.corrected&&!a.skipped&&a.text;
+  $(i?'#decided':'#observed').textContent=title+' · '+(n?
+   'Opened '+n+' · Answered '+count(answered)+' · Follow-ups '+count(a=>answered(a)&&a.followUp?.trim())+
+   ' · Corrections '+count(a=>a.corrected)+' · Skips '+count(a=>a.skipped):'No eligible sessions');
+ }
+ $('table').hidden=!seen.size;$('#status').textContent=[seen.size+' loaded',...errors].join('\n');
+};
+</script></body></html>

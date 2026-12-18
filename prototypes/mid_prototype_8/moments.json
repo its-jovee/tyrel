@@ -1,0 +1,2459 @@
+{
+ "rows": [
+  {
+   "bot": "fixer",
+   "target": "after_kid · fixation",
+   "matches": "8/8",
+   "min": 3,
+   "strong": "8/8"
+  },
+  {
+   "bot": "fortress",
+   "target": "leaver · walled in",
+   "matches": "8/8",
+   "min": 3,
+   "strong": "8/8"
+  },
+  {
+   "bot": "burrows",
+   "target": "leaver · carried to the water",
+   "matches": "8/8",
+   "min": 3,
+   "strong": "8/8"
+  },
+  {
+   "bot": "elsewhere",
+   "target": "elsewhere · away from the crabs",
+   "matches": "8/8",
+   "min": 3,
+   "strong": "8/8"
+  },
+  {
+   "bot": "stopper",
+   "target": "after_sea · paused",
+   "matches": "7/8",
+   "min": 3,
+   "strong": "8/8"
+  },
+  {
+   "bot": "idle",
+   "target": "after_sea · didn’t rebuild",
+   "matches": "8/8",
+   "min": 2,
+   "strong": "0/8"
+  },
+  {
+   "bot": "scribble",
+   "target": "noise control",
+   "matches": "—",
+   "min": 2,
+   "strong": "0/8"
+  }
+ ],
+ "strong": 40,
+ "runs": [
+  {
+   "name": "fixer",
+   "seed": 0,
+   "lead": "after_kid",
+   "variant": "fixation",
+   "score": 0.979,
+   "match": true,
+   "moments": 3,
+   "eligible": 9,
+   "episodes": 5,
+   "trample": 18.04498580098152,
+   "repair": 1,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "yellow",
+    "attempts": 3,
+    "action": "crab_pick",
+    "first": 2,
+    "brought": 3,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Walls",
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "fixer",
+   "seed": 1,
+   "lead": "after_kid",
+   "variant": "fixation",
+   "score": 0.979,
+   "match": true,
+   "moments": 3,
+   "eligible": 10,
+   "episodes": 4,
+   "trample": 17.399989500641823,
+   "repair": 1,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "coral",
+    "attempts": 3,
+    "action": "crab_pick",
+    "first": 2,
+    "brought": 3,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Walls",
+     "Tall"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "fixer",
+   "seed": 2,
+   "lead": "after_kid",
+   "variant": "fixation",
+   "score": 0.979,
+   "match": true,
+   "moments": 3,
+   "eligible": 9,
+   "episodes": 5,
+   "trample": 3.269997403025627,
+   "repair": 1,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "coral",
+    "attempts": 3,
+    "action": "crab_pick",
+    "first": 2,
+    "brought": 3,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 1.2749993205070496
+   },
+   "labels": [
+    [
+     "Walls",
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "fixer",
+   "seed": 3,
+   "lead": "after_kid",
+   "variant": "fixation",
+   "score": 0.979,
+   "match": true,
+   "moments": 3,
+   "eligible": 9,
+   "episodes": 3,
+   "trample": 13.424990519881248,
+   "repair": 1,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "coral",
+    "attempts": 3,
+    "action": "crab_pick",
+    "first": 2,
+    "brought": 3,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Walls",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "fixer",
+   "seed": 4,
+   "lead": "after_kid",
+   "variant": "fixation",
+   "score": 0.979,
+   "match": true,
+   "moments": 3,
+   "eligible": 11,
+   "episodes": 5,
+   "trample": 26.294979333877563,
+   "repair": 1,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "coral",
+    "attempts": 3,
+    "action": "crab_pick",
+    "first": 2,
+    "brought": 3,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 13.814989760518074
+   },
+   "labels": [
+    [
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "fixer",
+   "seed": 5,
+   "lead": "after_kid",
+   "variant": "fixation",
+   "score": 0.979,
+   "match": true,
+   "moments": 3,
+   "eligible": 9,
+   "episodes": 5,
+   "trample": 13.859989583492279,
+   "repair": 1,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "yellow",
+    "attempts": 3,
+    "action": "crab_pick",
+    "first": 2,
+    "brought": 3,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 3.6599974781274796
+   },
+   "labels": [
+    [
+     "Walls",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "fixer",
+   "seed": 6,
+   "lead": "after_kid",
+   "variant": "fixation",
+   "score": 0.979,
+   "match": true,
+   "moments": 3,
+   "eligible": 10,
+   "episodes": 4,
+   "trample": 23.129983887076378,
+   "repair": 1,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "yellow",
+    "attempts": 3,
+    "action": "crab_pick",
+    "first": 2,
+    "brought": 3,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0.614999458193779
+   },
+   "labels": [
+    [
+     "Walls",
+     "Tall"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "fixer",
+   "seed": 7,
+   "lead": "after_kid",
+   "variant": "fixation",
+   "score": 0.979,
+   "match": true,
+   "moments": 3,
+   "eligible": 9,
+   "episodes": 4,
+   "trample": 17.50498929619789,
+   "repair": 1,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "coral",
+    "attempts": 3,
+    "action": "crab_pick",
+    "first": 2,
+    "brought": 3,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 4.739996492862701
+   },
+   "labels": [
+    [
+     "Walls",
+     "Together",
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Walls",
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "fortress",
+   "seed": 0,
+   "lead": "leaver",
+   "variant": "walled in",
+   "score": 0.9685,
+   "match": true,
+   "moments": 3,
+   "eligible": 10,
+   "episodes": 3,
+   "trample": 10.42499315738678,
+   "repair": 0.4724385370148759,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "yellow",
+    "attempts": 1,
+    "action": "pour",
+    "first": 4.791666666666667,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 32,
+    "enclosed": false,
+    "walled": true,
+    "gone": false,
+    "letGo": false,
+    "cost": 1.0949990302324295
+   },
+   "labels": [
+    [
+     "Walls",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall"
+    ]
+   ]
+  },
+  {
+   "name": "fortress",
+   "seed": 1,
+   "lead": "leaver",
+   "variant": "walled in",
+   "score": 0.9685,
+   "match": true,
+   "moments": 3,
+   "eligible": 11,
+   "episodes": 2,
+   "trample": 6.9149952083826065,
+   "repair": 0.4573205934611739,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "action": "pour",
+    "first": 4.916666666666667,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 32,
+    "enclosed": false,
+    "walled": true,
+    "gone": false,
+    "letGo": false,
+    "cost": 0.29999977350234985
+   },
+   "labels": [
+    [
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Walls",
+     "Tall"
+    ]
+   ]
+  },
+  {
+   "name": "fortress",
+   "seed": 2,
+   "lead": "leaver",
+   "variant": "walled in",
+   "score": 0.9685,
+   "match": true,
+   "moments": 3,
+   "eligible": 11,
+   "episodes": 2,
+   "trample": 16.694988682866096,
+   "repair": 0.4497612921594186,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "action": "pour",
+    "first": 4.791666666666667,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 32,
+    "enclosed": false,
+    "walled": true,
+    "gone": false,
+    "letGo": false,
+    "cost": 0.5999996960163116
+   },
+   "labels": [
+    [
+     "Walls",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "fortress",
+   "seed": 3,
+   "lead": "leaver",
+   "variant": "walled in",
+   "score": 0.9685,
+   "match": true,
+   "moments": 3,
+   "eligible": 10,
+   "episodes": 4,
+   "trample": 8.504994630813599,
+   "repair": 0.4913367902692641,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "yellow",
+    "attempts": 1,
+    "action": "pour",
+    "first": 4.958333333333333,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 33,
+    "enclosed": false,
+    "walled": true,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall"
+    ]
+   ]
+  },
+  {
+   "name": "fortress",
+   "seed": 4,
+   "lead": "leaver",
+   "variant": "walled in",
+   "score": 0.9685,
+   "match": true,
+   "moments": 3,
+   "eligible": 12,
+   "episodes": 3,
+   "trample": 5.1449975073337555,
+   "repair": 0.4648798947629291,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "yellow",
+    "attempts": 1,
+    "action": "pour",
+    "first": 4.791666666666667,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 32,
+    "enclosed": false,
+    "walled": true,
+    "gone": false,
+    "letGo": false,
+    "cost": 0.10499989986419678
+   },
+   "labels": [
+    [
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Walls",
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "fortress",
+   "seed": 5,
+   "lead": "leaver",
+   "variant": "walled in",
+   "score": 0.9685,
+   "match": true,
+   "moments": 3,
+   "eligible": 10,
+   "episodes": 4,
+   "trample": 5.954996287822723,
+   "repair": 0.48755779866819476,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 33,
+    "enclosed": false,
+    "walled": true,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Walls",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "fortress",
+   "seed": 6,
+   "lead": "leaver",
+   "variant": "walled in",
+   "score": 0.9685,
+   "match": true,
+   "moments": 3,
+   "eligible": 11,
+   "episodes": 3,
+   "trample": 3.2099978923797607,
+   "repair": 0.4724385370148759,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "action": "pour",
+    "first": 4.958333333333333,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 33,
+    "enclosed": false,
+    "walled": true,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Walls",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "fortress",
+   "seed": 7,
+   "lead": "leaver",
+   "variant": "walled in",
+   "score": 0.9685,
+   "match": true,
+   "moments": 3,
+   "eligible": 13,
+   "episodes": 4,
+   "trample": 20.939987272024155,
+   "repair": 0.4497612921594186,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "yellow",
+    "attempts": 1,
+    "action": "pour",
+    "first": 4.916666666666667,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 32,
+    "enclosed": false,
+    "walled": true,
+    "gone": false,
+    "letGo": false,
+    "cost": 0.19499990344047546
+   },
+   "labels": [
+    [
+     "Tall"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Walls",
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "burrows",
+   "seed": 0,
+   "lead": "leaver",
+   "variant": "carried to the water",
+   "score": 0.979,
+   "match": true,
+   "moments": 3,
+   "eligible": 11,
+   "episodes": 3,
+   "trample": 15.449988782405853,
+   "repair": 0.5182983725009785,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "action": "crab_pick",
+    "first": 0.5,
+    "brought": 0,
+    "water": true,
+    "toEdge": true,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Walls",
+     "Apart"
+    ],
+    [
+     "Walls",
+     "Apart",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "burrows",
+   "seed": 1,
+   "lead": "leaver",
+   "variant": "carried to the water",
+   "score": 0.979,
+   "match": true,
+   "moments": 3,
+   "eligible": 11,
+   "episodes": 3,
+   "trample": 13.964990258216858,
+   "repair": 0.44801612379797373,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "action": "crab_pick",
+    "first": 0.5,
+    "brought": 0,
+    "water": true,
+    "toEdge": true,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": false,
+    "cost": 1.4249993562698364
+   },
+   "labels": [
+    [
+     "Walls",
+     "Apart"
+    ],
+    [
+     "Walls",
+     "Apart",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall"
+    ]
+   ]
+  },
+  {
+   "name": "burrows",
+   "seed": 2,
+   "lead": "leaver",
+   "variant": "carried to the water",
+   "score": 0.979,
+   "match": true,
+   "moments": 3,
+   "eligible": 11,
+   "episodes": 5,
+   "trample": 12.92999191582203,
+   "repair": 0.4402085314173033,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "action": "crab_pick",
+    "first": 0.5,
+    "brought": 0,
+    "water": true,
+    "toEdge": true,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": false,
+    "cost": 0.4049996882677078
+   },
+   "labels": [
+    [
+     "Walls",
+     "Apart"
+    ],
+    [
+     "Walls",
+     "Apart",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Apart",
+     "Tall"
+    ]
+   ]
+  },
+  {
+   "name": "burrows",
+   "seed": 3,
+   "lead": "leaver",
+   "variant": "carried to the water",
+   "score": 0.979,
+   "match": true,
+   "moments": 3,
+   "eligible": 10,
+   "episodes": 5,
+   "trample": 10.124993696808815,
+   "repair": 0.5261072300886463,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "action": "crab_pick",
+    "first": 0.5,
+    "brought": 0,
+    "water": true,
+    "toEdge": true,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": false,
+    "cost": 1.199999377131462
+   },
+   "labels": [
+    [
+     "Walls",
+     "Apart"
+    ],
+    [
+     "Walls",
+     "Apart",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall"
+    ]
+   ]
+  },
+  {
+   "name": "burrows",
+   "seed": 4,
+   "lead": "leaver",
+   "variant": "carried to the water",
+   "score": 0.979,
+   "match": true,
+   "moments": 3,
+   "eligible": 11,
+   "episodes": 5,
+   "trample": 16.259989485144615,
+   "repair": 0.44801612379797373,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "action": "crab_pick",
+    "first": 0.5,
+    "brought": 0,
+    "water": true,
+    "toEdge": true,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Walls",
+     "Apart"
+    ],
+    [
+     "Walls",
+     "Apart",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Apart",
+     "Tall"
+    ]
+   ]
+  },
+  {
+   "name": "burrows",
+   "seed": 5,
+   "lead": "leaver",
+   "variant": "carried to the water",
+   "score": 0.979,
+   "match": true,
+   "moments": 3,
+   "eligible": 9,
+   "episodes": 3,
+   "trample": 12.284992009401321,
+   "repair": 0.5261072300886463,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "action": "crab_pick",
+    "first": 0.5,
+    "brought": 0,
+    "water": true,
+    "toEdge": true,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": false,
+    "cost": 0.23999980092048645
+   },
+   "labels": [
+    [
+     "Walls",
+     "Apart"
+    ],
+    [
+     "Walls",
+     "Apart",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "burrows",
+   "seed": 6,
+   "lead": "leaver",
+   "variant": "carried to the water",
+   "score": 0.979,
+   "match": true,
+   "moments": 3,
+   "eligible": 12,
+   "episodes": 4,
+   "trample": 12.704991951584816,
+   "repair": 0.48706294215030743,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "action": "crab_pick",
+    "first": 0.5,
+    "brought": 0,
+    "water": true,
+    "toEdge": true,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Walls",
+     "Apart"
+    ],
+    [
+     "Walls",
+     "Apart",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Apart",
+     "Tall"
+    ]
+   ]
+  },
+  {
+   "name": "burrows",
+   "seed": 7,
+   "lead": "leaver",
+   "variant": "carried to the water",
+   "score": 0.979,
+   "match": true,
+   "moments": 3,
+   "eligible": 12,
+   "episodes": 5,
+   "trample": 16.049990594387054,
+   "repair": 0.42459334665596243,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "action": "crab_pick",
+    "first": 0.5,
+    "brought": 0,
+    "water": true,
+    "toEdge": true,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": false,
+    "cost": 1.9799990952014923
+   },
+   "labels": [
+    [
+     "Walls",
+     "Apart"
+    ],
+    [
+     "Walls",
+     "Apart",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "elsewhere",
+   "seed": 0,
+   "lead": "elsewhere",
+   "variant": "away from the crabs",
+   "score": 0.9019999999999999,
+   "match": true,
+   "moments": 3,
+   "eligible": 8,
+   "episodes": 0,
+   "trample": 0,
+   "repair": 0.9761408931837809,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": true,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "elsewhere",
+   "seed": 1,
+   "lead": "elsewhere",
+   "variant": "away from the crabs",
+   "score": 0.9019999999999999,
+   "match": true,
+   "moments": 3,
+   "eligible": 8,
+   "episodes": 0,
+   "trample": 0,
+   "repair": 0.9615488044289316,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "swept": 1848,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "elsewhere",
+   "seed": 2,
+   "lead": "elsewhere",
+   "variant": "away from the crabs",
+   "score": 0.9019999999999999,
+   "match": true,
+   "moments": 3,
+   "eligible": 8,
+   "episodes": 0,
+   "trample": 0,
+   "repair": 0.9761408931837809,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "swept": 1848,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "elsewhere",
+   "seed": 3,
+   "lead": "elsewhere",
+   "variant": "away from the crabs",
+   "score": 0.9019999999999999,
+   "match": true,
+   "moments": 3,
+   "eligible": 8,
+   "episodes": 0,
+   "trample": 0,
+   "repair": 0.9761408931837809,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "coral",
+    "attempts": 1,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": true,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "elsewhere",
+   "seed": 4,
+   "lead": "elsewhere",
+   "variant": "away from the crabs",
+   "score": 0.9019999999999999,
+   "match": true,
+   "moments": 3,
+   "eligible": 8,
+   "episodes": 0,
+   "trample": 0,
+   "repair": 0.9761408931837809,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "swept": 1848,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "elsewhere",
+   "seed": 5,
+   "lead": "elsewhere",
+   "variant": "away from the crabs",
+   "score": 0.9019999999999999,
+   "match": true,
+   "moments": 3,
+   "eligible": 8,
+   "episodes": 0,
+   "trample": 0,
+   "repair": 0.9761408931837809,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "yellow",
+    "attempts": 1,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": true,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "elsewhere",
+   "seed": 6,
+   "lead": "elsewhere",
+   "variant": "away from the crabs",
+   "score": 0.9019999999999999,
+   "match": true,
+   "moments": 3,
+   "eligible": 8,
+   "episodes": 0,
+   "trample": 0,
+   "repair": 0.9761408931837809,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "coral",
+    "attempts": 1,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": true,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "elsewhere",
+   "seed": 7,
+   "lead": "elsewhere",
+   "variant": "away from the crabs",
+   "score": 0.9019999999999999,
+   "match": true,
+   "moments": 3,
+   "eligible": 8,
+   "episodes": 0,
+   "trample": 0,
+   "repair": 0.9615488044289316,
+   "restart": 0.041666666666666664,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "swept": 1848,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "stopper",
+   "seed": 0,
+   "lead": "after_sea",
+   "variant": "paused",
+   "score": 0.9369999999999999,
+   "match": true,
+   "moments": 3,
+   "eligible": 8,
+   "episodes": 2,
+   "trample": 2.7599982172250748,
+   "repair": 0.37546657131563355,
+   "restart": 15,
+   "leaver": {
+    "crab": "coral",
+    "attempts": 1,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": true,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Walls",
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "stopper",
+   "seed": 1,
+   "lead": "after_sea",
+   "variant": "paused",
+   "score": 0.9369999999999999,
+   "match": true,
+   "moments": 3,
+   "eligible": 9,
+   "episodes": 0,
+   "trample": 4.079998210072517,
+   "repair": 0.401930254943318,
+   "restart": 15,
+   "leaver": {
+    "crab": "coral",
+    "attempts": 1,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": true,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Walls",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "stopper",
+   "seed": 2,
+   "lead": "leaver",
+   "variant": "walled in",
+   "score": 0.9685,
+   "match": false,
+   "moments": 3,
+   "eligible": 10,
+   "episodes": 2,
+   "trample": 6.3599957674741745,
+   "repair": 0.3269499437247861,
+   "restart": 15,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "swept": 1848,
+    "action": "pour",
+    "first": 9,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 8,
+    "enclosed": false,
+    "walled": true,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Together",
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "stopper",
+   "seed": 3,
+   "lead": "after_sea",
+   "variant": "paused",
+   "score": 0.9369999999999999,
+   "match": true,
+   "moments": 3,
+   "eligible": 9,
+   "episodes": 2,
+   "trample": 18.80998806655407,
+   "repair": 0.41075173427236045,
+   "restart": 15,
+   "leaver": {
+    "crab": "coral",
+    "attempts": 1,
+    "swept": 1848,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Walls",
+     "Tall"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "stopper",
+   "seed": 4,
+   "lead": "after_sea",
+   "variant": "paused",
+   "score": 0.9369999999999999,
+   "match": true,
+   "moments": 3,
+   "eligible": 9,
+   "episodes": 2,
+   "trample": 5.504997074604034,
+   "repair": 0.3666466007054775,
+   "restart": 15,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "swept": 1848,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Walls",
+     "Tall"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "stopper",
+   "seed": 5,
+   "lead": "after_sea",
+   "variant": "paused",
+   "score": 0.9369999999999999,
+   "match": true,
+   "moments": 3,
+   "eligible": 9,
+   "episodes": 3,
+   "trample": 3.824998155236244,
+   "repair": 0.41075173427236056,
+   "restart": 15,
+   "leaver": {
+    "crab": "coral",
+    "attempts": 1,
+    "swept": 1848,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Walls",
+     "Tall"
+    ],
+    [
+     "Walls",
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "stopper",
+   "seed": 6,
+   "lead": "after_sea",
+   "variant": "paused",
+   "score": 0.9369999999999999,
+   "match": true,
+   "moments": 3,
+   "eligible": 8,
+   "episodes": 3,
+   "trample": 0.539999708533287,
+   "repair": 0.41075173427236045,
+   "restart": 15,
+   "leaver": {
+    "crab": "coral",
+    "attempts": 1,
+    "action": "pour",
+    "first": 0.3333333333333333,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Tall"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Walls",
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "stopper",
+   "seed": 7,
+   "lead": "after_sea",
+   "variant": "paused",
+   "score": 0.9369999999999999,
+   "match": true,
+   "moments": 3,
+   "eligible": 9,
+   "episodes": 0,
+   "trample": 0.030000001192092896,
+   "repair": 0.3666466007054775,
+   "restart": 15,
+   "leaver": {
+    "crab": "coral",
+    "attempts": 1,
+    "swept": 1848,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Tall"
+    ],
+    [
+     "Together",
+     "Tall",
+     "Elsewhere"
+    ],
+    [
+     "Tall",
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "idle",
+   "seed": 0,
+   "lead": "after_sea",
+   "variant": "didn’t rebuild",
+   "score": 0.36269999999999997,
+   "match": true,
+   "moments": 2,
+   "eligible": 2,
+   "episodes": 0,
+   "trample": 0,
+   "repair": null,
+   "restart": null,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": true,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Sketch"
+    ],
+    [
+     "Sketch"
+    ],
+    [
+     "Sketch"
+    ]
+   ]
+  },
+  {
+   "name": "idle",
+   "seed": 1,
+   "lead": "after_sea",
+   "variant": "didn’t rebuild",
+   "score": 0.36269999999999997,
+   "match": true,
+   "moments": 2,
+   "eligible": 2,
+   "episodes": 0,
+   "trample": 0,
+   "repair": null,
+   "restart": null,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "swept": 1848,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Sketch"
+    ],
+    [
+     "Sketch"
+    ],
+    [
+     "Sketch"
+    ]
+   ]
+  },
+  {
+   "name": "idle",
+   "seed": 2,
+   "lead": "after_sea",
+   "variant": "didn’t rebuild",
+   "score": 0.36269999999999997,
+   "match": true,
+   "moments": 2,
+   "eligible": 2,
+   "episodes": 0,
+   "trample": 0,
+   "repair": null,
+   "restart": null,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "swept": 1848,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Sketch"
+    ],
+    [
+     "Sketch"
+    ],
+    [
+     "Sketch"
+    ]
+   ]
+  },
+  {
+   "name": "idle",
+   "seed": 3,
+   "lead": "after_sea",
+   "variant": "didn’t rebuild",
+   "score": 0.36269999999999997,
+   "match": true,
+   "moments": 2,
+   "eligible": 2,
+   "episodes": 0,
+   "trample": 0,
+   "repair": null,
+   "restart": null,
+   "leaver": {
+    "crab": "coral",
+    "attempts": 1,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": true,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Sketch"
+    ],
+    [
+     "Sketch"
+    ],
+    [
+     "Sketch"
+    ]
+   ]
+  },
+  {
+   "name": "idle",
+   "seed": 4,
+   "lead": "after_sea",
+   "variant": "didn’t rebuild",
+   "score": 0.36269999999999997,
+   "match": true,
+   "moments": 2,
+   "eligible": 2,
+   "episodes": 0,
+   "trample": 0,
+   "repair": null,
+   "restart": null,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "swept": 1848,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Sketch"
+    ],
+    [
+     "Sketch"
+    ],
+    [
+     "Sketch"
+    ]
+   ]
+  },
+  {
+   "name": "idle",
+   "seed": 5,
+   "lead": "after_sea",
+   "variant": "didn’t rebuild",
+   "score": 0.36269999999999997,
+   "match": true,
+   "moments": 2,
+   "eligible": 2,
+   "episodes": 0,
+   "trample": 0,
+   "repair": null,
+   "restart": null,
+   "leaver": {
+    "crab": "yellow",
+    "attempts": 1,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": true,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Sketch"
+    ],
+    [
+     "Sketch"
+    ],
+    [
+     "Sketch"
+    ]
+   ]
+  },
+  {
+   "name": "idle",
+   "seed": 6,
+   "lead": "after_sea",
+   "variant": "didn’t rebuild",
+   "score": 0.36269999999999997,
+   "match": true,
+   "moments": 2,
+   "eligible": 2,
+   "episodes": 0,
+   "trample": 0,
+   "repair": null,
+   "restart": null,
+   "leaver": {
+    "crab": "coral",
+    "attempts": 1,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": true,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Sketch"
+    ],
+    [
+     "Sketch"
+    ],
+    [
+     "Sketch"
+    ]
+   ]
+  },
+  {
+   "name": "idle",
+   "seed": 7,
+   "lead": "after_sea",
+   "variant": "didn’t rebuild",
+   "score": 0.36269999999999997,
+   "match": true,
+   "moments": 2,
+   "eligible": 2,
+   "episodes": 0,
+   "trample": 0,
+   "repair": null,
+   "restart": null,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "swept": 1848,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Sketch"
+    ],
+    [
+     "Sketch"
+    ],
+    [
+     "Sketch"
+    ]
+   ]
+  },
+  {
+   "name": "scribble",
+   "seed": 0,
+   "lead": "after_sea",
+   "variant": "continued",
+   "score": 0.4178384615384615,
+   "match": null,
+   "moments": 2,
+   "eligible": 2,
+   "episodes": 2,
+   "trample": 3.974998787045479,
+   "repair": 0.14375,
+   "restart": 6,
+   "leaver": {
+    "crab": "coral",
+    "attempts": 1,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": true,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Elsewhere"
+    ],
+    [
+     "Elsewhere"
+    ],
+    [
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "scribble",
+   "seed": 1,
+   "lead": "after_sea",
+   "variant": "moved back from the sea",
+   "score": 0.44259052774018937,
+   "match": null,
+   "moments": 2,
+   "eligible": 2,
+   "episodes": 0,
+   "trample": 0,
+   "repair": 0.2875,
+   "restart": 6,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "swept": 1848,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Elsewhere"
+    ],
+    [
+     "Elsewhere"
+    ],
+    [
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "scribble",
+   "seed": 2,
+   "lead": "after_sea",
+   "variant": "moved back from the sea",
+   "score": 0.4412254036598492,
+   "match": null,
+   "moments": 2,
+   "eligible": 2,
+   "episodes": 0,
+   "trample": 0,
+   "repair": 0,
+   "restart": 6,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "swept": 1848,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Elsewhere"
+    ],
+    [
+     "Elsewhere"
+    ],
+    [
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "scribble",
+   "seed": 3,
+   "lead": "after_sea",
+   "variant": "moved back from the sea",
+   "score": 0.4498166064981948,
+   "match": null,
+   "moments": 2,
+   "eligible": 2,
+   "episodes": 0,
+   "trample": 0,
+   "repair": 0.2375,
+   "restart": 6,
+   "leaver": {
+    "crab": "coral",
+    "attempts": 1,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": true,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Elsewhere"
+    ],
+    [
+     "Elsewhere"
+    ],
+    [
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "scribble",
+   "seed": 4,
+   "lead": "after_sea",
+   "variant": "moved back from the sea",
+   "score": 0.4591754716981131,
+   "match": null,
+   "moments": 2,
+   "eligible": 2,
+   "episodes": 0,
+   "trample": 0,
+   "repair": 0.09375,
+   "restart": 6,
+   "leaver": {
+    "crab": "coral",
+    "attempts": 1,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": true,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Elsewhere"
+    ],
+    [
+     "Elsewhere"
+    ],
+    [
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "scribble",
+   "seed": 5,
+   "lead": "after_sea",
+   "variant": "moved back from the sea",
+   "score": 0.4530398034398033,
+   "match": null,
+   "moments": 2,
+   "eligible": 2,
+   "episodes": 0,
+   "trample": 0,
+   "repair": 0,
+   "restart": 6,
+   "leaver": {
+    "crab": "yellow",
+    "attempts": 1,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": true,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Elsewhere"
+    ],
+    [
+     "Elsewhere"
+    ],
+    [
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "scribble",
+   "seed": 6,
+   "lead": "after_sea",
+   "variant": "moved back from the sea",
+   "score": 0.458212538540596,
+   "match": null,
+   "moments": 2,
+   "eligible": 2,
+   "episodes": 0,
+   "trample": 0,
+   "repair": 0.2875,
+   "restart": 6,
+   "leaver": {
+    "crab": "coral",
+    "attempts": 1,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": true,
+    "letGo": true,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Elsewhere"
+    ],
+    [
+     "Elsewhere"
+    ],
+    [
+     "Elsewhere"
+    ]
+   ]
+  },
+  {
+   "name": "scribble",
+   "seed": 7,
+   "lead": "after_sea",
+   "variant": "moved back from the sea",
+   "score": 0.4497091192517536,
+   "match": null,
+   "moments": 2,
+   "eligible": 2,
+   "episodes": 0,
+   "trample": 0,
+   "repair": 0,
+   "restart": 6,
+   "leaver": {
+    "crab": "teal",
+    "attempts": 1,
+    "swept": 1848,
+    "action": null,
+    "first": null,
+    "brought": 0,
+    "water": false,
+    "toEdge": false,
+    "blocks": 0,
+    "enclosed": false,
+    "walled": false,
+    "gone": false,
+    "letGo": false,
+    "cost": 0
+   },
+   "labels": [
+    [
+     "Elsewhere"
+    ],
+    [
+     "Elsewhere"
+    ],
+    [
+     "Elsewhere"
+    ]
+   ]
+  }
+ ]
+}

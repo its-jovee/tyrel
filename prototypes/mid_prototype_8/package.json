@@ -1,0 +1,1 @@
+{"type":"module","private":true,"name":"tynel-crabs-eight","scripts":{"serve":"node tools/serve.js","test":"node --test test/*.test.js"}}

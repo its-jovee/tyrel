@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What can Thomas learn? · Tynel beach lab</title>
+<link rel="icon" href="assets/happy.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="network.css">
+</head>
+<body class="analysis">
+<nav><a href="./?lab=1">← Beach lab</a><a href="./?lab=1&observe=1">Play with the network →</a></nav>
+<main>
+ <div class="mast">
+  <h1>What can Thomas learn?</h1>
+  <div class="source"><label for="source">Recording</label><select id="source"></select>
+   <label class="upload">Open JSON<input id="file" aria-label="Open session JSON" type="file" accept="application/json,.json"></label>
+  </div>
+ </div>
+ <p id="loading" role="status">Replaying the recorded inputs…</p>
+ <div class="spread" hidden>
+  <section class="beachSide" aria-label="Recorded beach">
+   <canvas id="still" aria-label="Beach at the selected second"></canvas>
+   <div class="scrub">
+    <button id="run" type="button">Play</button>
+    <input type="range" id="second" aria-label="Second of play" min="0" value="0" max="78">
+    <output id="time" for="second"></output>
+   </div>
+   <div id="playerMarks" class="markers"></div>
+   <div class="markers" id="markers"></div>
+   <div id="trajectory" hidden></div>
+   <details id="facts" open><summary>Crabs and recording</summary>
+    <p id="capture"></p>
+    <div id="occupants"></div>
+    <p id="origin"></p>
+   </details>
+  </section>
+  <section class="interpret">
+   <div class="modeSwitch" role="group" aria-label="View">
+    <button id="momentsTab" aria-pressed="false">Moments</button>
+    <button id="playerTab" aria-pressed="true">Player hypotheses</button>
+    <button id="modelTab" aria-pressed="false">Build</button>
+    <button id="coachTab" aria-pressed="false">Conversation</button>
+   </div>
+   <section id="decisions" aria-label="Conversation starters" hidden></section>
+   <section id="playerGraph" aria-label="Player hypotheses"></section>
+   <section id="coach" aria-label="Career conversation" hidden></section>
+   <section id="reasoning" aria-label="Bayesian network" hidden></section>
+  </section>
+ </div>
+</main>
+<script type="module">
+if(location.protocol==='file:'){
+ const params=new URLSearchParams(location.search);
+ location.replace('./latest.html?'+params+location.hash);
+}else await import('./network-page.js');
+</script>
+</body>
+</html>

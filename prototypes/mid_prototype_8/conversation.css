@@ -1,0 +1,63 @@
+#thread{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.quiet{color:var(--muted);font-weight:480}
+.threadBody{max-width:620px;padding:2dvh 24px 50px;margin:0 auto;display:flex;flex-direction:column;gap:18px;animation:arrive .28s ease-out}
+@keyframes arrive{from{opacity:0;transform:translateY(6px)}}
+.clip{display:block;padding:0;width:100%;text-align:left;clip-path:var(--cut);background:var(--pale)}
+#clip{width:100%;height:clamp(200px,32dvh,338px);pointer-events:none}
+.clipfoot{display:flex;justify-content:space-between;padding:9px 16px;color:var(--green);font:560 16px var(--pixel)}
+.observation{font-size:17px;line-height:1.5;letter-spacing:-.15px}
+.threadBody h2{font:560 29px/1.13 var(--pixel);letter-spacing:-.7px}
+.choices{flex-wrap:wrap;gap:8px}
+.choices button,.more button,.back{border:1px solid var(--line);border-radius:10px;text-align:left}
+#answers,.more,form{display:grid;gap:14px}
+.more{padding-top:19px;border-top:1px solid var(--line)}
+.more h3{font:580 21px var(--pixel)}
+.more .rowMoment{display:grid;justify-items:start;gap:6px;line-height:1.45;padding:15px}
+.rowMoment span{color:var(--green);font-size:13px}
+.mine{background:var(--pale);justify-self:end;width:fit-content;max-width:90%;padding:12px 16px;border-radius:14px 14px 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{background:var(--white);padding:12px;border:1px solid var(--line);border-radius:8px;width:100%;resize:vertical}
+details{font-size:14px;color:var(--muted)}
+summary{cursor:pointer}
+@media(max-width:740px){
+ .threadBody{padding:10px 18px 36px;gap:15px}
+ .threadBody h2{font-size:25px}
+ .observation{font-size:16px}
+ .choices button{font-size:14px;min-height:42px}
+}
+.threadBody.intro{padding-top:0;padding-bottom:24px;gap:16px}
+.earlier{display:grid;gap:13px}
+.earlier p:first-of-type{max-width:85%;line-height:1.45}
+.stamp{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:12px}
+.stamp:after,.stamp:before{content:"";flex:1;height:1px;background:var(--line)}
+.threadBody .speaker{gap:12px}
+.threadBody .speaker h2{font:470 17px/1.42 var(--sans);letter-spacing:-.2px}
+.fork{display:grid;gap:8px}
+.fork h2{margin:3px 0 4px}
+.invitation{display:grid;grid-template-columns:1fr auto;gap:0;text-align:left;justify-items:start;border:1px solid var(--line);border-radius:17px;padding:0;background:var(--white);overflow:hidden}
+#postcard{width:100%;height:clamp(150px,24dvh,268px);grid-column:1/-1}
+.invitation span{padding:14px 18px}
+.invitation b{display:block;font:600 24px/1.17 var(--pixel);letter-spacing:-.65px}
+.invitation small{display:block;color:var(--muted);margin-top:4px;font-size:14px;font-weight:440}
+.invitation i{font-style:normal;font-size:24px;padding:0 18px}
+.branch{border:1px solid var(--line);background:var(--white);border-radius:12px;justify-content:space-between;font-size:16px;min-height:48px;padding:9px 18px}
+.branch span{font-size:19px}
+.threadBody details p{padding:7px 12px}
+@media(max-width:620px){
+ .threadBody.intro{gap:14px;font-size:15px}
+ .threadBody .speaker h2{font-size:15px}
+ .threadBody .speaker{gap:8px}
+ .invitation span{padding:13px}
+ .invitation small{font-size:13px}
+ .invitation b{font-size:22px}
+ #postcard{height:min(23dvh,58vw)}
+ .invitation i{padding:0 12px}
+ .branch{font-size:15px}
+ .earlier{gap:10px}
+}
+
+.workCheck{display:grid;gap:11px;padding:17px 0 4px;border-top:1px solid var(--line)}
+.workCheck strong{font:600 20px/1.2 var(--pixel)}
+.workCheck .criterion{background:var(--pale);padding:12px 15px;border-radius:13px}
+.workCheck .interview{font-size:18px;font-weight:520;color:var(--green)}
+#checks:empty{display:none}
+.workCheck button[data-action=keep-work]{background:var(--green);color:white}
